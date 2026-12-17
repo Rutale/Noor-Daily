@@ -22,8 +22,18 @@ blockquote{margin:.7rem 0;padding:1rem;background:var(--card);border-left:5px so
 @media(min-width:700px){body{max-width:52rem}nav{max-width:52rem;margin:auto;border-radius:20px 20px 0 0}#h{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}}
 nav{position:sticky;top:0;bottom:auto;z-index:5;margin:.5rem 0;border-radius:99px;padding:.4rem}body{padding-bottom:5rem}
 input{font:inherit;width:100%;padding:.6rem;border-radius:12px;border:1px solid var(--a)}input[type=checkbox]{width:auto}
+header{position:relative}#av{position:absolute;top:.8rem;right:1.2rem;width:2.6rem;height:2.6rem;padding:0;border-radius:50%;background:var(--g);color:#14213d;font-weight:700}
+dialog{width:min(22rem,92vw);border:0;border-radius:24px;padding:1.5rem;background:var(--card);color:var(--fg);text-align:center}dialog::backdrop{background:#0b1126d9}
+#x{position:absolute;top:.6rem;right:.6rem;background:none;color:var(--fg)}.logo{font-size:3rem}dialog input{display:block;margin:.6rem 0}
+.wide{display:block;width:100%;margin:.5rem 0;padding:.7rem}.alt{background:none;color:var(--fg);border:2px solid var(--a)}.link{background:none;color:var(--fg);text-decoration:underline}
 </style></head><body>
-<header><h1>Noor Daily</h1><p id="next">As-salamu alaykum</p></header>
+<dialog id="acct"><button id="x" onclick="acct.close()" aria-label="Close">✕</button>
+<div class="logo">🌙</div><h2>Noor Daily</h2>
+<div id="out"><p>Sign in to keep your streak on any device.</p><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+<button id="in" class="wide">Sign in</button><button id="up" class="wide alt">Create account</button><button class="wide link" onclick="acct.close()">Continue without account</button></div>
+<div id="on" hidden><p id="who"></p><p>Your progress saves automatically.</p><button id="off" class="wide alt">Sign out</button></div>
+<p id="msg" role="status"></p><p><small>Your email and ticked prayers are stored online when you sign in. The app owner can view them.</small></p></dialog>
+<header><button id="av" aria-label="Account" onclick="acct.showModal()">👤</button><h1>Noor Daily</h1><p id="next">As-salamu alaykum</p></header>
 <nav><button data-p="today" aria-current="page">Today</button><button data-p="times">Prayer</button><button data-p="learn">Learn</button><button data-p="tasbih">Tasbih</button></nav>
 <section id="today"><h2>My prayers today</h2><p id="streak"></p><div id="checks"></div>
 <script>
@@ -39,11 +49,6 @@ c.onchange=()=>{const a=(L[key(new Date())]||[]).filter(x=>x!==p);if(c.checked)a
 l.append(c,' '+p);box.append(l)})}
 draw();document.addEventListener('visibilitychange',draw);addEventListener('logload',()=>{try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){L={}}draw()})})();
 </script>
-<details id="acct"><summary>Account: save my streak</summary>
-<div id="out"><p><input id="em" type="email" placeholder="Email" autocomplete="email"></p><p><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"></p>
-<button id="in">Sign in</button> <button id="up">Create account</button></div>
-<div id="on" hidden><p id="who"></p><button id="off">Sign out</button></div>
-<p id="msg" role="status"></p><p><small>Your email and ticked prayers are stored online when you sign in. The app owner can view them.</small></p></details>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 (()=>{const g=i=>document.getElementById(i),say=t=>g('msg').textContent=t;
@@ -52,15 +57,15 @@ const db=supabase.createClient('https://uyxwupixvgqqxnbgdvlq.supabase.co','sb_pu
 let user=null,ready=false;
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const local=()=>{try{return JSON.parse(get('log'))||{}}catch(e){return{}}};
-async function push(){if(!user||!ready)return false;const{error}=await db.from('progress').upsert({user_id:user.id,log:local()});say(error?'Could not sync yet.':'Streak synced.');return!error}
+async function push(){if(!user||!ready)return false;const{error}=await db.from('progress').upsert({user_id:user.id,log:local()});say(error?'Could not sync yet.':'');return!error}
 async function pull(){if(!user)return;const{data,error}=await db.from('progress').select('log').maybeSingle();if(error){say('Could not sync yet.');return}
 if(get('owner')&&get('owner')!==user.id)put('log',null);put('owner',user.id);
 const L=local(),R=data?data.log:{};for(const d in R)L[d]=[...new Set([...(L[d]||[]),...R[d]])];
 put('log',JSON.stringify(L));ready=true;dispatchEvent(new Event('logload'));await push()}
-db.auth.onAuthStateChange((e,s)=>{const u=s?s.user:null,changed=(u&&u.id)!==(user&&user.id);user=u;g('out').hidden=!!u;g('on').hidden=!u;g('who').textContent=u?'Signed in as '+u.email:'';if(changed){ready=false;setTimeout(pull,0)}});
+db.auth.onAuthStateChange((e,s)=>{const u=s?s.user:null,changed=(u&&u.id)!==(user&&user.id);g('av').textContent=u?u.email[0].toUpperCase():'👤';if(u&&changed)acct.close();if(e==='INITIAL_SESSION'&&!u&&!get('seen')){put('seen','1');acct.showModal()}user=u;g('out').hidden=!!u;g('on').hidden=!u;g('who').textContent=u?'Signed in as '+u.email:'';if(changed){ready=false;setTimeout(pull,0)}});
 async function go(isNew){say('Please wait…');const c={email:g('em').value.trim(),password:g('pw').value};
 const{data,error}=await(isNew?db.auth.signUp({...c,options:{emailRedirectTo:location.href}}):db.auth.signInWithPassword(c));
-say(error?error.message:data.session?'Signed in.':'Check your email to confirm your account.')}
+say(error?error.message:data.session?'':'Check your email to confirm your account.')}
 g('in').onclick=()=>go(false);g('up').onclick=()=>go(true);
 g('off').onclick=async()=>{const ok=await push();await db.auth.signOut();if(ok){put('log',null);put('owner',null);dispatchEvent(new Event('logload'))}say('Signed out.')};
 addEventListener('logchange',()=>ready?push():pull());addEventListener('online',pull)})();
