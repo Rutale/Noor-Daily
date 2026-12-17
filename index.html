@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noor Daily</title><meta name="theme-color" content="#14524a">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:#eef3fb;--fg:#14213d;--card:#fff;--a:#1f3a93;--g:#f2c14e}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1126;--fg:#e8ecfa;--card:#17204a;--a:#4a66d1}}
+body{margin:0 auto;max-width:36rem;padding:1rem 1rem 6rem;background:var(--bg);color:var(--fg);font:1.05rem/1.6 system-ui,sans-serif}
+header{border-radius:8rem 8rem 24px 24px;padding:2.5rem 1rem 1.5rem;text-align:center;color:#fff;background:linear-gradient(#0d1747,#2b4bb0);border-bottom:6px solid var(--g)}
+header h1{font:2rem Georgia,serif;margin:0}#next{color:var(--g);font-size:1.25rem;margin:.5rem 0 0}
+details{background:var(--card);border-radius:16px;padding:1rem;margin:.7rem 0}summary{font-weight:700;cursor:pointer}
+button,select{font:inherit;border-radius:99px;padding:.4rem .8rem}
+button{border:0;background:var(--a);color:#fff;cursor:pointer}
+#t p{display:flex;justify-content:space-between;background:var(--card);border-radius:12px;padding:.6rem 1rem;margin:.4rem 0}
+#count{display:block;width:13rem;height:13rem;border-radius:50%;margin:1rem auto;font-size:3.5rem;border:8px solid var(--g)}
+#reset{display:block;margin:auto}[lang=ar]{font-size:1.6rem;line-height:2.2}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding:.5rem .5rem calc(.5rem + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:var(--fg)}nav button[aria-current=page]{background:var(--a);color:#fff}
+[hidden]{display:none!important}
+blockquote{margin:.7rem 0;padding:1rem;background:var(--card);border-left:5px solid var(--g);border-radius:12px}
+*{box-sizing:border-box}html{font-size:clamp(15px,4vw,18px)}body{width:100%;overflow-wrap:break-word}header{border-radius:min(8rem,25vw) min(8rem,25vw) 24px 24px}select{max-width:100%}#count{width:min(13rem,60vw);height:min(13rem,60vw)}nav button{min-width:0;padding:.5rem .2rem}
+@media(min-width:700px){body{max-width:52rem}nav{max-width:52rem;margin:auto;border-radius:20px 20px 0 0}#h{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}}
+nav{position:sticky;top:0;bottom:auto;z-index:5;margin:.5rem 0;border-radius:99px;padding:.4rem}body{padding-bottom:5rem}
+</style></head><body>
+<header><h1>Noor Daily</h1><p id="next">As-salamu alaykum</p></header>
+<nav><button data-p="today" aria-current="page">Today</button><button data-p="times">Prayer</button><button data-p="learn">Learn</button><button data-p="tasbih">Tasbih</button></nav>
+<section id="today"><h2>My prayers today</h2><p id="streak"></p><div id="checks"></div>
+<script>
+(()=>{let L={};try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){}
+const P=['Fajr','Dhuhr','Asr','Maghrib','Isha'],box=document.getElementById('checks');
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function draw(){const k=key(new Date()),done=L[k]||[];
+let d=new Date(),n=0;const full=()=>(L[key(d)]||[]).length===5;
+if(!full())d.setDate(d.getDate()-1);while(full()){n++;d.setDate(d.getDate()-1)}
+document.getElementById('streak').textContent='🔥 Streak: '+n+(n===1?' day':' days')+' · '+done.length+'/5 today';
+box.innerHTML='';P.forEach(p=>{const l=document.createElement('label'),c=document.createElement('input');l.style.cssText='display:block;padding:.5rem';c.type='checkbox';c.checked=done.includes(p);
+c.onchange=()=>{const a=(L[key(new Date())]||[]).filter(x=>x!==p);if(c.checked)a.push(p);L[key(new Date())]=a;try{localStorage.setItem('log',JSON.stringify(L))}catch(e){}draw()};
+l.append(c,' '+p);box.append(l)})}
+draw();document.addEventListener('visibilitychange',draw)})();
+</script>
+<h2>Verse of the day</h2><div id="v"></div><h2>Today’s hadiths</h2><div id="h"></div>
+<script>
+const V=[["Remember Me and I will remember you.","2:152"],["Seek help through patience and prayer. God is with the patient.","2:153"],["God does not burden a soul beyond what it can bear.","2:286"],["Do not lose heart or grieve.","3:139"],["Hearts find rest in the remembrance of God.","13:28"],["If you are grateful, I will give you more.","14:7"],["Do not despair of God’s mercy.","39:53"],["Whoever relies on God, He is enough for them.","65:3"],["With hardship comes ease.","94:5–6"],["I am near. I answer the caller who calls on Me.","2:186"],["The most honoured of you before God are the most mindful of Him.","49:13"],["Be good to your parents.","17:23"]];
+const H=[["Actions are judged by intentions.","Bukhari 1"],["None of you truly believes until he loves for his brother what he loves for himself.","Bukhari 13"],["Whoever believes in God and the Last Day should speak good or stay silent.","Bukhari 6018"],["The strong one is the one who controls himself when angry.","Bukhari 6114"],["The most beloved deeds to God are the consistent ones, even if small.","Bukhari 6464"],["The best of you are those who learn the Quran and teach it.","Bukhari 5027"],["God makes the way to Paradise easy for whoever seeks knowledge.","Muslim 2699"],["God looks at your hearts and deeds, not your appearance or wealth.","Muslim 2564"],["Purity is half of faith.","Muslim 223"],["Charity does not decrease wealth.","Muslim 2588"],["A Muslim is one from whose tongue and hand other Muslims are safe.","Bukhari 10"],["Your smile to your brother is a charity.","Tirmidhi 1956"]];
+const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const card=x=>'<blockquote>'+x[0]+'<br><small>'+x[1]+'</small></blockquote>';
+document.getElementById('v').innerHTML=card(V[day%V.length]);
+document.getElementById('h').innerHTML=[0,1,2].map(i=>card(H[(day*3+i)%H.length])).join('');
+</script></section>
+<section id="times" hidden>
+<h2>Prayer times today</h2>
+<p><label>Method <select id="m"><option value="3">Muslim World League</option><option value="2">ISNA (North America)</option><option value="4">Umm al-Qura (Makkah)</option><option value="5">Egypt</option><option value="1">Karachi</option></select></label>
+<label>Asr <select id="s"><option value="0">Standard</option><option value="1">Hanafi</option></select></label></p>
+<button id="go" style="padding:.5rem 1.2rem">Show times for my location</button>
+<div id="t" aria-live="polite"></div>
+<script>
+const $=i=>document.getElementById(i),T=$('t');
+function draw(d){T.innerHTML='<p>For '+d.day+'</p>'+['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map(k=>'<p><b>'+k+'</b>: '+d.t[k]+'</p>').join('')}
+try{$('m').value=localStorage.getItem('m')||'3';$('s').value=localStorage.getItem('s')||'0';const d=JSON.parse(localStorage.getItem('times'));if(d)draw(d)}catch(e){}
+$('go').onclick=()=>{T.textContent='Finding times…';
+navigator.geolocation.getCurrentPosition(async p=>{const R=Math.PI/180,la=p.coords.latitude*R,dl=(39.8262-p.coords.longitude)*R,k=21.4225*R;
+$('q').textContent='Face '+Math.round((Math.atan2(Math.sin(dl),Math.cos(la)*Math.tan(k)-Math.sin(la)*Math.cos(dl))/R+360)%360)+'° clockwise from true north.';
+try{
+const r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=${$('m').value}&school=${$('s').value}`);
+const j=await r.json(),d={t:j.data.timings,day:j.data.date.readable};draw(d);
+try{localStorage.setItem('times',JSON.stringify(d));localStorage.setItem('m',$('m').value);localStorage.setItem('s',$('s').value)}catch(e){}
+}catch(e){T.textContent='Could not load times. Check your internet and try again.'}},
+()=>T.textContent='Allow location access to see prayer times.')};
+</script>
+<h2>Qibla</h2><p id="q">Get your prayer times to see the Qibla direction.</p>
+</section><section id="learn" hidden><h2>Learn</h2>
+<h3>Faith</h3>
+<details><summary>Who is Allah?</summary><p>Allah is the Arabic word for God: One, the Creator, merciful, with no partner or equal.</p></details>
+<details><summary>The Prophet and the Quran</summary><p>Muslims believe Muhammad (peace be upon him) is the final messenger, and the Quran is God’s word revealed to him.</p></details>
+<h3>Worship</h3>
+<details><summary>Five Pillars</summary><ol>
+<li><b>Shahada:</b> declaring there is no god but God and Muhammad is His messenger</li>
+<li><b>Salah:</b> five daily prayers</li><li><b>Zakat:</b> annual charity</li>
+<li><b>Sawm:</b> fasting in Ramadan</li><li><b>Hajj:</b> pilgrimage to Makkah once, if able</li></ol></details>
+<details><summary>Six Articles of Faith</summary><p>Belief in God, His angels, His books, His messengers, the Last Day and divine decree.</p></details>
+<details><summary>How to make wudu</summary><ol>
+<li>Intend it in your heart and say “Bismillah”.</li><li>Wash your hands.</li><li>Rinse your mouth and nose.</li>
+<li>Wash your face.</li><li>Wash your arms up to and including the elbows, right first.</li>
+<li>Wipe your head and ears.</li><li>Wash your feet up to and including the ankles, right first.</li></ol>
+<p>Washing three times is recommended for each step except wiping.</p></details>
+<details><summary>How to pray, step by step</summary>
+<p>Before you start: make wudu, wear clean, modest clothes, use a clean spot and face the qibla.</p><ol>
+<li>Intend the prayer, raise your hands and say <i>Allahu akbar</i>.</li>
+<li>Stand with hands folded (some schools leave them at the sides). Recite Al-Fatiha, plus another passage in the first two units.</li>
+<li>Say <i>Allahu akbar</i> and bow. Say <i>Subhana rabbiyal-azim</i> three times.</li>
+<li>Rise saying <i>Sami‘a llahu liman hamidah</i>, then <i>Rabbana wa lakal-hamd</i>.</li>
+<li>Say <i>Allahu akbar</i> and prostrate. Say <i>Subhana rabbiyal-a‘la</i> three times.</li>
+<li>Sit, saying <i>Rabbighfir li</i>.</li><li>Prostrate again in the same way. That completes one unit (rakah).</li>
+<li>After the second unit, sit and recite the tashahhud. If the prayer has more units, stand and continue.</li>
+<li>In the final sitting, recite the tashahhud and blessings on the Prophet.</li>
+<li>Turn right, then left, each time saying <i>As-salamu alaykum wa rahmatullah</i>.</li></ol>
+<p>Units: Fajr 2, Dhuhr 4, Asr 4, Maghrib 3, Isha 4. Learn Al-Fatiha and the tashahhud from a teacher or trusted audio. Details vary between schools.</p></details>
+<details><summary>Daily duas</summary>
+<p dir="rtl" lang="ar">بِسْمِ اللَّهِ</p><p><i>Bismillah</i>: In the name of God (before eating)</p>
+<p dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ</p><p><i>Alhamdulillah</i>: Praise be to God (after eating)</p><p dir="rtl" lang="ar">رَبِّ زِدْنِي عِلْمًا</p><p><i>Rabbi zidni ilma</i>: My Lord, increase me in knowledge (for study)</p><p dir="rtl" lang="ar">أَسْتَغْفِرُ اللَّهَ</p><p><i>Astaghfirullah</i>: I seek God’s forgiveness</p><p dir="rtl" lang="ar">إِنْ شَاءَ اللَّهُ</p><p><i>In sha Allah</i>: If God wills (about future plans)</p></details>
+<details><summary>Surah Al-Ikhlas (112)</summary><p dir="rtl" lang="ar">قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ</p><p><i>Qul huwa Allahu ahad. Allahu-s-samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad</i>: Say: He is God, the One. God, the Eternal Refuge. He does not give birth, nor was He born. And there is none comparable to Him.</p></details>
+<h3>Character</h3>
+<details><summary>Honesty and trust</summary><p>Tell the truth, keep promises and return what you are entrusted with.</p></details>
+<details><summary>Family and neighbours</summary><p>Honour your parents, keep family ties and be kind to neighbours.</p></details>
+<details><summary>Everyday manners</summary><p>Greet with salam, say Bismillah before eating, eat with the right hand, and avoid backbiting.</p></details>
+</section><section id="tasbih" hidden>
+<h2>Tasbih counter</h2>
+<button id="count" aria-label="Add one">0</button><button id="reset">Reset</button>
+</section>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>{x.removeAttribute('aria-current');document.getElementById(x.dataset.p).hidden=x!==b});b.setAttribute('aria-current','page');scrollTo(0,0)});
+function next(){try{const d=JSON.parse(localStorage.getItem('times'));if(!d)return;const n=new Date(),now=n.getHours()*60+n.getMinutes(),m=k=>{const[a,b]=d.t[k].split(':');return +a*60+parseInt(b)};
+const k=['Fajr','Dhuhr','Asr','Maghrib','Isha'].find(k=>m(k)>now)||'Fajr';document.getElementById('next').textContent='Next: '+k+' at '+d.t[k].slice(0,5)}catch(e){}}
+next();setInterval(next,30000);
+</script>
+<script>
+let n=0;try{n=+localStorage.getItem('n')||0}catch(e){}
+const c=document.getElementById('count');
+function show(){c.textContent=n;try{localStorage.setItem('n',n)}catch(e){}}
+c.onclick=()=>{n++;show()};document.getElementById('reset').onclick=()=>{n=0;show()};show();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
