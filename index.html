@@ -21,6 +21,7 @@ blockquote{margin:.7rem 0;padding:1rem;background:var(--card);border-left:5px so
 *{box-sizing:border-box}html{font-size:clamp(15px,4vw,18px)}body{width:100%;overflow-wrap:break-word}header{border-radius:min(8rem,25vw) min(8rem,25vw) 24px 24px}select{max-width:100%}#count{width:min(13rem,60vw);height:min(13rem,60vw)}nav button{min-width:0;padding:.5rem .2rem}
 @media(min-width:700px){body{max-width:52rem}nav{max-width:52rem;margin:auto;border-radius:20px 20px 0 0}#h{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}}
 nav{position:sticky;top:0;bottom:auto;z-index:5;margin:.5rem 0;border-radius:99px;padding:.4rem}body{padding-bottom:5rem}
+input{font:inherit;width:100%;padding:.6rem;border-radius:12px;border:1px solid var(--a)}input[type=checkbox]{width:auto}
 </style></head><body>
 <header><h1>Noor Daily</h1><p id="next">As-salamu alaykum</p></header>
 <nav><button data-p="today" aria-current="page">Today</button><button data-p="times">Prayer</button><button data-p="learn">Learn</button><button data-p="tasbih">Tasbih</button></nav>
@@ -34,9 +35,35 @@ let d=new Date(),n=0;const full=()=>(L[key(d)]||[]).length===5;
 if(!full())d.setDate(d.getDate()-1);while(full()){n++;d.setDate(d.getDate()-1)}
 document.getElementById('streak').textContent='🔥 Streak: '+n+(n===1?' day':' days')+' · '+done.length+'/5 today';
 box.innerHTML='';P.forEach(p=>{const l=document.createElement('label'),c=document.createElement('input');l.style.cssText='display:block;padding:.5rem';c.type='checkbox';c.checked=done.includes(p);
-c.onchange=()=>{const a=(L[key(new Date())]||[]).filter(x=>x!==p);if(c.checked)a.push(p);L[key(new Date())]=a;try{localStorage.setItem('log',JSON.stringify(L))}catch(e){}draw()};
+c.onchange=()=>{const a=(L[key(new Date())]||[]).filter(x=>x!==p);if(c.checked)a.push(p);L[key(new Date())]=a;try{localStorage.setItem('log',JSON.stringify(L))}catch(e){}draw();dispatchEvent(new Event('logchange'))};
 l.append(c,' '+p);box.append(l)})}
-draw();document.addEventListener('visibilitychange',draw)})();
+draw();document.addEventListener('visibilitychange',draw);addEventListener('logload',()=>{try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){L={}}draw()})})();
+</script>
+<details id="acct"><summary>Account: save my streak</summary>
+<div id="out"><p><input id="em" type="email" placeholder="Email" autocomplete="email"></p><p><input id="pw" type="password" placeholder="Password (6+ characters)" autocomplete="current-password"></p>
+<button id="in">Sign in</button> <button id="up">Create account</button></div>
+<div id="on" hidden><p id="who"></p><button id="off">Sign out</button></div>
+<p id="msg" role="status"></p><p><small>Your email and ticked prayers are stored online when you sign in. The app owner can view them.</small></p></details>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+(()=>{const g=i=>document.getElementById(i),say=t=>g('msg').textContent=t;
+if(!window.supabase){say('Sign-in needs internet. Reconnect and reopen the app.');return}
+const db=supabase.createClient('https://uyxwupixvgqqxnbgdvlq.supabase.co','sb_publishable_9IGFCq95wV47GNeOxwXC5w_BWi5gmUc');
+let user=null,ready=false;
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const local=()=>{try{return JSON.parse(get('log'))||{}}catch(e){return{}}};
+async function push(){if(!user||!ready)return false;const{error}=await db.from('progress').upsert({user_id:user.id,log:local()});say(error?'Could not sync yet.':'Streak synced.');return!error}
+async function pull(){if(!user)return;const{data,error}=await db.from('progress').select('log').maybeSingle();if(error){say('Could not sync yet.');return}
+if(get('owner')&&get('owner')!==user.id)put('log',null);put('owner',user.id);
+const L=local(),R=data?data.log:{};for(const d in R)L[d]=[...new Set([...(L[d]||[]),...R[d]])];
+put('log',JSON.stringify(L));ready=true;dispatchEvent(new Event('logload'));await push()}
+db.auth.onAuthStateChange((e,s)=>{const u=s?s.user:null,changed=(u&&u.id)!==(user&&user.id);user=u;g('out').hidden=!!u;g('on').hidden=!u;g('who').textContent=u?'Signed in as '+u.email:'';if(changed){ready=false;setTimeout(pull,0)}});
+async function go(isNew){say('Please wait…');const c={email:g('em').value.trim(),password:g('pw').value};
+const{data,error}=await(isNew?db.auth.signUp({...c,options:{emailRedirectTo:location.href}}):db.auth.signInWithPassword(c));
+say(error?error.message:data.session?'Signed in.':'Check your email to confirm your account.')}
+g('in').onclick=()=>go(false);g('up').onclick=()=>go(true);
+g('off').onclick=async()=>{const ok=await push();await db.auth.signOut();if(ok){put('log',null);put('owner',null);dispatchEvent(new Event('logload'))}say('Signed out.')};
+addEventListener('logchange',()=>ready?push():pull());addEventListener('online',pull)})();
 </script>
 <h2>Verse of the day</h2><div id="v"></div><h2>Today’s hadiths</h2><div id="h"></div>
 <script>
