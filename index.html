@@ -129,6 +129,24 @@ try{localStorage.setItem('times',JSON.stringify(d));localStorage.setItem('m',$('
 }catch(e){T.textContent='Could not load times. Check your internet and try again.'}},
 ()=>T.textContent='Allow location access to see prayer times.')};
 </script>
+<h2>Prayer alerts</h2><p id="pa-t">Get a notification at each prayer time.</p><button id="pa" class="wide">Turn on alerts</button>
+<script>
+(()=>{const U='https://uyxwupixvgqqxnbgdvlq.supabase.co/functions/v1/push-subscribe',K='sb_publishable_9IGFCq95wV47GNeOxwXC5w_BWi5gmUc',V='BHRh8awqbEqdMMAqZYiZ3ky5vasnbqUXNo81b2PQ4PW416tQX3Ce-C2sI3IgAwwK9oIF9arzC2qWNfc-sSA02vo';
+const g=i=>document.getElementById(i),t=g('pa-t'),b=g('pa'),ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const ok='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const u8=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const post=o=>fetch(U,{method:'POST',headers:{'Content-Type':'application/json',apikey:K},body:JSON.stringify(o)});
+const pos=()=>new Promise((a,r)=>navigator.geolocation.getCurrentPosition(a,r,{timeout:15000}));
+async function sub(){const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(V)});
+const p=await pos(),j=s.toJSON(),r=await post({action:'subscribe',endpoint:j.endpoint,keys:j.keys,lat:p.coords.latitude,lon:p.coords.longitude,method:+g('m').value,school:+g('s').value});if(!r.ok)throw 0;return reg}
+function show(){const on=ls('alerts')==='1';t.textContent=on?'Alerts are on. Your phone will notify you at each prayer time.':'Get a notification at each prayer time.';b.textContent=on?'Turn off alerts':'Turn on alerts'}
+b.onclick=async()=>{if(!ok){t.textContent='Alerts need a newer browser. On iPhone, add Noor Daily to your Home Screen first.';return}
+if(ls('alerts')==='1'){try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s){await post({action:'unsubscribe',endpoint:s.endpoint});await s.unsubscribe()}}catch(e){}ls('alerts',null);show();return}
+t.textContent='Setting up…';try{if(await Notification.requestPermission()!=='granted'){t.textContent='Notifications are blocked. Allow them in your browser settings.';return}
+const reg=await sub();ls('alerts','1');show();reg.showNotification('Noor Daily',{body:'Prayer alerts are on ✓',icon:'icon-192.png'})}catch(e){t.textContent='Could not turn on alerts. Check your internet and location access, then try again.'}};
+show();if(ok&&ls('alerts')==='1'&&Notification.permission==='granted')sub().catch(()=>{});
+['m','s'].forEach(i=>g(i).addEventListener('change',()=>{if(ls('alerts')==='1')sub().catch(()=>{})}))})();
+</script>
 <h2>Qibla</h2>
 <div id="qc"><svg id="dial" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rose"><circle r="92" fill="none" stroke="#c9a35b" stroke-width="1.5"/><circle r="70" fill="none" stroke="#1f4332"/>
 <text y="-74" text-anchor="middle" fill="#efe7d2" font-size="14">N</text><text x="80" y="5" text-anchor="middle" fill="#93a39a" font-size="12">E</text><text y="90" text-anchor="middle" fill="#93a39a" font-size="12">S</text><text x="-80" y="5" text-anchor="middle" fill="#93a39a" font-size="12">W</text>

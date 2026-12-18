@@ -1,5 +1,10 @@
 // Change v1 to v2 (and so on) whenever you edit the app
-const V='noor-v14',F=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
+const V='noor-v15',F=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x))))));
 self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
+
+self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}
+e.waitUntil(self.registration.showNotification(d.title||'Noor Daily',{body:d.body||'',icon:'icon-192.png',badge:'icon-192.png',tag:d.tag||'prayer'}))});
+self.addEventListener('notificationclick',e=>{e.notification.close();
+e.waitUntil(clients.matchAll({type:'window'}).then(l=>l.length?l[0].focus():clients.openWindow('./')))});
