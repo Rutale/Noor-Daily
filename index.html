@@ -122,7 +122,6 @@ function draw(d){T.innerHTML='<p>For '+d.day+'</p>'+['Fajr','Sunrise','Dhuhr','A
 try{$('m').value=localStorage.getItem('m')||'3';$('s').value=localStorage.getItem('s')||'0';const d=JSON.parse(localStorage.getItem('times'));if(d)draw(d)}catch(e){}
 $('go').onclick=()=>{T.textContent='Finding times…';
 navigator.geolocation.getCurrentPosition(async p=>{const R=Math.PI/180,la=p.coords.latitude*R,dl=(39.8262-p.coords.longitude)*R,k=21.4225*R;
-$('q').textContent='Face '+Math.round((Math.atan2(Math.sin(dl),Math.cos(la)*Math.tan(k)-Math.sin(la)*Math.cos(dl))/R+360)%360)+'° clockwise from true north.';
 try{
 const r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=${$('m').value}&school=${$('s').value}`);
 const j=await r.json(),d={t:j.data.timings,day:j.data.date.readable};draw(d);
@@ -130,7 +129,35 @@ try{localStorage.setItem('times',JSON.stringify(d));localStorage.setItem('m',$('
 }catch(e){T.textContent='Could not load times. Check your internet and try again.'}},
 ()=>T.textContent='Allow location access to see prayer times.')};
 </script>
-<h2>Qibla</h2><p id="q">Get your prayer times to see the Qibla direction.</p>
+<h2>Qibla</h2>
+<div id="qc"><svg id="dial" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rose"><circle r="92" fill="none" stroke="#c9a35b" stroke-width="1.5"/><circle r="70" fill="none" stroke="#1f4332"/>
+<text y="-74" text-anchor="middle" fill="#efe7d2" font-size="14">N</text><text x="80" y="5" text-anchor="middle" fill="#93a39a" font-size="12">E</text><text y="90" text-anchor="middle" fill="#93a39a" font-size="12">S</text><text x="-80" y="5" text-anchor="middle" fill="#93a39a" font-size="12">W</text>
+<g id="kaaba"><rect x="-9" y="-97" width="18" height="18" rx="2" fill="#c9a35b"/><path d="M-9-91h18" stroke="#07140f" stroke-width="2"/></g></g>
+<path d="M0-58l8 16h-16z" fill="#efe7d2"/><circle r="3" fill="#c9a35b"/></svg>
+<p id="qt">Find the direction of the Qibla from where you are.</p><button id="qb" class="wide">Find Qibla</button></div>
+<script>
+(()=>{const g=i=>document.getElementById(i),R=Math.PI/180,txt=g('qt');let bear=null,head=null,on=false,aligned=false;
+const names=['north','north-east','east','south-east','south','south-west','west','north-west'],word=b=>names[Math.round(b/45)%8];
+function draw(){const k=g('kaaba'),r=g('rose');if(bear===null)return;
+r.setAttribute('transform','rotate('+(head===null?0:-head)+')');k.setAttribute('transform','rotate('+bear+')');
+if(head===null)return;const d=((bear-head+540)%360)-180,ad=Math.abs(d),al=ad<5;
+txt.textContent=al?'You are facing the Qibla ✓':'Turn '+(d>0?'right':'left')+' to face the Qibla';g('dial').style.filter=al?'drop-shadow(0 0 8px #c9a35b)':'none';
+if(al&&!aligned&&navigator.vibrate)navigator.vibrate(60);aligned=al}
+function onOri(e){let v=null;if(typeof e.webkitCompassHeading==='number')v=e.webkitCompassHeading;else if(e.alpha!==null&&(e.absolute||e.type==='deviceorientationabsolute'))v=360-e.alpha;
+if(v===null)return;const a=(screen.orientation&&screen.orientation.angle)||0;head=(v+a+360)%360;on=true;draw()}
+async function start(){txt.textContent='Finding your direction…';
+try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const s=await DeviceOrientationEvent.requestPermission();if(s!=='granted'){txt.textContent='Allow motion access to use the live compass.'}}}catch(e){}
+addEventListener('deviceorientationabsolute',onOri,true);addEventListener('deviceorientation',onOri,true);
+navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude*R,dl=(39.8262-p.coords.longitude)*R,k=21.4225*R;
+bear=(Math.atan2(Math.sin(dl),Math.cos(la)*Math.tan(k)-Math.sin(la)*Math.cos(dl))/R+360)%360;try{localStorage.setItem('qb',bear)}catch(e){}
+g('qb').hidden=true;draw();txt.textContent='Hold your phone flat and turn slowly…';
+setTimeout(()=>{if(!on)txt.textContent='This device has no compass sensor. The Qibla is to the '+word(bear)+'.'},2500)},
+()=>txt.textContent='Allow location access to find the Qibla.',{enableHighAccuracy:false})}
+g('qb').onclick=start;
+try{const s=parseFloat(localStorage.getItem('qb'));if(!isNaN(s)){bear=s;draw();txt.textContent='Qibla is to the '+word(s)+'. Tap to use the live compass.';g('qb').textContent='Start live compass'}}catch(e){}
+})();
+</script>
+<style>#qc{text-align:center}#dial{width:min(16rem,80%);display:block;margin:0 auto .5rem;transition:filter .2s}#rose{transition:transform .15s linear}</style>
 </section><section id="learn" hidden><h2>Learn</h2>
 <h3>Faith</h3>
 <details><summary>Who is Allah?</summary><p>Allah is the Arabic word for God: One, the Creator, merciful, with no partner or equal.</p></details>
