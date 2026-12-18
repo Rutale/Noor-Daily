@@ -29,6 +29,7 @@ dialog{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;bord
 dialog input{display:block;width:100%;margin:.7rem 0}.wide{display:block;width:100%;margin:.8rem 0;text-transform:uppercase}
 .alt{background:#fff;color:#1088c9;border:2px solid var(--line);border-bottom-width:5px}.link{background:none;border:0;color:#999}
 header [lang=ar]{text-align:center!important}#av:empty{background:#0e241b center/55% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a35b' stroke-width='1.8'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0116 0'/%3E%3C/svg%3E")}
+#inst{background:var(--card);border:1px solid var(--g);border-radius:16px;padding:1rem;margin:.8rem 0}#inst p{margin:.3rem 0 .6rem}#qr{background:none}#qr img,#qr canvas{border:8px solid #fff;border-radius:8px}
 </style><style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
 :root{color-scheme:dark;--bg:#07140f;--fg:#efe7d2;--mut:#93a39a;--card:#0e241b;--a:#c9a35b;--ad:#a37f3a;--g:#c9a35b;--line:#1f4332}
@@ -72,6 +73,20 @@ header [lang=ar]{text-align:center!important}#av:empty{background:#0e241b center
 <li>Read Surah Al-Kahf and send many blessings on the Prophet ﷺ.</li><li>Listen quietly to the khutbah.</li>
 <li>Make dua; there is an hour on Friday when du’a is accepted.</li></ul></details></div>
 <script>(()=>{const f=()=>{document.getElementById('fri').hidden=new Date().getDay()!==5};f();document.addEventListener('visibilitychange',f)})()</script>
+<div id="inst" hidden><b>Install Noor Daily</b><p id="it"></p><button id="ib">Install app</button> <button id="ix" class="link">Not now</button></div>
+<script>
+(()=>{const g=i=>document.getElementById(i),box=g('inst'),t=g('it');let ev=null;
+const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const done=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const hidden=Date.now()-(+ls('instx')||0)<6048e5;
+function show(msg,btn){if(done||hidden)return;t.textContent=msg;g('ib').hidden=!btn;box.hidden=false}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;show('Add it to your home screen to open it like an app, even offline.',true)});
+if(ios)show('Tap the Share button, then “Add to Home Screen”.',false);
+g('ib').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;box.hidden=true};
+g('ix').onclick=()=>{ls('instx',String(Date.now()));box.hidden=true};
+addEventListener('appinstalled',()=>box.hidden=true)})();
+</script>
 <h2>My prayers today</h2><p id="streak"></p><div id="checks"></div>
 <script>try{const d=new Date();document.getElementById("dt").textContent=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)+" · "+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})}catch(e){}</script>
 <script>
@@ -116,7 +131,16 @@ const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const card=x=>'<blockquote>'+x[0]+'<br><small>'+x[1]+'</small></blockquote>';
 document.getElementById('v').innerHTML=card(V[day%V.length]);
 document.getElementById('h').innerHTML=[0,1,2].map(i=>card(H[(day*3+i)%H.length])).join('');
-</script></section>
+</script><h2>Share Noor Daily</h2><button id="sh" class="wide">Share with friends</button><button id="qrb" class="wide alt">Show QR code</button><div id="qr" style="display:flex;justify-content:center;padding:1rem"></div><p id="sht" role="status"></p>
+<script>
+(()=>{const g=i=>document.getElementById(i),url=location.origin+location.pathname;
+g('sh').onclick=async()=>{const d={title:'Noor Daily',text:'Prayer times, Qibla, daily verses and hadiths. Try Noor Daily:',url};
+try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(url);g('sht').textContent='Link copied. Paste it to a friend.'}}catch(e){}};
+g('qrb').onclick=()=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+s.onload=()=>{g('qr').innerHTML='';new QRCode(g('qr'),{text:url,width:200,height:200,colorDark:'#07140f',colorLight:'#ffffff'});g('sht').textContent='Friends can scan this with their camera.'};
+s.onerror=()=>g('sht').textContent='QR needs internet. Connect and try again.';document.head.appendChild(s)}})();
+</script>
+</section>
 <section id="times" hidden>
 <h2>Prayer times today</h2>
 <p><label>Method <select id="m"><option value="3">Muslim World League</option><option value="2">ISNA (North America)</option><option value="4">Umm al-Qura (Makkah)</option><option value="5">Egypt</option><option value="1">Karachi</option></select></label>
