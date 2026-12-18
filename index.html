@@ -30,6 +30,18 @@ dialog input{display:block;width:100%;margin:.7rem 0}.wide{display:block;width:1
 .alt{background:#fff;color:#1088c9;border:2px solid var(--line);border-bottom-width:5px}.link{background:none;border:0;color:#999}
 header [lang=ar]{text-align:center!important}#av:empty{background:#0e241b center/55% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a35b' stroke-width='1.8'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0116 0'/%3E%3C/svg%3E")}
 #inst{background:var(--card);border:1px solid var(--g);border-radius:16px;padding:1rem;margin:.8rem 0}#inst p{margin:.3rem 0 .6rem}#qr{background:none}#qr img,#qr canvas{border:8px solid #fff;border-radius:8px}
+.sr{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;margin:.4rem 0;padding:.7rem .9rem;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:14px;font-weight:400}
+.sr .n{min-width:2rem;height:2rem;display:grid;place-items:center;border:1px solid var(--g);border-radius:50%;color:var(--g);font-size:.85rem;flex:none}.sr small{color:var(--mut)}.sr .sa{margin-left:auto;font:700 1.4rem Amiri,serif;color:var(--g)}
+.qbar{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem 0;background:var(--bg)}.qbar button{padding:.4rem .8rem}
+.ay{padding:1rem .6rem;border-bottom:1px solid var(--line);border-radius:10px;cursor:pointer}.ay.mk{background:var(--card);border-left:3px solid var(--g)}
+.at{font:400 var(--qsz,1.7rem)/2.2 Amiri,"Traditional Arabic",serif;margin:0}.ae{margin:.3rem 0 0;color:var(--mut)}
+nav button{font-size:.7rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.tile{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.8rem .3rem;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:16px;font-weight:400}.tile svg{width:3.6rem;height:3.6rem}.tile b{color:var(--g)}.tile span{font:1.1rem Amiri,serif;color:var(--mut)}
+#gx{position:absolute;top:1rem;right:1rem;background:none;border:0;color:var(--mut);z-index:2}#gd{padding:1.2rem max(1rem,calc(50vw - 17rem)) 2rem}
+#gp{height:6px;margin:.4rem 2.5rem 1rem 0;background:var(--line);border-radius:9px}#gp i{display:block;height:100%;width:0;background:var(--g);border-radius:9px;transition:width .25s}
+#gsv svg{width:min(14rem,60vw);height:min(14rem,60vw);background:var(--card);border:1px solid var(--line);border-radius:24px}#gn{color:var(--mut);font-size:.85rem;margin:.6rem 0 0}#gt{margin:.2rem 0}#gar{font:700 1.6rem Amiri,serif;color:var(--g);margin:0}
+.say{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem;margin:.6rem 0}.sa2{font:400 1.6rem/2 Amiri,serif;margin:0;color:var(--fg)}.tr{font-style:italic;margin:.2rem 0;color:var(--g)}.en{margin:0;color:var(--mut)}
+.gnav{display:flex;gap:.6rem;margin:1rem 0}.gnav button{flex:1;padding:.8rem}
 </style><style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
 :root{color-scheme:dark;--bg:#07140f;--fg:#efe7d2;--mut:#93a39a;--card:#0e241b;--a:#c9a35b;--ad:#a37f3a;--g:#c9a35b;--line:#1f4332}
@@ -66,7 +78,7 @@ header [lang=ar]{text-align:center!important}#av:empty{background:#0e241b center
 <div id="on" hidden><p id="who"></p><p>Your progress saves automatically.</p><button id="off" class="wide alt">Sign out</button></div>
 <p id="msg" role="status"></p><p><small>Your email and ticked prayers are stored online when you sign in. The app owner can view them.</small></p></dialog>
 <header><button id="av" aria-label="Account" onclick="acct.showModal()"></button><h1>Noor Daily</h1><p dir="rtl" lang="ar" style="margin:0;text-align:left">السَّلَامُ عَلَيْكُمْ</p><p id="dt"></p><p id="next"></p></header>
-<nav><button data-p="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>Today</button><button data-p="times"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Prayer</button><button data-p="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg>Learn</button><button data-p="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="18" cy="16" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="6" cy="16" r="2"/><circle cx="6" cy="9" r="2"/></svg>Tasbih</button></nav>
+<nav><button data-p="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>Today</button><button data-p="times"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Prayer</button><button data-p="quran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Quran</button><button data-p="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg>Learn</button><button data-p="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="18" cy="16" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="6" cy="16" r="2"/><circle cx="6" cy="9" r="2"/></svg>Tasbih</button></nav>
 <section id="today"><div id="fri" hidden><h2 dir="rtl" lang="ar" style="text-align:center;font-size:2rem">جُمُعَة مُبَارَكَة</h2>
 <details open><summary>Jumu’ah today</summary><ul>
 <li>Take a bath (ghusl) and wear your best clean clothes.</li><li>Go to the mosque early.</li>
@@ -125,8 +137,8 @@ addEventListener('logchange',()=>ready?push():pull());addEventListener('online',
 </script>
 <h2>Verse of the day</h2><div id="v"></div><h2>Today’s hadiths</h2><div id="h"></div>
 <script>
-const V=[["Remember Me and I will remember you.","2:152"],["Seek help through patience and prayer. God is with the patient.","2:153"],["God does not burden a soul beyond what it can bear.","2:286"],["Do not lose heart or grieve.","3:139"],["Hearts find rest in the remembrance of God.","13:28"],["If you are grateful, I will give you more.","14:7"],["Do not despair of God’s mercy.","39:53"],["Whoever relies on God, He is enough for them.","65:3"],["With hardship comes ease.","94:5–6"],["I am near. I answer the caller who calls on Me.","2:186"],["The most honoured of you before God are the most mindful of Him.","49:13"],["Be good to your parents.","17:23"]];
-const H=[["Actions are judged by intentions.","Bukhari 1"],["None of you truly believes until he loves for his brother what he loves for himself.","Bukhari 13"],["Whoever believes in God and the Last Day should speak good or stay silent.","Bukhari 6018"],["The strong one is the one who controls himself when angry.","Bukhari 6114"],["The most beloved deeds to God are the consistent ones, even if small.","Bukhari 6464"],["The best of you are those who learn the Quran and teach it.","Bukhari 5027"],["God makes the way to Paradise easy for whoever seeks knowledge.","Muslim 2699"],["God looks at your hearts and deeds, not your appearance or wealth.","Muslim 2564"],["Purity is half of faith.","Muslim 223"],["Charity does not decrease wealth.","Muslim 2588"],["A Muslim is one from whose tongue and hand other Muslims are safe.","Bukhari 10"],["Your smile to your brother is a charity.","Tirmidhi 1956"]];
+const V=[["Remember Me and I will remember you.","2:152"],["Seek help through patience and prayer. God is with the patient.","2:153"],["God does not burden a soul beyond what it can bear.","2:286"],["Do not lose heart or grieve.","3:139"],["Hearts find rest in the remembrance of God.","13:28"],["If you are grateful, I will give you more.","14:7"],["Do not despair of God’s mercy.","39:53"],["Whoever relies on God, He is enough for them.","65:3"],["With hardship comes ease.","94:5–6"],["I am near. I answer the caller who calls on Me.","2:186"],["The most honoured of you before God are the most mindful of Him.","49:13"],["Be good to your parents.","17:23"],["Say: My Lord, increase me in knowledge.","20:114"],["Prayer keeps you away from shameful and wrong deeds.","29:45"],["God commands justice, kindness and giving to relatives.","16:90"],["Remember God often.","33:41"],["When you have decided, put your trust in God.","3:159"],["God: there is no god but Him, the Ever-Living, the Sustainer of all.","2:255"],["Be kind to parents, relatives, orphans, the needy and neighbours.","4:36"]];
+const H=[["Actions are judged by intentions.","Bukhari 1"],["None of you truly believes until he loves for his brother what he loves for himself.","Bukhari 13"],["Whoever believes in God and the Last Day should speak good or stay silent.","Bukhari 6018"],["The strong one is the one who controls himself when angry.","Bukhari 6114"],["The most beloved deeds to God are the consistent ones, even if small.","Bukhari 6464"],["The best of you are those who learn the Quran and teach it.","Bukhari 5027"],["God makes the way to Paradise easy for whoever seeks knowledge.","Muslim 2699"],["God looks at your hearts and deeds, not your appearance or wealth.","Muslim 2564"],["Purity is half of faith.","Muslim 223"],["Charity does not decrease wealth.","Muslim 2588"],["A Muslim is one from whose tongue and hand other Muslims are safe.","Bukhari 10"],["Your smile to your brother is a charity.","Tirmidhi 1956"],["Make things easy and do not make them hard.","Bukhari 69"],["Whoever shows no mercy will be shown no mercy.","Bukhari 5997"],["None of you truly believes until I am dearer to him than his parents and children.","Bukhari 15"],["Each of you is a shepherd and is responsible for those under his care.","Bukhari 893"],["Beware of suspicion, for suspicion is the worst of speech.","Bukhari 6066"],["Modesty is part of faith.","Bukhari 24"],["Whoever does not thank people has not thanked God.","Tirmidhi 1954"],["God is pure and accepts only what is pure.","Muslim 1015"]];
 const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const card=x=>'<blockquote>'+x[0]+'<br><small>'+x[1]+'</small></blockquote>';
 document.getElementById('v').innerHTML=card(V[day%V.length]);
@@ -155,7 +167,7 @@ $('go').onclick=()=>{T.textContent='Finding times…';
 navigator.geolocation.getCurrentPosition(async p=>{const R=Math.PI/180,la=p.coords.latitude*R,dl=(39.8262-p.coords.longitude)*R,k=21.4225*R;
 try{
 const r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=${$('m').value}&school=${$('s').value}`);
-const j=await r.json(),d={t:j.data.timings,day:j.data.date.readable};draw(d);
+const j=await r.json(),d={t:j.data.timings,day:j.data.date.readable,ts:Date.now()};draw(d);
 try{localStorage.setItem('times',JSON.stringify(d));localStorage.setItem('m',$('m').value);localStorage.setItem('s',$('s').value)}catch(e){}
 }catch(e){T.textContent='Could not load times. Check your internet and try again.'}},
 ()=>T.textContent='Allow location access to see prayer times.')};
@@ -177,6 +189,18 @@ t.textContent='Setting up…';try{if(await Notification.requestPermission()!=='g
 const reg=await sub();ls('alerts','1');show();reg.showNotification('Noor Daily',{body:'Prayer alerts are on ✓',icon:'icon-192.png'})}catch(e){t.textContent='Could not turn on alerts. Check your internet and location access, then try again.'}};
 show();if(ok&&ls('alerts')==='1'&&Notification.permission==='granted')sub().catch(()=>{});
 ['m','s'].forEach(i=>g(i).addEventListener('change',()=>{if(ls('alerts')==='1')sub().catch(()=>{})}))})();
+</script>
+<h2>Adhan</h2><p><label style="display:flex;gap:.7rem;align-items:center"><input type="checkbox" id="adh"> Play the adhan when the app is open at prayer time</label></p><button id="adp" class="wide alt">Preview adhan</button>
+<p id="adt"><small>Phone notifications cannot play a custom adhan sound. With this on, Noor Daily plays the adhan itself while the app is open, after you have tapped Preview once.</small></p>
+<script>
+(()=>{const g=i=>document.getElementById(i),a=new Audio('adhan.mp3'),t=g('adt'),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+g('adh').checked=ls('adhan')==='1';g('adh').onchange=e=>ls('adhan',e.target.checked?'1':null);
+a.onerror=()=>t.textContent='No adhan.mp3 file was found. Add an adhan recording named adhan.mp3 to your app files to use this.';
+a.onended=()=>g('adp').textContent='Preview adhan';
+g('adp').onclick=()=>{if(!a.paused){a.pause();g('adp').textContent='Preview adhan';return}a.currentTime=0;a.play().then(()=>g('adp').textContent='Stop').catch(()=>{})};
+setInterval(()=>{if(ls('adhan')!=='1'||!a.paused)return;let d;try{d=JSON.parse(ls('times'))}catch(e){}
+if(!d||!d.ts||new Date(d.ts).toDateString()!==new Date().toDateString())return;const n=new Date(),now=n.getHours()*60+n.getMinutes();
+for(const p of ['Fajr','Dhuhr','Asr','Maghrib','Isha']){const[x,y]=d.t[p].split(':'),key=p+n.toDateString();if(+x*60+parseInt(y)===now&&ls('adhanlast')!==key){ls('adhanlast',key);a.currentTime=0;a.play().then(()=>g('adp').textContent='Stop').catch(()=>t.textContent='Your browser blocked automatic sound. Tap Preview once while the app is open.')}}},15000)})();
 </script>
 <h2>Qibla</h2>
 <div id="qc"><svg id="dial" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rose"><circle r="92" fill="none" stroke="#c9a35b" stroke-width="1.5"/><circle r="70" fill="none" stroke="#1f4332"/>
@@ -208,9 +232,25 @@ try{const s=parseFloat(localStorage.getItem('qb'));if(!isNaN(s)){bear=s;draw();t
 </script>
 <style>#qc{text-align:center}#dial{width:min(16rem,80%);display:block;margin:0 auto .5rem;transition:filter .2s}#rose{transition:transform .15s linear}</style>
 </section><section id="learn" hidden><h2>Learn</h2>
+<h3>Step-by-step guides</h3><div class="tiles"><button class="tile" data-g="wudu"></button><button class="tile" data-g="ghusl"></button><button class="tile" data-g="salah"></button></div>
 <h3>Faith</h3>
 <details><summary>Who is Allah?</summary><p>Allah is the Arabic word for God: One, the Creator, merciful, with no partner or equal.</p></details>
 <details><summary>The Prophet and the Quran</summary><p>Muslims believe Muhammad (peace be upon him) is the final messenger, and the Quran is God’s word revealed to him.</p></details>
+<details><summary>The Five Pillars in detail</summary>
+<p><b>Shahada:</b></p><p dir="rtl" lang="ar">أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّهِ</p><p>I bear witness that there is no god but God, and that Muhammad is the messenger of God.</p>
+<p><b>Salah:</b> five daily prayers at set times, facing the Qibla.</p>
+<p><b>Zakat:</b> a yearly charity, commonly 2.5% of savings above a minimum amount (nisab) held for a lunar year, given to those in need.</p>
+<p><b>Sawm:</b> fasting in Ramadan from dawn to sunset, avoiding food, drink and marital relations. The ill, travellers and others have allowances and make up missed days later.</p>
+<p><b>Hajj:</b> pilgrimage to Makkah in Dhul Hijjah, once in a lifetime for those who are able.</p></details>
+<details><summary>Ramadan basics</summary>
+<p>Ramadan is the ninth month of the Islamic calendar, when the Quran began to be revealed. Muslims fast each day, eat <i>suhoor</i> before dawn and break the fast with <i>iftar</i> at Maghrib, often with dates and water.</p>
+<p>Many pray extra night prayers (taraweeh), read the Quran and give more charity. The last ten nights include Laylat al-Qadr, the Night of Power, better than a thousand months (Quran 97). Ramadan ends with Eid al-Fitr.</p></details>
+<details><summary>Duas for daily life</summary>
+<p dir="rtl" lang="ar">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</p><p><i>Bismika Allahumma amutu wa ahya</i>: In Your name, O God, I die and I live (before sleep)</p><p dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</p><p><i>Alhamdu lillahil-ladhi ahyana ba‘da ma amatana wa ilayhin-nushur</i>: Praise be to God who gave us life after causing us to die, and to Him is the return (on waking)</p><p dir="rtl" lang="ar">اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ</p><p><i>Allahummaftah li abwaba rahmatik</i>: O God, open for me the doors of Your mercy (entering the mosque)</p><p dir="rtl" lang="ar">بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</p><p><i>Bismillahi tawakkaltu ‘ala Allah, wa la hawla wa la quwwata illa billah</i>: In God’s name; I rely on God; there is no power or strength except with God (leaving home)</p></details>
+<details><summary>Dhikr after prayer</summary><p>Many Muslims say these after each prayer:</p>
+<p dir="rtl" lang="ar">سُبْحَانَ اللَّهِ</p><p><i>SubhanAllah</i> ×33: Glory be to God</p>
+<p dir="rtl" lang="ar">الْحَمْدُ لِلَّهِ</p><p><i>Alhamdulillah</i> ×33: Praise be to God</p>
+<p dir="rtl" lang="ar">اللَّهُ أَكْبَرُ</p><p><i>Allahu akbar</i> ×34: God is the Greatest</p><p>Use the Tasbih tab to count.</p></details>
 <h3>Worship</h3>
 <details><summary>Five Pillars</summary><ol>
 <li><b>Shahada:</b> declaring there is no god but God and Muhammad is His messenger</li>
@@ -248,7 +288,35 @@ try{const s=parseFloat(localStorage.getItem('qb'));if(!isNaN(s)){bear=s;draw();t
 <details><summary>Honesty and trust</summary><p>Tell the truth, keep promises and return what you are entrusted with.</p></details>
 <details><summary>Family and neighbours</summary><p>Honour your parents, keep family ties and be kind to neighbours.</p></details>
 <details><summary>Everyday manners</summary><p>Greet with salam, say Bismillah before eating, eat with the right hand, and avoid backbiting.</p></details>
-</section><section id="tasbih" hidden>
+</section><section id="quran" hidden>
+<div id="qul"><h2>Quran</h2><div id="qulast"></div><input id="qus" type="search" placeholder="Search a surah" aria-label="Search a surah" style="width:100%;margin:.6rem 0"><div id="qulist">Loading…</div></div>
+<div id="qurd" hidden><div class="qbar"><button id="quback">← Surahs</button><b id="qutitle"></b><span><button id="qum" aria-label="Smaller text">A−</button> <button id="qup" aria-label="Larger text">A+</button></span></div><div id="qua"></div></div>
+<p><small>Arabic: Uthmani text. English: Sahih International. Loaded from alquran.cloud and saved on your device once opened. Tap a verse to mark where you stopped.</small></p>
+<script>
+(()=>{const g=i=>document.getElementById(i),API='https://api.alquran.cloud/v1/';let S=[],sz=+(localStorage.getItem('qsz'))||1.7;
+const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+async function load(path,key){const c=ls(key);if(c)return JSON.parse(c);const r=await fetch(API+path);if(!r.ok)throw 0;const d=(await r.json()).data;ls(key,JSON.stringify(d));return d}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+function last(){const l=JSON.parse(ls('qlast')||'null'),b=g('qulast');b.innerHTML='';if(!l||!S.length)return;const s=S.find(x=>x.number===l.n);if(!s)return;
+const c=el('button','sr');c.append(el('span','n','▶'),(()=>{const d=el('span');d.append(el('b',0,'Continue reading'),el('br'),el('small',0,s.englishName+', verse '+l.a));return d})());c.onclick=()=>open(l.n,l.a);b.append(c)}
+function draw(){const q=g('qus').value.trim().toLowerCase(),L=g('qulist');L.innerHTML='';
+S.filter(s=>!q||(s.englishName+' '+s.englishNameTranslation+' '+s.number).toLowerCase().includes(q)).forEach(s=>{const b=el('button','sr');
+const m=el('span');m.append(el('b',0,s.englishName),el('br'),el('small',0,s.englishNameTranslation+' · '+s.numberOfAyahs+' verses'));
+const a=el('span','sa',s.name);a.lang='ar';a.dir='rtl';b.append(el('span','n',s.number),m,a);b.onclick=()=>open(s.number);L.append(b)})}
+async function init(){try{S=await load('surah','q:list');draw();last()}catch(e){g('qulist').textContent='Connect to the internet once to load the surah list.'}}
+async function open(n,ay){g('qul').hidden=true;g('qurd').hidden=false;const s=S.find(x=>x.number===n);g('qutitle').textContent=s?s.englishName:'Surah '+n;const A=g('qua');A.textContent='Loading…';scrollTo(0,0);
+try{const d=await load('surah/'+n+'/editions/quran-uthmani,en.sahih','q:'+n),a=d[0].ayahs,e=d[1].ayahs,l=JSON.parse(ls('qlast')||'null');A.innerHTML='';
+a.forEach((x,i)=>{const w=el('div','ay');w.id='ay'+x.numberInSurah;const t=el('p','at',x.text+' ﴿'+ar(x.numberInSurah)+'﴾');t.lang='ar';t.dir='rtl';w.append(t,el('p','ae',e[i].text));
+if(l&&l.n===n&&l.a===x.numberInSurah)w.classList.add('mk');
+w.onclick=()=>{A.querySelectorAll('.mk').forEach(m=>m.classList.remove('mk'));w.classList.add('mk');ls('qlast',JSON.stringify({n,a:x.numberInSurah}))};A.append(w)});
+if(ay){const t=g('ay'+ay);if(t)t.scrollIntoView()}}catch(e){A.textContent='Connect to the internet to open this surah. Surahs you have opened before work offline.'}}
+g('quback').onclick=()=>{g('qurd').hidden=true;g('qul').hidden=false;last();scrollTo(0,0)};
+const fs=()=>{document.documentElement.style.setProperty('--qsz',sz+'rem');ls('qsz',String(sz))};fs();
+g('qup').onclick=()=>{sz=Math.min(3,sz+.2);fs()};g('qum').onclick=()=>{sz=Math.max(1.2,sz-.2);fs()};
+g('qus').oninput=draw;window.quranOpen=(n,a)=>{document.querySelector('nav [data-p=quran]').click();open(n,a)};init()})();
+</script></section>
+<section id="tasbih" hidden>
 <h2>Tasbih counter</h2>
 <button id="count" aria-label="Add one">0</button><button id="reset">Reset</button>
 </section>
@@ -264,4 +332,84 @@ const c=document.getElementById('count');
 function show(){c.textContent=n;try{localStorage.setItem('n',n)}catch(e){}}
 c.onclick=()=>{n++;show()};document.getElementById('reset').onclick=()=>{n=0;show()};show();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script></body></html>
+</script><dialog id="gd"><button id="gx" aria-label="Close">✕</button><div id="gp"><i></i></div><div id="gsv"></div><p id="gn"></p><h2 id="gt"></h2><p id="gar" lang="ar" dir="rtl"></p><p id="gb"></p><div id="gs"></div><div id="gbt"></div>
+<div class="gnav"><button id="gback" class="alt">Back</button><button id="gnext">Next</button></div><p><small>Details can differ between schools. Ask a knowledgeable person.</small></p></dialog>
+<script>
+(()=>{const C='#efe7d2',G='#c9a35b',W='#6fc3d9',g=i=>document.getElementById(i);
+const S=(b,x='')=>'<svg viewBox="0 0 120 120" role="img" aria-hidden="true"><g fill="none" stroke="'+C+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">'+b+'</g>'+x+'</svg>';
+const L=p=>'<polyline points="'+p+'"/>',hd=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+C+'" stroke="none"/>';
+const gr='<path d="M8 110h104" stroke="'+G+'" stroke-width="2"/>';
+const dr=(x,y)=>'<path d="M'+x+' '+y+'c-4 6-6 9-6 12a6 6 0 0012 0c0-3-2-6-6-12z" fill="'+W+'" stroke="none"/>';
+const gold=p=>'<polyline stroke="'+G+'" points="'+p+'"/>';
+const face='<circle cx="60" cy="62" r="32"/>';
+const front=hd(60,22)+L('60,34 60,72')+L('60,40 44,66')+L('60,40 76,66')+L('60,72 48,106')+L('60,72 72,106');
+const frontS=(x)=>S(front.replace(hd(60,22),'')+x,hd(60,22));
+const I={
+ takbir:S(gr+L('60,66 60,88 60,108')+L('60,66 60,38')+L('60,40 70,52 70,30'),hd(62,25)),
+ qiyam:S(gr+L('60,66 60,88 60,108')+L('60,66 60,38')+L('60,40 70,54 61,47'),hd(62,25)),
+ ruku:S(gr+L('46,64 46,86 46,108')+L('46,64 88,62')+L('86,64 47,86'),hd(99,63)),
+ sujood:S(gr+L('22,108 42,106 56,72')+L('56,72 80,92')+L('80,92 86,108'),hd(94,100)),
+ julus:S(gr+L('86,104 60,106 58,94')+L('58,94 58,52')+L('58,54 68,76 82,96'),hd(60,40)),
+ salam:S(gr+L('86,104 60,106 58,94')+L('58,94 58,52')+L('58,54 68,76 82,96')+'<path d="M74 28q12-10 24 0M92 22l6 6-8 3" stroke="'+G+'"/>',hd(64,40)),
+ heart:S('<path d="M60 94C18 64 30 28 60 52 90 28 102 64 60 94z" stroke="'+G+'"/>'),
+ hands:S('<path d="M28 62h22v28a11 11 0 01-22 0z"/><path d="M70 62h22v28a11 11 0 01-22 0z"/>',dr(39,24)+dr(81,24)+dr(60,40)),
+ mouth:S(face+'<path d="M44 72q16 12 32 0" stroke="'+G+'"/>',dr(60,2)),
+ nose:S(face+'<path d="M60 48v20l-8 4" stroke="'+G+'"/>',dr(60,2)),
+ face:S(face+'<path d="M34 104q26 12 52 0" stroke="'+G+'"/>',dr(60,2)),
+ arms:S('<path d="M18 98L86 48"/><circle cx="86" cy="48" r="6" stroke="'+G+'"/>',dr(36,62)+dr(54,50)+dr(26,86)),
+ head:S('<circle cx="60" cy="68" r="32"/><path d="M26 56q34-40 68 0M86 50l8 6-10 4" stroke="'+G+'"/>'),
+ ears:S('<circle cx="60" cy="62" r="30"/><path d="M26 54q-12 10 0 22M94 54q12 10 0 22" stroke="'+G+'"/>'),
+ feet:S('<ellipse cx="40" cy="68" rx="14" ry="28"/><ellipse cx="80" cy="68" rx="14" ry="28"/><path d="M32 30h.1M40 28h.1M48 30h.1M72 30h.1M80 28h.1M88 30h.1" stroke="'+G+'"/>',dr(60,2)),
+ tick:S('<circle cx="60" cy="60" r="38" stroke="'+G+'"/><path d="M42 62l13 13 24-28" stroke="'+G+'"/>'),
+ shower:S(front,dr(30,8)+dr(88,8)+dr(24,40)+dr(96,40)+dr(60,-2)),
+ right:frontS(gold('60,40 44,66')+gold('60,72 48,106')+gold('60,34 60,72')),
+ left:frontS(gold('60,40 76,66')+gold('60,72 72,106')+gold('60,34 60,72'))};
+const A=(ar,tr,en)=>({ar,tr,en});
+const GU={
+wudu:{n:'Wudu',ar:'الوضوء',icon:'hands',steps:[
+{i:'heart',t:'Intention',ar:'النية',b:'Make the intention in your heart to purify yourself for prayer, then begin with God’s name.',say:[A('بِسْمِ اللَّهِ','Bismillah','In the name of God')]},
+{i:'hands',t:'Wash your hands',ar:'غسل الكفين',b:'Wash both hands up to the wrists, three times.'},
+{i:'mouth',t:'Rinse your mouth',ar:'المضمضة',b:'Take water into your mouth and rinse it, three times.'},
+{i:'nose',t:'Clean your nose',ar:'الاستنشاق',b:'Sniff a little water into your nose and blow it out, three times.'},
+{i:'face',t:'Wash your face',ar:'غسل الوجه',b:'Wash from forehead to chin and from ear to ear, three times.'},
+{i:'arms',t:'Wash your arms',ar:'غسل اليدين إلى المرفقين',b:'Wash the right arm up to and including the elbow, then the left, three times each.'},
+{i:'head',t:'Wipe your head',ar:'مسح الرأس',b:'Wipe your wet hands over your head once.'},
+{i:'ears',t:'Wipe your ears',ar:'مسح الأذنين',b:'Wipe the insides and backs of your ears with your wet fingers, once.'},
+{i:'feet',t:'Wash your feet',ar:'غسل الرجلين',b:'Wash the right foot up to and including the ankle, then the left, three times each. Wash between the toes.'},
+{i:'tick',t:'Finish with a dua',ar:'الدعاء بعد الوضوء',b:'You are ready to pray.',say:[A('أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ','Ashhadu an la ilaha illa Allah wahdahu la sharika lah, wa ashhadu anna Muhammadan abduhu wa rasuluh','I bear witness that there is no god but God alone, with no partner, and that Muhammad is His servant and messenger.')]}]},
+ghusl:{n:'Ghusl',ar:'الغسل',icon:'shower',steps:[
+{i:'heart',t:'Intention',ar:'النية',b:'Ghusl (a full wash) is needed after sexual relations, and at the end of menstruation or postnatal bleeding. It is also recommended before Friday prayer and Eid. Make the intention in your heart and begin with God’s name.',say:[A('بِسْمِ اللَّهِ','Bismillah','In the name of God')]},
+{i:'hands',t:'Wash your hands',ar:'غسل الكفين',b:'Wash both hands three times.'},
+{i:'tick',t:'Remove any impurity',ar:'إزالة النجاسة',b:'Wash away any impurity from the body, in private.'},
+{i:'face',t:'Make wudu',ar:'الوضوء',b:'Make wudu as you do for prayer. You may leave washing your feet until the end.'},
+{i:'shower',t:'Pour water over your head',ar:'صب الماء على الرأس',b:'Pour water over your head three times, making sure it reaches the roots of your hair.'},
+{i:'right',t:'Wash your right side',ar:'غسل الشق الأيمن',b:'Wash the right side of your body from shoulder to foot.'},
+{i:'left',t:'Wash your left side',ar:'غسل الشق الأيسر',b:'Then wash the left side the same way.'},
+{i:'tick',t:'Check every part',ar:'تعميم الجسد',b:'Make sure water has reached your whole body, including skin folds and the navel. Then your ghusl is complete.'}]},
+salah:{n:'Prayer',ar:'الصلاة',icon:'sujood',steps:[
+{i:'takbir',t:'Intention and takbir',ar:'النية وتكبيرة الإحرام',b:'Face the Qibla, intend the prayer in your heart, raise your hands to your ears or shoulders and say:',say:[A('اللَّهُ أَكْبَرُ','Allahu akbar','God is the Greatest')]},
+{i:'qiyam',t:'Stand and recite',ar:'القيام',b:'Fold your hands. In the first unit you may begin with the opening dua. Then recite Al-Fatiha, followed by another passage in the first two units.',say:[A('سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، وَتَبَارَكَ اسْمُكَ، وَتَعَالَى جَدُّكَ، وَلَا إِلَٰهَ غَيْرُكَ','Subhanaka Allahumma wa bihamdik, wa tabarakas-muk, wa ta‘ala jadduk, wa la ilaha ghayruk','Glory and praise to You, O God. Blessed is Your name, exalted is Your majesty, and there is no god but You.')],btn:['Read Al-Fatiha',1]},
+{i:'ruku',t:'Bow',ar:'الركوع',b:'Say Allahu akbar and bow with a straight back, hands on your knees. Say three times:',say:[A('سُبْحَانَ رَبِّيَ الْعَظِيمِ','Subhana rabbiyal-azim','Glory to my Lord, the Magnificent')]},
+{i:'qiyam',t:'Rise',ar:'الاعتدال',b:'Rise to stand straight, saying:',say:[A('سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ','Sami‘a Allahu liman hamidah','God hears the one who praises Him'),A('رَبَّنَا وَلَكَ الْحَمْدُ','Rabbana wa lakal-hamd','Our Lord, all praise is Yours')]},
+{i:'sujood',t:'Prostrate',ar:'السجود',b:'Say Allahu akbar and go down so that your forehead, nose, palms, knees and toes touch the ground. Say three times:',say:[A('سُبْحَانَ رَبِّيَ الْأَعْلَى','Subhana rabbiyal-a‘la','Glory to my Lord, the Most High')]},
+{i:'julus',t:'Sit briefly',ar:'الجلوس بين السجدتين',b:'Say Allahu akbar and sit up for a moment, saying:',say:[A('رَبِّ اغْفِرْ لِي','Rabbighfir li','My Lord, forgive me')]},
+{i:'sujood',t:'Prostrate again',ar:'السجدة الثانية',b:'Say Allahu akbar and prostrate again as before. That completes one unit (rak‘ah). Stand up and repeat for the next unit.',say:[A('سُبْحَانَ رَبِّيَ الْأَعْلَى','Subhana rabbiyal-a‘la','Glory to my Lord, the Most High')]},
+{i:'julus',t:'Tashahhud',ar:'التشهد',b:'After the second unit, sit and recite. If the prayer has more units, stand up and continue. Units: Fajr 2, Dhuhr 4, Asr 4, Maghrib 3, Isha 4.',say:[A('التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ، أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ','At-tahiyyatu lillahi was-salawatu wat-tayyibat. As-salamu alayka ayyuhan-nabiyyu wa rahmatullahi wa barakatuh. As-salamu alayna wa ala ibadillahis-salihin. Ashhadu an la ilaha illa Allah, wa ashhadu anna Muhammadan abduhu wa rasuluh','All greetings, prayers and good words are for God. Peace be upon you, O Prophet, and God’s mercy and blessings. Peace be upon us and upon God’s righteous servants. I bear witness that there is no god but God, and that Muhammad is His servant and messenger.')]},
+{i:'julus',t:'Blessings on the Prophet',ar:'الصلاة الإبراهيمية',b:'In the final sitting, add:',say:[A('اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ','Allahumma salli ala Muhammad wa ala ali Muhammad, kama sallayta ala Ibrahim wa ala ali Ibrahim, innaka Hamidun Majid. Allahumma barik ala Muhammad wa ala ali Muhammad, kama barakta ala Ibrahim wa ala ali Ibrahim, innaka Hamidun Majid','O God, send blessings on Muhammad and his family as You sent blessings on Ibrahim and his family. You are Praiseworthy and Glorious. O God, bless Muhammad and his family as You blessed Ibrahim and his family. You are Praiseworthy and Glorious.')]},
+{i:'salam',t:'Finish with salam',ar:'السلام',b:'Turn your head to the right, then to the left, saying each time:',say:[A('السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ','As-salamu alaykum wa rahmatullah','Peace and God’s mercy be upon you')]}]}};
+['takbir','qiyam','ruku','sujood','julus','salam','shower','right','left'].forEach(n=>{I[n]=I[n].replace('viewBox="0 0 120 120"','viewBox="6 2 108 112"')});
+let cur=null,k=0;
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+function show(){const s=cur.steps[k];g('gp').firstChild.style.width=((k+1)/cur.steps.length*100)+'%';g('gsv').innerHTML=I[s.i];
+g('gn').textContent=cur.n+' · Step '+(k+1)+' of '+cur.steps.length;g('gt').textContent=s.t;g('gar').textContent=s.ar;g('gb').textContent=s.b;
+const B=g('gs');B.innerHTML='';(s.say||[]).forEach(x=>{const c=el('div','say');const a=el('p','sa2',x.ar);a.lang='ar';a.dir='rtl';c.append(a,el('p','tr',x.tr),el('p','en',x.en));B.append(c)});
+const T=g('gbt');T.innerHTML='';if(s.btn){const b=el('button','wide alt',s.btn[0]);b.onclick=()=>{g('gd').close();window.quranOpen&&window.quranOpen(1)};T.append(b)}
+g('gback').style.visibility=k?'visible':'hidden';g('gnext').textContent=k===cur.steps.length-1?'Done ✓':'Next';g('gd').scrollTo(0,0)}
+function go(d){if(d>0&&k===cur.steps.length-1){g('gd').close();return}k=Math.max(0,k+d);show()}
+document.querySelectorAll('.tile').forEach(b=>{const x=GU[b.dataset.g];b.innerHTML=I[x.icon]+'<b>'+x.n+'</b><span lang="ar">'+x.ar+'</span>';b.onclick=()=>{cur=x;k=0;g('gd').showModal();show()}});
+g('gnext').onclick=()=>go(1);g('gback').onclick=()=>go(-1);g('gx').onclick=()=>g('gd').close();
+let sx=0;g('gd').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+g('gd').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70)go(d<0?1:-1)});
+g('gd').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)})})();
+</script>
+</body></html>
