@@ -57,6 +57,7 @@ blockquote{margin:.7rem 0;border-left:3px solid var(--g);font-family:Amiri,serif
 dialog{background:var(--bg);color:var(--fg)}.alt{background:none;color:var(--g);border:1px solid var(--g)}.link,#x{background:none;color:var(--mut)}
 header [lang=ar]{text-align:center!important}#av:empty{background:#0e241b center/55% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a35b' stroke-width='1.8'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0116 0'/%3E%3C/svg%3E")}
 </style></head><body>
+<script>function nm(k){return k==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah':k}</script>
 <dialog id="acct"><button id="x" onclick="acct.close()" aria-label="Close">✕</button>
 <div class="logo">🌙</div><h2>Noor Daily</h2>
 <div id="out"><p>Sign in to keep your streak on any device.</p><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
@@ -65,7 +66,13 @@ header [lang=ar]{text-align:center!important}#av:empty{background:#0e241b center
 <p id="msg" role="status"></p><p><small>Your email and ticked prayers are stored online when you sign in. The app owner can view them.</small></p></dialog>
 <header><button id="av" aria-label="Account" onclick="acct.showModal()"></button><h1>Noor Daily</h1><p dir="rtl" lang="ar" style="margin:0;text-align:left">السَّلَامُ عَلَيْكُمْ</p><p id="dt"></p><p id="next"></p></header>
 <nav><button data-p="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>Today</button><button data-p="times"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Prayer</button><button data-p="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg>Learn</button><button data-p="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="18" cy="16" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="6" cy="16" r="2"/><circle cx="6" cy="9" r="2"/></svg>Tasbih</button></nav>
-<section id="today"><h2>My prayers today</h2><p id="streak"></p><div id="checks"></div>
+<section id="today"><div id="fri" hidden><h2 dir="rtl" lang="ar" style="text-align:center;font-size:2rem">جُمُعَة مُبَارَكَة</h2>
+<details open><summary>Jumu’ah today</summary><ul>
+<li>Take a bath (ghusl) and wear your best clean clothes.</li><li>Go to the mosque early.</li>
+<li>Read Surah Al-Kahf and send many blessings on the Prophet ﷺ.</li><li>Listen quietly to the khutbah.</li>
+<li>Make dua; there is an hour on Friday when du’a is accepted.</li></ul></details></div>
+<script>(()=>{const f=()=>{document.getElementById('fri').hidden=new Date().getDay()!==5};f();document.addEventListener('visibilitychange',f)})()</script>
+<h2>My prayers today</h2><p id="streak"></p><div id="checks"></div>
 <script>try{const d=new Date();document.getElementById("dt").textContent=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)+" · "+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})}catch(e){}</script>
 <script>
 (()=>{let L={};try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){}
@@ -77,7 +84,7 @@ if(!full())d.setDate(d.getDate()-1);while(full()){n++;d.setDate(d.getDate()-1)}
 document.getElementById('streak').textContent='🔥 Streak: '+n+(n===1?' day':' days')+' · '+done.length+'/5 today';
 box.innerHTML='';P.forEach(p=>{const l=document.createElement('label'),c=document.createElement('input');l.style.cssText='display:block;padding:.5rem';c.type='checkbox';c.checked=done.includes(p);
 c.onchange=()=>{const a=(L[key(new Date())]||[]).filter(x=>x!==p);if(c.checked)a.push(p);L[key(new Date())]=a;try{localStorage.setItem('log',JSON.stringify(L))}catch(e){}draw();dispatchEvent(new Event('logchange'))};
-l.append(c,' '+p);box.append(l)})}
+l.append(c,' '+(p==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah (or Dhuhr)':p));box.append(l)})}
 draw();document.addEventListener('visibilitychange',draw);addEventListener('logload',()=>{try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){L={}}draw()})})();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -118,7 +125,7 @@ document.getElementById('h').innerHTML=[0,1,2].map(i=>card(H[(day*3+i)%H.length]
 <div id="t" aria-live="polite"></div>
 <script>
 const $=i=>document.getElementById(i),T=$('t');
-function draw(d){T.innerHTML='<p>For '+d.day+'</p>'+['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map(k=>'<p><b>'+k+'</b>: '+d.t[k]+'</p>').join('')}
+function draw(d){T.innerHTML='<p>For '+d.day+'</p>'+['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map(k=>'<p><b>'+nm(k)+'</b>: '+d.t[k]+'</p>').join('')}
 try{$('m').value=localStorage.getItem('m')||'3';$('s').value=localStorage.getItem('s')||'0';const d=JSON.parse(localStorage.getItem('times'));if(d)draw(d)}catch(e){}
 $('go').onclick=()=>{T.textContent='Finding times…';
 navigator.geolocation.getCurrentPosition(async p=>{const R=Math.PI/180,la=p.coords.latitude*R,dl=(39.8262-p.coords.longitude)*R,k=21.4225*R;
@@ -191,6 +198,12 @@ try{const s=parseFloat(localStorage.getItem('qb'));if(!isNaN(s)){bear=s;draw();t
 <li>Wash your face.</li><li>Wash your arms up to and including the elbows, right first.</li>
 <li>Wipe your head and ears.</li><li>Wash your feet up to and including the ankles, right first.</li></ol>
 <p>Washing three times is recommended for each step except wiping.</p></details>
+<details><summary>Jumu’ah (Friday prayer)</summary>
+<p>Jumu’ah is the weekly congregational prayer, held at Dhuhr time on Friday. It has a short sermon (khutbah) followed by two units of prayer. It replaces Dhuhr for those who attend.</p>
+<p>It is required for adult Muslim men who are resident and able. Women may attend but are not required to, and may pray Dhuhr at home. Travellers are generally excused.</p>
+<p><b>Recommended on Friday:</b> ghusl, clean clothes, perfume (men), siwak, going early, Surah Al-Kahf, many blessings on the Prophet ﷺ and dua.</p>
+<blockquote>When the call to prayer is made on Friday, hurry to the remembrance of God and leave your trade. Then when the prayer ends, spread through the land and seek God’s bounty.<br><small>Quran 62:9–10 (meaning)</small></blockquote>
+<p>Details vary between schools, so ask a knowledgeable person.</p></details>
 <details><summary>How to pray, step by step</summary>
 <p>Before you start: make wudu, wear clean, modest clothes, use a clean spot and face the qibla.</p><ol>
 <li>Intend the prayer, raise your hands and say <i>Allahu akbar</i>.</li>
@@ -218,7 +231,7 @@ try{const s=parseFloat(localStorage.getItem('qb'));if(!isNaN(s)){bear=s;draw();t
 <script>
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>{x.removeAttribute('aria-current');document.getElementById(x.dataset.p).hidden=x!==b});b.setAttribute('aria-current','page');scrollTo(0,0)});
 function next(){try{const d=JSON.parse(localStorage.getItem('times'));if(!d)return;const n=new Date(),now=n.getHours()*60+n.getMinutes(),m=k=>{const[a,b]=d.t[k].split(':');return +a*60+parseInt(b)};
-const k=['Fajr','Dhuhr','Asr','Maghrib','Isha'].find(k=>m(k)>now)||'Fajr';document.getElementById('next').textContent='Next: '+k+' at '+d.t[k].slice(0,5)}catch(e){}}
+const k=['Fajr','Dhuhr','Asr','Maghrib','Isha'].find(k=>m(k)>now)||'Fajr';document.getElementById('next').textContent='Next: '+nm(k)+' at '+d.t[k].slice(0,5)}catch(e){}}
 next();setInterval(next,30000);
 </script>
 <script>
