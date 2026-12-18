@@ -42,6 +42,7 @@ nav button{font-size:.7rem}
 #gsv svg{width:min(14rem,60vw);height:min(14rem,60vw);background:var(--card);border:1px solid var(--line);border-radius:24px}#gn{color:var(--mut);font-size:.85rem;margin:.6rem 0 0}#gt{margin:.2rem 0}#gar{font:700 1.6rem Amiri,serif;color:var(--g);margin:0}
 .say{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem;margin:.6rem 0}.sa2{font:400 1.6rem/2 Amiri,serif;margin:0;color:var(--fg)}.tr{font-style:italic;margin:.2rem 0;color:var(--g)}.en{margin:0;color:var(--mut)}
 .gnav{display:flex;gap:.6rem;margin:1rem 0}.gnav button{flex:1;padding:.8rem}
+.qhead{position:sticky;top:0;z-index:4;background:var(--bg);padding:.3rem 0 .4rem}.qbar{position:static}.qplay{display:flex;gap:.4rem;align-items:center}.qplay select{flex:1;min-width:0;padding:.5rem}.qplay button{padding:.5rem .9rem}#qust{margin:.2rem 0 0;color:var(--mut);font-size:.85rem;min-height:1.2rem}.ay.pl{background:#c9a35b26;border-left:3px solid var(--g)}
 </style><style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
 :root{color-scheme:dark;--bg:#07140f;--fg:#efe7d2;--mut:#93a39a;--card:#0e241b;--a:#c9a35b;--ad:#a37f3a;--g:#c9a35b;--line:#1f4332}
@@ -76,7 +77,7 @@ header [lang=ar]{text-align:center!important}#av:empty{background:#0e241b center
 <div id="out"><p>Sign in to keep your streak on any device.</p><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
 <button id="in" class="wide">Sign in</button><button id="up" class="wide alt">Create account</button><button class="wide link" onclick="acct.close()">Continue without account</button></div>
 <div id="on" hidden><p id="who"></p><p>Your progress saves automatically.</p><button id="off" class="wide alt">Sign out</button></div>
-<p id="msg" role="status"></p><p><small>Your email and ticked prayers are stored online when you sign in. The app owner can view them.</small></p></dialog>
+<p id="msg" role="status"></p></dialog>
 <header><button id="av" aria-label="Account" onclick="acct.showModal()"></button><h1>Noor Daily</h1><p dir="rtl" lang="ar" style="margin:0;text-align:left">السَّلَامُ عَلَيْكُمْ</p><p id="dt"></p><p id="next"></p></header>
 <nav><button data-p="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>Today</button><button data-p="times"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Prayer</button><button data-p="quran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Quran</button><button data-p="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg>Learn</button><button data-p="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="18" cy="16" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="6" cy="16" r="2"/><circle cx="6" cy="9" r="2"/></svg>Tasbih</button></nav>
 <section id="today"><div id="fri" hidden><h2 dir="rtl" lang="ar" style="text-align:center;font-size:2rem">جُمُعَة مُبَارَكَة</h2>
@@ -193,9 +194,9 @@ show();if(ok&&ls('alerts')==='1'&&Notification.permission==='granted')sub().catc
 <h2>Adhan</h2><p><label style="display:flex;gap:.7rem;align-items:center"><input type="checkbox" id="adh"> Play the adhan when the app is open at prayer time</label></p><button id="adp" class="wide alt">Preview adhan</button>
 <p id="adt"><small>Phone notifications cannot play a custom adhan sound. With this on, Noor Daily plays the adhan itself while the app is open, after you have tapped Preview once.</small></p>
 <script>
-(()=>{const g=i=>document.getElementById(i),a=new Audio('adhan.mp3'),t=g('adt'),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+(()=>{const g=i=>document.getElementById(i),a=document.createElement('audio'),t=g('adt'),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 g('adh').checked=ls('adhan')==='1';g('adh').onchange=e=>ls('adhan',e.target.checked?'1':null);
-a.onerror=()=>t.textContent='No adhan.mp3 file was found. Add an adhan recording named adhan.mp3 to your app files to use this.';
+a.preload='auto';['mp3','ogg','m4a','wav'].forEach(x=>{const s=document.createElement('source');s.src='adhan.'+x;a.append(s)});a.lastChild.addEventListener('error',()=>t.textContent='No adhan file found yet. Add one named adhan.mp3 (or .ogg, .m4a, .wav) next to index.html.');
 a.onended=()=>g('adp').textContent='Preview adhan';
 g('adp').onclick=()=>{if(!a.paused){a.pause();g('adp').textContent='Preview adhan';return}a.currentTime=0;a.play().then(()=>g('adp').textContent='Stop').catch(()=>{})};
 setInterval(()=>{if(ls('adhan')!=='1'||!a.paused)return;let d;try{d=JSON.parse(ls('times'))}catch(e){}
@@ -290,8 +291,8 @@ try{const s=parseFloat(localStorage.getItem('qb'));if(!isNaN(s)){bear=s;draw();t
 <details><summary>Everyday manners</summary><p>Greet with salam, say Bismillah before eating, eat with the right hand, and avoid backbiting.</p></details>
 </section><section id="quran" hidden>
 <div id="qul"><h2>Quran</h2><div id="qulast"></div><input id="qus" type="search" placeholder="Search a surah" aria-label="Search a surah" style="width:100%;margin:.6rem 0"><div id="qulist">Loading…</div></div>
-<div id="qurd" hidden><div class="qbar"><button id="quback">← Surahs</button><b id="qutitle"></b><span><button id="qum" aria-label="Smaller text">A−</button> <button id="qup" aria-label="Larger text">A+</button></span></div><div id="qua"></div></div>
-<p><small>Arabic: Uthmani text. English: Sahih International. Loaded from alquran.cloud and saved on your device once opened. Tap a verse to mark where you stopped.</small></p>
+<div id="qurd" hidden><div class="qhead"><div class="qbar"><button id="quback">← Surahs</button><b id="qutitle"></b><span><button id="qum" aria-label="Smaller text">A−</button> <button id="qup" aria-label="Larger text">A+</button></span></div><div class="qplay"><select id="qurc" aria-label="Reciter"></select><button id="quprev" aria-label="Previous verse">⏮</button><button id="qupp" aria-label="Play">▶</button><button id="qunext" aria-label="Next verse">⏭</button></div><p id="qust" role="status"></p></div><div id="qua"></div></div>
+<p><small>Arabic: Uthmani text. English: Sahih International. Loaded from alquran.cloud. Recitations stream from the Islamic Network audio library. Tap a verse to mark where you stopped.</small></p>
 <script>
 (()=>{const g=i=>document.getElementById(i),API='https://api.alquran.cloud/v1/';let S=[],sz=+(localStorage.getItem('qsz'))||1.7;
 const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
@@ -305,15 +306,32 @@ S.filter(s=>!q||(s.englishName+' '+s.englishNameTranslation+' '+s.number).toLowe
 const m=el('span');m.append(el('b',0,s.englishName),el('br'),el('small',0,s.englishNameTranslation+' · '+s.numberOfAyahs+' verses'));
 const a=el('span','sa',s.name);a.lang='ar';a.dir='rtl';b.append(el('span','n',s.number),m,a);b.onclick=()=>open(s.number);L.append(b)})}
 async function init(){try{S=await load('surah','q:list');draw();last()}catch(e){g('qulist').textContent='Connect to the internet once to load the surah list.'}}
-async function open(n,ay){g('qul').hidden=true;g('qurd').hidden=false;const s=S.find(x=>x.number===n);g('qutitle').textContent=s?s.englishName:'Surah '+n;const A=g('qua');A.textContent='Loading…';scrollTo(0,0);
+async function open(n,ay){stopAudio&&0;cs=n;g('qul').hidden=true;g('qurd').hidden=false;const s=S.find(x=>x.number===n);g('qutitle').textContent=s?s.englishName:'Surah '+n;const A=g('qua');A.textContent='Loading…';scrollTo(0,0);
 try{const d=await load('surah/'+n+'/editions/quran-uthmani,en.sahih','q:'+n),a=d[0].ayahs,e=d[1].ayahs,l=JSON.parse(ls('qlast')||'null');A.innerHTML='';
 a.forEach((x,i)=>{const w=el('div','ay');w.id='ay'+x.numberInSurah;const t=el('p','at',x.text+' ﴿'+ar(x.numberInSurah)+'﴾');t.lang='ar';t.dir='rtl';w.append(t,el('p','ae',e[i].text));
 if(l&&l.n===n&&l.a===x.numberInSurah)w.classList.add('mk');
 w.onclick=()=>{A.querySelectorAll('.mk').forEach(m=>m.classList.remove('mk'));w.classList.add('mk');ls('qlast',JSON.stringify({n,a:x.numberInSurah}))};A.append(w)});
 if(ay){const t=g('ay'+ay);if(t)t.scrollIntoView()}}catch(e){A.textContent='Connect to the internet to open this surah. Surahs you have opened before work offline.'}}
-g('quback').onclick=()=>{g('qurd').hidden=true;g('qul').hidden=false;last();scrollTo(0,0)};
+g('quback').onclick=()=>{stopAudio();g('qurd').hidden=true;g('qul').hidden=false;last();scrollTo(0,0)};
 const fs=()=>{document.documentElement.style.setProperty('--qsz',sz+'rem');ls('qsz',String(sz))};fs();
 g('qup').onclick=()=>{sz=Math.min(3,sz+.2);fs()};g('qum').onclick=()=>{sz=Math.max(1.2,sz-.2);fs()};
+
+const RC=[['ar.alafasy','Mishary Alafasy'],['ar.abdulbasitmurattal','Abdul Basit (Murattal)'],['ar.husary','Mahmoud Khalil Al-Husary'],['ar.minshawi','Mohamed Siddiq Al-Minshawi'],['ar.abdurrahmaansudais','Abdurrahman As-Sudais'],['ar.shaatree','Abu Bakr Ash-Shaatree'],['ar.hudhaify','Ali Al-Hudhaify'],['ar.mahermuaiqly','Maher Al Muaiqly'],['ar.muhammadjibreel','Muhammad Jibreel'],['ar.abdullahbasfar','Abdullah Basfar']];
+let rec=ls('qrec')||'ar.alafasy',cs=0,cur=-1,urls=[],playing=false;const au=new Audio(),UC={},st=t=>g('qust').textContent=t;
+const sel=g('qurc');function fill(list){sel.innerHTML='';list.forEach(r=>{const o=el('option',0,r[1]);o.value=r[0];sel.append(o)});if(!list.some(r=>r[0]===rec))rec=list[0][0];sel.value=rec}
+fill(RC);fetch(API+'edition?format=audio&language=ar&type=versebyverse').then(r=>r.json()).then(j=>{const ids=j.data.map(e=>e.identifier),f=RC.filter(r=>ids.includes(r[0]));if(f.length)fill(f)}).catch(()=>{});
+async function urlsFor(n){const k=n+rec;if(UC[k])return UC[k];const r=await fetch(API+'surah/'+n+'/'+rec);if(!r.ok)throw 0;const d=(await r.json()).data;return UC[k]=d.ayahs.map(a=>a.audio)}
+function hl(i){document.querySelectorAll('.ay.pl').forEach(x=>x.classList.remove('pl'));const t=g('ay'+(i+1));if(t){t.classList.add('pl');t.scrollIntoView({block:'center',behavior:'smooth'})}}
+function ui(){g('qupp').textContent=playing?'⏸':'▶';g('qupp').setAttribute('aria-label',playing?'Pause':'Play')}
+async function play(i){st('Loading recitation…');try{urls=await urlsFor(cs)}catch(e){st('Could not load the recitation. Check your internet.');playing=false;ui();return}
+if(i>=urls.length||i<0){stopAudio();return}cur=i;au.src=urls[i];hl(i);playing=true;ui();
+try{await au.play();st('')}catch(e){playing=false;ui();st('Tap play to start.')}
+if('mediaSession'in navigator){const s=S.find(x=>x.number===cs);navigator.mediaSession.metadata=new MediaMetadata({title:(s?s.englishName:'Surah '+cs)+' · verse '+(i+1),artist:(RC.find(r=>r[0]===rec)||[0,''])[1]});navigator.mediaSession.setActionHandler('nexttrack',()=>play(cur+1));navigator.mediaSession.setActionHandler('previoustrack',()=>play(cur-1));navigator.mediaSession.setActionHandler('play',()=>au.play());navigator.mediaSession.setActionHandler('pause',()=>au.pause())}}
+function stopAudio(){au.pause();playing=false;cur=-1;ui();st('');document.querySelectorAll('.ay.pl').forEach(x=>x.classList.remove('pl'))}
+au.onended=()=>play(cur+1);au.onpause=()=>{if(cur>=0&&!au.ended){playing=false;ui()}};au.onplay=()=>{playing=true;ui()};
+g('qupp').onclick=()=>{if(playing){au.pause();return}if(cur>=0&&au.src){au.play();return}const l=JSON.parse(ls('qlast')||'null');play(l&&l.n===cs?l.a-1:0)};
+g('quprev').onclick=()=>play(Math.max(0,cur-1));g('qunext').onclick=()=>play(cur+1);
+sel.onchange=()=>{rec=sel.value;ls('qrec',rec);const was=playing,i=Math.max(cur,0);if(cur>=0)play(i);else st('')};
 g('qus').oninput=draw;window.quranOpen=(n,a)=>{document.querySelector('nav [data-p=quran]').click();open(n,a)};init()})();
 </script></section>
 <section id="tasbih" hidden>
