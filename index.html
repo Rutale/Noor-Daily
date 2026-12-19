@@ -100,16 +100,11 @@ header h1,#next{color:#d9b45b}#next{border-color:#d9b45b}header [lang=ar]{color:
 
 .hlrow{display:flex;align-items:center;gap:.7rem;margin:.3rem 0 .1rem;font-weight:600}#qhn{margin:.1rem 0 .4rem;color:var(--mut);font-size:.8rem}
 .w{border-radius:6px;transition:background .08s}.w.on{background:rgba(201,163,91,.55);box-shadow:0 0 0 2px rgba(201,163,91,.55)}.vn{color:var(--g)}
+.nrow{margin:.5rem 0;font-weight:600}#nqw{margin:.2rem 0 .4rem 2.2rem}#nqt{width:auto}
 </style>
 </head><body>
 <script>function nm(k){return k==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah':k}</script>
-<dialog id="acct"><button id="x" onclick="acct.close()" aria-label="Close">✕</button>
-<div class="logo">🌙</div><h2>Noor Daily</h2>
-<div id="out"><p>Sign in to keep your streak on any device.</p><input id="em" type="email" placeholder="Email" autocomplete="email"><input id="pw" type="password" placeholder="Password" autocomplete="current-password">
-<button id="in" class="wide">Sign in</button><button id="up" class="wide alt">Create account</button><button class="wide link" onclick="acct.close()">Continue without account</button></div>
-<div id="on" hidden><p id="who"></p><p>Your progress saves automatically.</p><button id="off" class="wide alt">Sign out</button></div>
-<p id="msg" role="status"></p></dialog>
-<header><button id="th" aria-label="Switch between light and dark mode"></button><button id="av" aria-label="Account" onclick="acct.showModal()"></button><h1>Noor Daily</h1><p dir="rtl" lang="ar" style="margin:0;text-align:left">السَّلَامُ عَلَيْكُمْ</p><p id="dt"></p><p id="next"></p></header>
+<header><button id="th" aria-label="Switch between light and dark mode"></button><h1>Noor Daily</h1><p dir="rtl" lang="ar" style="margin:0;text-align:left">السَّلَامُ عَلَيْكُمْ</p><p id="dt"></p><p id="next"></p></header>
 <nav><button data-p="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>Today</button><button data-p="times"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Prayer</button><button data-p="quran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Quran</button><button data-p="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg>Learn</button><button data-p="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="18" cy="16" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="6" cy="16" r="2"/><circle cx="6" cy="9" r="2"/></svg>Tasbih</button></nav>
 <section id="today"><div id="fri" hidden><h2 dir="rtl" lang="ar" style="text-align:center;font-size:2rem">جُمُعَة مُبَارَكَة</h2>
 <details open><summary>Jumu’ah today</summary><ul>
@@ -134,7 +129,7 @@ g('ib').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;
 g('ix').onclick=()=>{ls('instx',String(Date.now()));box.hidden=true};
 addEventListener('appinstalled',()=>box.hidden=true)})();
 </script>
-<h2>Quran streak</h2><p id="streak"></p><button id="qdone" class="wide"></button><h2>My prayers today</h2><div id="checks"></div>
+<h2>Quran streak</h2><p id="streak"></p><button id="qdone" class="wide"></button><p style="color:var(--mut);font-size:.8rem;margin:.1rem 0 0">Your streak is saved on this device.</p><h2>My prayers today</h2><div id="checks"></div>
 <script>try{const d=new Date();document.getElementById("dt").textContent=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)+" · "+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})}catch(e){}</script>
 <script>
 (()=>{let L={};try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){}
@@ -151,27 +146,6 @@ box.innerHTML='';P.forEach(p=>{const l=document.createElement('label'),c=documen
 c.onchange=()=>{const a=(L[key(new Date())]||[]).filter(x=>x!==p);if(c.checked)a.push(p);L[key(new Date())]=a;try{localStorage.setItem('log',JSON.stringify(L))}catch(e){}draw();dispatchEvent(new Event('logchange'))};
 l.append(c,' '+(p==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah (or Dhuhr)':p));box.append(l)})}
 draw();document.addEventListener('visibilitychange',draw);addEventListener('logload',()=>{try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){L={}}draw()})})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script>
-(()=>{const g=i=>document.getElementById(i),say=t=>g('msg').textContent=t;
-if(!window.supabase){say('Sign-in needs internet. Reconnect and reopen the app.');return}
-const db=supabase.createClient('https://uyxwupixvgqqxnbgdvlq.supabase.co','sb_publishable_9IGFCq95wV47GNeOxwXC5w_BWi5gmUc');
-let user=null,ready=false;
-const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
-const local=()=>{try{return JSON.parse(get('log'))||{}}catch(e){return{}}};
-async function push(){if(!user||!ready)return false;const{error}=await db.from('progress').upsert({user_id:user.id,log:local()});say(error?'Could not sync yet.':'');return!error}
-async function pull(){if(!user)return;const{data,error}=await db.from('progress').select('log').maybeSingle();if(error){say('Could not sync yet.');return}
-if(get('owner')&&get('owner')!==user.id)put('log',null);put('owner',user.id);
-const L=local(),R=data?data.log:{};for(const d in R)L[d]=[...new Set([...(L[d]||[]),...R[d]])];
-put('log',JSON.stringify(L));ready=true;dispatchEvent(new Event('logload'));await push()}
-db.auth.onAuthStateChange((e,s)=>{const u=s?s.user:null,changed=(u&&u.id)!==(user&&user.id);g('av').textContent=u?u.email[0].toUpperCase():'';if(u&&changed)acct.close();if(e==='INITIAL_SESSION'&&!u&&!get('seen')){put('seen','1');acct.showModal()}user=u;g('out').hidden=!!u;g('on').hidden=!u;g('who').textContent=u?'Signed in as '+u.email:'';if(changed){ready=false;setTimeout(pull,0)}});
-async function go(isNew){say('Please wait…');const c={email:g('em').value.trim(),password:g('pw').value};
-const{data,error}=await(isNew?db.auth.signUp({...c,options:{emailRedirectTo:location.href}}):db.auth.signInWithPassword(c));
-say(error?error.message:data.session?'':'Check your email to confirm your account.')}
-g('in').onclick=()=>go(false);g('up').onclick=()=>go(true);
-g('off').onclick=async()=>{const ok=await push();await db.auth.signOut();if(ok){put('log',null);put('owner',null);dispatchEvent(new Event('logload'))}say('Signed out.')};
-addEventListener('logchange',()=>ready?push():pull());addEventListener('online',pull)})();
 </script>
 <h2>Verse of the day</h2><div id="v"></div><h2>Today’s hadiths</h2><div id="h"></div>
 <script>
@@ -210,23 +184,39 @@ try{localStorage.setItem('times',JSON.stringify(d));localStorage.setItem('m',$('
 }catch(e){T.textContent='Could not load times. Check your internet and try again.'}},
 ()=>T.textContent='Allow location access to see prayer times.')};
 </script>
-<h2>Prayer alerts</h2><p id="pa-t">Get a notification at each prayer time.</p><button id="pa" class="wide">Turn on alerts</button>
+<h2>Notifications</h2>
+<label class="sw nrow"><input type="checkbox" id="npP"> <span>Prayer time alerts</span></label>
+<label class="sw nrow"><input type="checkbox" id="npQ"> <span>Daily Quran reminder</span></label>
+<div id="nqw" hidden><label class="sw">Remind me at <input type="time" id="nqt" value="20:00"></label></div>
+<p id="pa-t" role="status"></p>
 <script>
 (()=>{const U='https://uyxwupixvgqqxnbgdvlq.supabase.co/functions/v1/push-subscribe',K='sb_publishable_9IGFCq95wV47GNeOxwXC5w_BWi5gmUc',V='BHRh8awqbEqdMMAqZYiZ3ky5vasnbqUXNo81b2PQ4PW416tQX3Ce-C2sI3IgAwwK9oIF9arzC2qWNfc-sSA02vo';
-const g=i=>document.getElementById(i),t=g('pa-t'),b=g('pa'),ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const g=i=>document.getElementById(i),t=g('pa-t'),ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const ok='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
 const u8=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const post=o=>fetch(U,{method:'POST',headers:{'Content-Type':'application/json',apikey:K},body:JSON.stringify(o)});
 const pos=()=>new Promise((a,r)=>navigator.geolocation.getCurrentPosition(a,r,{timeout:15000}));
-async function sub(){const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(V)});
-const p=await pos(),j=s.toJSON(),r=await post({action:'subscribe',endpoint:j.endpoint,keys:j.keys,lat:p.coords.latitude,lon:p.coords.longitude,method:+g('m').value,school:+g('s').value});if(!r.ok)throw 0;return reg}
-function show(){const on=ls('alerts')==='1';t.textContent=on?'Alerts are on. Your phone will notify you at each prayer time.':'Get a notification at each prayer time.';b.textContent=on?'Turn off alerts':'Turn on alerts'}
-b.onclick=async()=>{if(!ok){t.textContent='Alerts need a newer browser. On iPhone, add Noor Daily to your Home Screen first.';return}
-if(ls('alerts')==='1'){try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s){await post({action:'unsubscribe',endpoint:s.endpoint});await s.unsubscribe()}}catch(e){}ls('alerts',null);show();return}
-t.textContent='Setting up…';try{if(await Notification.requestPermission()!=='granted'){t.textContent='Notifications are blocked. Allow them in your browser settings.';return}
-const reg=await sub();ls('alerts','1');show();reg.showNotification('Noor Daily',{body:'Prayer alerts are on ✓',icon:'icon-192.png'})}catch(e){t.textContent='Could not turn on alerts. Check your internet and location access, then try again.'}};
-show();if(ok&&ls('alerts')==='1'&&Notification.permission==='granted')sub().catch(()=>{});
-['m','s'].forEach(i=>g(i).addEventListener('change',()=>{if(ls('alerts')==='1')sub().catch(()=>{})}))})();
+let P=ls('np')==='1',Q=ls('nq')==='1',T=ls('nqt')||'20:00';
+function paint(){g('npP').checked=P;g('npQ').checked=Q;g('nqt').value=T;g('nqw').hidden=!Q;
+t.textContent=!P&&!Q?'Choose what you would like to be reminded about.':[P?'Prayer alerts are on.':'',Q?'Quran reminder daily at '+T+'.':''].filter(Boolean).join(' ')}
+const save=()=>{ls('np',P?'1':null);ls('nq',Q?'1':null);ls('nqt',T)};
+async function push(){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
+if(!P&&!Q){if(s){await post({action:'unsubscribe',endpoint:s.endpoint});await s.unsubscribe()}return reg}
+if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(V)});
+const j=s.toJSON(),o={action:'subscribe',endpoint:j.endpoint,keys:j.keys,prayers:P,quran_time:Q?T:null,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,method:+g('m').value,school:+g('s').value};
+if(P){const p=await pos();o.lat=p.coords.latitude;o.lon=p.coords.longitude}
+const r=await post(o);if(!r.ok)throw 0;return reg}
+async function change(prev,first){if(!ok){P=Q=false;save();paint();t.textContent='This browser cannot show notifications. On iPhone, add Noor Daily to your Home Screen first.';return}
+try{if((P||Q)&&Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted'){[P,Q]=prev;save();paint();t.textContent='Notifications are blocked. Allow them in your browser settings.';return}
+t.textContent='Saving…';const reg=await push();save();paint();if(first&&(P||Q))reg.showNotification('Noor Daily',{body:'Notifications are on ✓',icon:'icon-192.png'})}
+catch(e){[P,Q]=prev;save();paint();t.textContent='Could not save. Check your internet and location access, then try again.'}}
+g('npP').onchange=e=>{const p=[P,Q];P=e.target.checked;change(p,true)};
+g('npQ').onchange=e=>{const p=[P,Q];Q=e.target.checked;change(p,true)};
+g('nqt').onchange=e=>{if(!e.target.value)return;const p=[P,Q],old=T;T=e.target.value;if(Q)change(p,false);else{save();paint()}};
+paint();if(ok&&(P||Q)&&Notification.permission==='granted')push().catch(()=>{});
+['m','s'].forEach(i=>g(i).addEventListener('change',()=>{if(P)push().catch(()=>{})}));
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.go==='#quran')document.querySelector('nav [data-p=quran]').click()});
+if(location.hash==='#quran')setTimeout(()=>document.querySelector('nav [data-p=quran]').click(),0)})();
 </script>
 <h2>Adhan</h2><p><label style="display:flex;gap:.7rem;align-items:center"><input type="checkbox" id="adh"> Play the adhan when the app is open at prayer time</label></p><button id="adp" class="wide alt">Preview adhan</button>
 <p id="adt"><small>Phone notifications cannot play a custom adhan sound. With this on, Noor Daily plays the adhan itself while the app is open, after you have tapped Preview once.</small></p>
