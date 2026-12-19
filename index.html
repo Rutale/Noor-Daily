@@ -101,6 +101,7 @@ header h1,#next{color:#d9b45b}#next{border-color:#d9b45b}header [lang=ar]{color:
 .hlrow{display:flex;align-items:center;gap:.7rem;margin:.3rem 0 .1rem;font-weight:600}#qhn{margin:.1rem 0 .4rem;color:var(--mut);font-size:.8rem}
 .w{border-radius:6px;transition:background .08s}.w.on{background:rgba(201,163,91,.55);box-shadow:0 0 0 2px rgba(201,163,91,.55)}.vn{color:var(--g)}
 .nrow{margin:.5rem 0;font-weight:600}#nqw{margin:.2rem 0 .4rem 2.2rem}#nqt{width:auto}
+#toast{position:fixed;left:50%;bottom:calc(5.2rem + env(safe-area-inset-bottom));transform:translate(-50%,1rem);background:var(--g);color:#1a1405;font-weight:700;padding:.6rem 1.1rem;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 6px 20px #0006}#toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head><body>
 <script>function nm(k){return k==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah':k}</script>
@@ -136,8 +137,8 @@ addEventListener('appinstalled',()=>box.hidden=true)})();
 const P=['Fajr','Dhuhr','Asr','Maghrib','Isha'],box=document.getElementById('checks');
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 function save(){try{localStorage.setItem('log',JSON.stringify(L))}catch(e){}}
-function setQ(v){const k=key(new Date()),a=(L[k]||[]).filter(x=>x!=='Quran');if(v)a.push('Quran');L[k]=a;save();draw();dispatchEvent(new Event('logchange'))}
-window.markQuran=()=>{if(!(L[key(new Date())]||[]).includes('Quran'))setQ(true)};
+function setQ(v){const k=key(new Date()),a=(L[k]||[]).filter(x=>x!=='Quran');if(v)a.push('Quran');L[k]=a;save();draw();dispatchEvent(new Event('logchange'));if(v&&window.reportRead)reportRead()}
+window.markQuran=()=>{if(!(L[key(new Date())]||[]).includes('Quran')){setQ(true);window.toast&&toast('Today’s Quran counted ✓')}};
 function draw(){const k=key(new Date()),done=L[k]||[];
 let d=new Date(),n=0;const full=()=>(L[key(d)]||[]).includes('Quran');
 if(!full())d.setDate(d.getDate()-1);while(full()){n++;d.setDate(d.getDate()-1)}
@@ -186,7 +187,7 @@ try{localStorage.setItem('times',JSON.stringify(d));localStorage.setItem('m',$('
 </script>
 <h2>Notifications</h2>
 <label class="sw nrow"><input type="checkbox" id="npP"> <span>Prayer time alerts</span></label>
-<label class="sw nrow"><input type="checkbox" id="npQ"> <span>Daily Quran reminder</span></label>
+<label class="sw nrow"><input type="checkbox" id="npQ"> <span>Quran reminder (only if I have not read yet)</span></label>
 <div id="nqw" hidden><label class="sw">Remind me at <input type="time" id="nqt" value="20:00"></label></div>
 <p id="pa-t" role="status"></p>
 <script>
@@ -196,15 +197,18 @@ const ok='serviceWorker' in navigator&&'PushManager' in window&&'Notification' i
 const u8=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const post=o=>fetch(U,{method:'POST',headers:{'Content-Type':'application/json',apikey:K},body:JSON.stringify(o)});
 const pos=()=>new Promise((a,r)=>navigator.geolocation.getCurrentPosition(a,r,{timeout:15000}));
+const ld=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+window.reportRead=async()=>{if(!Q||!ok)return;try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s)post({action:'read',endpoint:s.endpoint,date:ld()})}catch(e){}};
 let P=ls('np')==='1',Q=ls('nq')==='1',T=ls('nqt')||'20:00';
 function paint(){g('npP').checked=P;g('npQ').checked=Q;g('nqt').value=T;g('nqw').hidden=!Q;
-t.textContent=!P&&!Q?'Choose what you would like to be reminded about.':[P?'Prayer alerts are on.':'',Q?'Quran reminder daily at '+T+'.':''].filter(Boolean).join(' ')}
+t.textContent=!P&&!Q?'Choose what you would like to be reminded about.':[P?'Prayer alerts are on.':'',Q?'Quran reminder at '+T+', skipped if you have already read.':''].filter(Boolean).join(' ')}
 const save=()=>{ls('np',P?'1':null);ls('nq',Q?'1':null);ls('nqt',T)};
 async function push(){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
 if(!P&&!Q){if(s){await post({action:'unsubscribe',endpoint:s.endpoint});await s.unsubscribe()}return reg}
 if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(V)});
 const j=s.toJSON(),o={action:'subscribe',endpoint:j.endpoint,keys:j.keys,prayers:P,quran_time:Q?T:null,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,method:+g('m').value,school:+g('s').value};
 if(P){const p=await pos();o.lat=p.coords.latitude;o.lon=p.coords.longitude}
+try{const d=new Date(),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),L=JSON.parse(ls('log')||'{}');if((L[k]||[]).includes('Quran'))o.read_date=ld()}catch(e){}
 const r=await post(o);if(!r.ok)throw 0;return reg}
 async function change(prev,first){if(!ok){P=Q=false;save();paint();t.textContent='This browser cannot show notifications. On iPhone, add Noor Daily to your Home Screen first.';return}
 try{if((P||Q)&&Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted'){[P,Q]=prev;save();paint();t.textContent='Notifications are blocked. Allow them in your browser settings.';return}
@@ -421,6 +425,7 @@ mk('🔁 Loop verse',()=>{g('ofrom').value=a;g('oto').value=a;OP.rep=0;sv();sync
 mk('⇥ Start here',()=>{g('ofrom').value=a;if(+g('oto').value<a)g('oto').value=a;markRange();st('Section starts at verse '+a+'.')});
 mk('⇤ End here',()=>{g('oto').value=a;if(+g('ofrom').value>a)g('ofrom').value=a;markRange();st('Section ends at verse '+a+'.')});
 mk('✕',()=>{d.hidden=true});d.hidden=false}
+let rt=0;setInterval(()=>{if(!g('qurd').hidden&&!g('quran').hidden&&!document.hidden){if(++rt>=45){rt=0;window.markQuran&&markQuran()}}},1000);
 g('qus').oninput=draw;window.quranOpen=(n,a)=>{document.querySelector('nav [data-p=quran]').click();open(n,a)};init()})();
 </script></section>
 <section id="tasbih" hidden>
@@ -618,4 +623,6 @@ b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-label',t==='dark'?'Switch t
 const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#07140f':'#faf6ea'}
 ap(r.getAttribute('data-theme'),false);b.onclick=()=>ap(r.getAttribute('data-theme')==='dark'?'light':'dark',true)})();
 </script>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>window.toast=t=>{const e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>e.classList.remove("show"),2600)}</script>
 </body></html>
