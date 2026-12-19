@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Noor Daily</title><meta name="theme-color" content="#07140f">
+<script>try{var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap');
@@ -43,6 +44,13 @@ nav button{font-size:.7rem}
 .say{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem;margin:.6rem 0}.sa2{font:400 1.6rem/2 Amiri,serif;margin:0;color:var(--fg)}.tr{font-style:italic;margin:.2rem 0;color:var(--g)}.en{margin:0;color:var(--mut)}
 .gnav{display:flex;gap:.6rem;margin:1rem 0}.gnav button{flex:1;padding:.8rem}
 .qhead{position:sticky;top:0;z-index:4;background:var(--bg);padding:.3rem 0 .4rem}.qbar{position:static}.qplay{display:flex;gap:.4rem;align-items:center}.qplay select{flex:1;min-width:0;padding:.5rem}.qplay button{padding:.5rem .9rem}#qust{margin:.2rem 0 0;color:var(--mut);font-size:.85rem;min-height:1.2rem}.ay.pl{background:#c9a35b26;border-left:3px solid var(--g)}
+.qtools{display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin:.4rem 0}.sw{display:flex;align-items:center;gap:.5rem;font-weight:600}.qtools .alt{padding:.45rem .9rem;font-size:.85rem}
+#quopt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.8rem;margin:.4rem 0}.og{margin:.7rem 0}.og b{display:block;color:var(--g);font-size:.9rem;margin-bottom:.35rem}.og small{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}.chips .chip{background:none;color:var(--fg);border:1px solid var(--line);padding:.4rem .8rem;border-radius:99px;font-weight:600;font-size:.85rem}.chips .chip.on{background:var(--g);color:#1a1405;border-color:var(--g)}
+.rng{display:flex;gap:.6rem}.rng label{flex:1;display:flex;align-items:center;gap:.4rem}.rng select{flex:1;min-width:0;padding:.45rem}
+.acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}.mini{background:none;color:var(--g);border:1px solid var(--g);padding:.35rem .75rem;font-size:.8rem;border-radius:99px;font-weight:600}.ay.rg{border-left:3px solid #6fc3d9}.nt .ae{display:none}
+input[type=range]{display:block;width:100%;height:2rem;padding:0;border:0;background:none;accent-color:var(--g)}.og b span{color:var(--fg);font-weight:600;margin-left:.2rem}.rs{display:grid;gap:.5rem}.rs label{display:block;font-size:.9rem;color:var(--mut)}
+
 </style><style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
 :root{color-scheme:dark;--bg:#07140f;--fg:#efe7d2;--mut:#93a39a;--card:#0e241b;--a:#c9a35b;--ad:#a37f3a;--g:#c9a35b;--line:#1f4332}
@@ -70,7 +78,21 @@ blockquote{margin:.7rem 0;border-left:3px solid var(--g);font-family:Amiri,serif
 #count{background:var(--card);color:var(--g);border:2px solid var(--g);font-family:Amiri,serif}
 dialog{background:var(--bg);color:var(--fg)}.alt{background:none;color:var(--g);border:1px solid var(--g)}.link,#x{background:none;color:var(--mut)}
 header [lang=ar]{text-align:center!important}#av:empty{background:#0e241b center/55% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c9a35b' stroke-width='1.8'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0116 0'/%3E%3C/svg%3E")}
-</style></head><body>
+</style><style>
+:root{--navbg:#0a1b14ee;--inp:#0b1d15}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light;--bg:#faf6ea;--fg:#1d3a30;--mut:#5c6f66;--card:#fff;--a:#a67c1e;--ad:#8a6a1f;--g:#a67c1e;--line:#e6dab5;--navbg:#fffffff2;--inp:#fff}
+nav{background:var(--navbg)}input,select{background:var(--inp)}
+header h1,#next{color:#d9b45b}#next{border-color:#d9b45b}header [lang=ar]{color:#efe7d2}#dt{color:#a9b8b0}header{border-bottom-color:#c9a35b}
+#av,#th{border:1px solid #c9a35b;color:#c9a35b;background:#0e241b}
+#th{position:absolute;top:.9rem;left:1rem;width:2.5rem;height:2.5rem;padding:0;border-radius:50%;display:grid;place-items:center}
+#th svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#dial,.tile svg,#gsv svg,.lic svg{color:var(--fg)}
+#gb{white-space:pre-line}
+.lic{flex:none;display:grid;place-items:center}.lic svg{width:2.6rem;height:2.6rem}.ck{margin-left:auto;color:var(--g);font-weight:700}.sr .ck+.sa{margin-left:.4rem}
+#lessons h4{margin:1rem 0 .2rem;color:var(--g);font-family:Amiri,Georgia,serif;font-size:1.15rem}#lprog{color:var(--mut);margin:.2rem 0 .5rem}
+</style>
+</head><body>
 <script>function nm(k){return k==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah':k}</script>
 <dialog id="acct"><button id="x" onclick="acct.close()" aria-label="Close">✕</button>
 <div class="logo">🌙</div><h2>Noor Daily</h2>
@@ -78,14 +100,17 @@ header [lang=ar]{text-align:center!important}#av:empty{background:#0e241b center
 <button id="in" class="wide">Sign in</button><button id="up" class="wide alt">Create account</button><button class="wide link" onclick="acct.close()">Continue without account</button></div>
 <div id="on" hidden><p id="who"></p><p>Your progress saves automatically.</p><button id="off" class="wide alt">Sign out</button></div>
 <p id="msg" role="status"></p></dialog>
-<header><button id="av" aria-label="Account" onclick="acct.showModal()"></button><h1>Noor Daily</h1><p dir="rtl" lang="ar" style="margin:0;text-align:left">السَّلَامُ عَلَيْكُمْ</p><p id="dt"></p><p id="next"></p></header>
+<header><button id="th" aria-label="Switch between light and dark mode"></button><button id="av" aria-label="Account" onclick="acct.showModal()"></button><h1>Noor Daily</h1><p dir="rtl" lang="ar" style="margin:0;text-align:left">السَّلَامُ عَلَيْكُمْ</p><p id="dt"></p><p id="next"></p></header>
 <nav><button data-p="today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>Today</button><button data-p="times"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Prayer</button><button data-p="quran"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg>Quran</button><button data-p="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg>Learn</button><button data-p="tasbih"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="18" cy="9" r="2"/><circle cx="18" cy="16" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="6" cy="16" r="2"/><circle cx="6" cy="9" r="2"/></svg>Tasbih</button></nav>
 <section id="today"><div id="fri" hidden><h2 dir="rtl" lang="ar" style="text-align:center;font-size:2rem">جُمُعَة مُبَارَكَة</h2>
 <details open><summary>Jumu’ah today</summary><ul>
 <li>Take a bath (ghusl) and wear your best clean clothes.</li><li>Go to the mosque early.</li>
 <li>Read Surah Al-Kahf and send many blessings on the Prophet ﷺ.</li><li>Listen quietly to the khutbah.</li>
 <li>Make dua; there is an hour on Friday when du’a is accepted.</li></ul></details></div>
-<script>(()=>{const f=()=>{document.getElementById('fri').hidden=new Date().getDay()!==5};f();document.addEventListener('visibilitychange',f)})()</script>
+<script>(()=>{const m=s=>{const[a,b]=s.split(':');return +a*60+parseInt(b)};
+const f=()=>{const n=new Date();let ok=false;if(n.getDay()===5){const now=n.getHours()*60+n.getMinutes();let s=240,e=870;
+try{const d=JSON.parse(localStorage.getItem('times'));if(d&&d.ts&&new Date(d.ts).toDateString()===n.toDateString()){s=m(d.t.Fajr);e=m(d.t.Dhuhr)+60}}catch(x){}
+ok=now>=s&&now<e}document.getElementById('fri').hidden=!ok};f();setInterval(f,60000);document.addEventListener('visibilitychange',f)})()</script>
 <div id="inst" hidden><b>Install Noor Daily</b><p id="it"></p><button id="ib">Install app</button> <button id="ix" class="link">Not now</button></div>
 <script>
 (()=>{const g=i=>document.getElementById(i),box=g('inst'),t=g('it');let ev=null;
@@ -100,16 +125,19 @@ g('ib').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;
 g('ix').onclick=()=>{ls('instx',String(Date.now()));box.hidden=true};
 addEventListener('appinstalled',()=>box.hidden=true)})();
 </script>
-<h2>My prayers today</h2><p id="streak"></p><div id="checks"></div>
+<h2>Quran streak</h2><p id="streak"></p><button id="qdone" class="wide"></button><h2>My prayers today</h2><div id="checks"></div>
 <script>try{const d=new Date();document.getElementById("dt").textContent=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)+" · "+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})}catch(e){}</script>
 <script>
 (()=>{let L={};try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){}
 const P=['Fajr','Dhuhr','Asr','Maghrib','Isha'],box=document.getElementById('checks');
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+function save(){try{localStorage.setItem('log',JSON.stringify(L))}catch(e){}}
+function setQ(v){const k=key(new Date()),a=(L[k]||[]).filter(x=>x!=='Quran');if(v)a.push('Quran');L[k]=a;save();draw();dispatchEvent(new Event('logchange'))}
+window.markQuran=()=>{if(!(L[key(new Date())]||[]).includes('Quran'))setQ(true)};
 function draw(){const k=key(new Date()),done=L[k]||[];
-let d=new Date(),n=0;const full=()=>(L[key(d)]||[]).length===5;
+let d=new Date(),n=0;const full=()=>(L[key(d)]||[]).includes('Quran');
 if(!full())d.setDate(d.getDate()-1);while(full()){n++;d.setDate(d.getDate()-1)}
-document.getElementById('streak').textContent='🔥 Streak: '+n+(n===1?' day':' days')+' · '+done.length+'/5 today';
+document.getElementById('streak').textContent='📖 '+n+(n===1?' day':' days')+' of Quran in a row';const q=done.includes('Quran'),qb=document.getElementById('qdone');qb.textContent=q?'Quran read today ✓':'I read Quran today';qb.className='wide'+(q?' alt':'');qb.onclick=()=>setQ(!q);
 box.innerHTML='';P.forEach(p=>{const l=document.createElement('label'),c=document.createElement('input');l.style.cssText='display:block;padding:.5rem';c.type='checkbox';c.checked=done.includes(p);
 c.onchange=()=>{const a=(L[key(new Date())]||[]).filter(x=>x!==p);if(c.checked)a.push(p);L[key(new Date())]=a;try{localStorage.setItem('log',JSON.stringify(L))}catch(e){}draw();dispatchEvent(new Event('logchange'))};
 l.append(c,' '+(p==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah (or Dhuhr)':p));box.append(l)})}
@@ -195,19 +223,19 @@ show();if(ok&&ls('alerts')==='1'&&Notification.permission==='granted')sub().catc
 <p id="adt"><small>Phone notifications cannot play a custom adhan sound. With this on, Noor Daily plays the adhan itself while the app is open, after you have tapped Preview once.</small></p>
 <script>
 (()=>{const g=i=>document.getElementById(i),a=document.createElement('audio'),t=g('adt'),ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
-g('adh').checked=ls('adhan')==='1';g('adh').onchange=e=>ls('adhan',e.target.checked?'1':null);
-a.preload='auto';['mp3','ogg','m4a','wav'].forEach(x=>{const s=document.createElement('source');s.src='adhan.'+x;a.append(s)});a.lastChild.addEventListener('error',()=>t.textContent='No adhan file found yet. Add one named adhan.mp3 (or .ogg, .m4a, .wav) next to index.html.');
+g('adh').checked=ls('adhan')==='1';g('adh').onchange=e=>{ls('adhan',e.target.checked?'1':null);nf()};
+a.preload='auto';['mp3','ogg','m4a','wav'].forEach(x=>{const s=document.createElement('source');s.src='adhan.'+x;a.append(s)});let miss=0;const nf=()=>{if(miss)t.textContent='No adhan file has been added yet. Add one named adhan.mp3 (or .ogg, .m4a, .wav) next to index.html.'};a.lastChild.addEventListener('error',()=>{miss=1});
 a.onended=()=>g('adp').textContent='Preview adhan';
-g('adp').onclick=()=>{if(!a.paused){a.pause();g('adp').textContent='Preview adhan';return}a.currentTime=0;a.play().then(()=>g('adp').textContent='Stop').catch(()=>{})};
+g('adp').onclick=()=>{nf();if(!a.paused){a.pause();g('adp').textContent='Preview adhan';return}a.currentTime=0;a.play().then(()=>g('adp').textContent='Stop').catch(()=>{})};
 setInterval(()=>{if(ls('adhan')!=='1'||!a.paused)return;let d;try{d=JSON.parse(ls('times'))}catch(e){}
 if(!d||!d.ts||new Date(d.ts).toDateString()!==new Date().toDateString())return;const n=new Date(),now=n.getHours()*60+n.getMinutes();
 for(const p of ['Fajr','Dhuhr','Asr','Maghrib','Isha']){const[x,y]=d.t[p].split(':'),key=p+n.toDateString();if(+x*60+parseInt(y)===now&&ls('adhanlast')!==key){ls('adhanlast',key);a.currentTime=0;a.play().then(()=>g('adp').textContent='Stop').catch(()=>t.textContent='Your browser blocked automatic sound. Tap Preview once while the app is open.')}}},15000)})();
 </script>
 <h2>Qibla</h2>
 <div id="qc"><svg id="dial" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rose"><circle r="92" fill="none" stroke="#c9a35b" stroke-width="1.5"/><circle r="70" fill="none" stroke="#1f4332"/>
-<text y="-74" text-anchor="middle" fill="#efe7d2" font-size="14">N</text><text x="80" y="5" text-anchor="middle" fill="#93a39a" font-size="12">E</text><text y="90" text-anchor="middle" fill="#93a39a" font-size="12">S</text><text x="-80" y="5" text-anchor="middle" fill="#93a39a" font-size="12">W</text>
+<text y="-74" text-anchor="middle" fill="currentColor" font-size="14">N</text><text x="80" y="5" text-anchor="middle" fill="#93a39a" font-size="12">E</text><text y="90" text-anchor="middle" fill="#93a39a" font-size="12">S</text><text x="-80" y="5" text-anchor="middle" fill="#93a39a" font-size="12">W</text>
 <g id="kaaba"><rect x="-9" y="-97" width="18" height="18" rx="2" fill="#c9a35b"/><path d="M-9-91h18" stroke="#07140f" stroke-width="2"/></g></g>
-<path d="M0-58l8 16h-16z" fill="#efe7d2"/><circle r="3" fill="#c9a35b"/></svg>
+<path d="M0-58l8 16h-16z" fill="currentColor"/><circle r="3" fill="#c9a35b"/></svg>
 <p id="qt">Find the direction of the Qibla from where you are.</p><button id="qb" class="wide">Find Qibla</button></div>
 <script>
 (()=>{const g=i=>document.getElementById(i),R=Math.PI/180,txt=g('qt');let bear=null,head=null,on=false,aligned=false;
@@ -234,6 +262,7 @@ try{const s=parseFloat(localStorage.getItem('qb'));if(!isNaN(s)){bear=s;draw();t
 <style>#qc{text-align:center}#dial{width:min(16rem,80%);display:block;margin:0 auto .5rem;transition:filter .2s}#rose{transition:transform .15s linear}</style>
 </section><section id="learn" hidden><h2>Learn</h2>
 <h3>Step-by-step guides</h3><div class="tiles"><button class="tile" data-g="wudu"></button><button class="tile" data-g="ghusl"></button><button class="tile" data-g="salah"></button></div>
+<h3>Lessons</h3><p id="lprog"></p><div id="lessons"></div>
 <h3>Faith</h3>
 <details><summary>Who is Allah?</summary><p>Allah is the Arabic word for God: One, the Creator, merciful, with no partner or equal.</p></details>
 <details><summary>The Prophet and the Quran</summary><p>Muslims believe Muhammad (peace be upon him) is the final messenger, and the Quran is God’s word revealed to him.</p></details>
@@ -291,7 +320,15 @@ try{const s=parseFloat(localStorage.getItem('qb'));if(!isNaN(s)){bear=s;draw();t
 <details><summary>Everyday manners</summary><p>Greet with salam, say Bismillah before eating, eat with the right hand, and avoid backbiting.</p></details>
 </section><section id="quran" hidden>
 <div id="qul"><h2>Quran</h2><div id="qulast"></div><input id="qus" type="search" placeholder="Search a surah" aria-label="Search a surah" style="width:100%;margin:.6rem 0"><div id="qulist">Loading…</div></div>
-<div id="qurd" hidden><div class="qhead"><div class="qbar"><button id="quback">← Surahs</button><b id="qutitle"></b><span><button id="qum" aria-label="Smaller text">A−</button> <button id="qup" aria-label="Larger text">A+</button></span></div><div class="qplay"><select id="qurc" aria-label="Reciter"></select><button id="quprev" aria-label="Previous verse">⏮</button><button id="qupp" aria-label="Play">▶</button><button id="qunext" aria-label="Next verse">⏭</button></div><p id="qust" role="status"></p></div><div id="qua"></div></div>
+<div id="qurd" hidden><div class="qhead"><div class="qbar"><button id="quback">← Surahs</button><b id="qutitle"></b><span><button id="qum" aria-label="Smaller text">A−</button> <button id="qup" aria-label="Larger text">A+</button></span></div><div class="qplay"><select id="qurc" aria-label="Reciter"></select><button id="quprev" aria-label="Previous verse">⏮</button><button id="qupp" aria-label="Play">▶</button><button id="qunext" aria-label="Next verse">⏭</button></div><p id="qust" role="status"></p></div><div class="qtools"><label class="sw"><input type="checkbox" id="qutr"> <span>Translation</span></label><button id="quoptb" class="alt" aria-expanded="false">⚙ Practice options</button></div>
+<div id="quopt" hidden>
+<div class="og"><b>Speed <span id="lsp"></span></b><input type="range" id="rsp" min="0.5" max="2" step="0.05" aria-label="Playback speed"></div>
+<div class="og"><b>Pause between verses <span id="ldl"></span></b><input type="range" id="rdl" min="0" max="11" step="1" aria-label="Pause between verses"><small>Slide to the end for “verse length”: silence as long as the verse, so you can repeat after the reciter.</small></div>
+<div class="og"><b>Repeat each verse <span id="lea"></span></b><input type="range" id="rea" min="1" max="10" step="1" aria-label="Repeat each verse"></div>
+<div class="og"><b>Practice a section <span id="lrg"></span></b><div class="rs"><label>From verse<input type="range" id="ofrom" min="1" max="1" step="1"></label><label>To verse<input type="range" id="oto" min="1" max="1" step="1"></label></div></div>
+<div class="og"><b>Repeat the section <span id="lrp"></span></b><input type="range" id="rrp" min="1" max="11" step="1" aria-label="Repeat the section"><small>Slide to the end to loop forever.</small></div>
+</div>
+<div id="qua"></div></div>
 <p><small>Arabic: Uthmani text. English: Sahih International. Loaded from alquran.cloud. Recitations stream from the Islamic Network audio library. Tap a verse to mark where you stopped.</small></p>
 <script>
 (()=>{const g=i=>document.getElementById(i),API='https://api.alquran.cloud/v1/';let S=[],sz=+(localStorage.getItem('qsz'))||1.7;
@@ -306,32 +343,67 @@ S.filter(s=>!q||(s.englishName+' '+s.englishNameTranslation+' '+s.number).toLowe
 const m=el('span');m.append(el('b',0,s.englishName),el('br'),el('small',0,s.englishNameTranslation+' · '+s.numberOfAyahs+' verses'));
 const a=el('span','sa',s.name);a.lang='ar';a.dir='rtl';b.append(el('span','n',s.number),m,a);b.onclick=()=>open(s.number);L.append(b)})}
 async function init(){try{S=await load('surah','q:list');draw();last()}catch(e){g('qulist').textContent='Connect to the internet once to load the surah list.'}}
-async function open(n,ay){stopAudio&&0;cs=n;g('qul').hidden=true;g('qurd').hidden=false;const s=S.find(x=>x.number===n);g('qutitle').textContent=s?s.englishName:'Surah '+n;const A=g('qua');A.textContent='Loading…';scrollTo(0,0);
+async function open(n,ay){stopAudio();cs=n;g('qul').hidden=true;g('qurd').hidden=false;const s=S.find(x=>x.number===n);g('qutitle').textContent=s?s.englishName:'Surah '+n;const A=g('qua');A.textContent='Loading…';scrollTo(0,0);
 try{const d=await load('surah/'+n+'/editions/quran-uthmani,en.sahih','q:'+n),a=d[0].ayahs,e=d[1].ayahs,l=JSON.parse(ls('qlast')||'null');A.innerHTML='';
 a.forEach((x,i)=>{const w=el('div','ay');w.id='ay'+x.numberInSurah;const t=el('p','at',x.text+' ﴿'+ar(x.numberInSurah)+'﴾');t.lang='ar';t.dir='rtl';w.append(t,el('p','ae',e[i].text));
 if(l&&l.n===n&&l.a===x.numberInSurah)w.classList.add('mk');
-w.onclick=()=>{A.querySelectorAll('.mk').forEach(m=>m.classList.remove('mk'));w.classList.add('mk');ls('qlast',JSON.stringify({n,a:x.numberInSurah}))};A.append(w)});
-if(ay){const t=g('ay'+ay);if(t)t.scrollIntoView()}}catch(e){A.textContent='Connect to the internet to open this surah. Surahs you have opened before work offline.'}}
+w.onclick=()=>{A.querySelectorAll('.mk').forEach(m=>m.classList.remove('mk'));w.classList.add('mk');ls('qlast',JSON.stringify({n,a:x.numberInSurah}));window.markQuran&&markQuran();showActions(w,x.numberInSurah)};A.append(w)});
+rangeReset(a.length);if(ay){const t=g('ay'+ay);if(t)t.scrollIntoView()}}catch(e){A.textContent='Connect to the internet to open this surah. Surahs you have opened before work offline.'}}
 g('quback').onclick=()=>{stopAudio();g('qurd').hidden=true;g('qul').hidden=false;last();scrollTo(0,0)};
 const fs=()=>{document.documentElement.style.setProperty('--qsz',sz+'rem');ls('qsz',String(sz))};fs();
 g('qup').onclick=()=>{sz=Math.min(3,sz+.2);fs()};g('qum').onclick=()=>{sz=Math.max(1.2,sz-.2);fs()};
 
 const RC=[['ar.alafasy','Mishary Alafasy'],['ar.abdulbasitmurattal','Abdul Basit (Murattal)'],['ar.husary','Mahmoud Khalil Al-Husary'],['ar.minshawi','Mohamed Siddiq Al-Minshawi'],['ar.abdurrahmaansudais','Abdurrahman As-Sudais'],['ar.shaatree','Abu Bakr Ash-Shaatree'],['ar.hudhaify','Ali Al-Hudhaify'],['ar.mahermuaiqly','Maher Al Muaiqly'],['ar.muhammadjibreel','Muhammad Jibreel'],['ar.abdullahbasfar','Abdullah Basfar']];
-let rec=ls('qrec')||'ar.alafasy',cs=0,cur=-1,urls=[],playing=false;const au=new Audio(),UC={},st=t=>g('qust').textContent=t;
+let OP={speed:1,delay:0,each:1,rep:1};try{OP=Object.assign(OP,JSON.parse(ls('qopt')||'{}'))}catch(e){}
+let rec=ls('qrec')||'ar.alafasy',cs=0,N=0,cur=-1,ec=0,rc=0,vp=0,urls=[],playing=false,timer=null,pend=null;const au=new Audio(),UC={},st=t=>g('qust').textContent=t;
 const sel=g('qurc');function fill(list){sel.innerHTML='';list.forEach(r=>{const o=el('option',0,r[1]);o.value=r[0];sel.append(o)});if(!list.some(r=>r[0]===rec))rec=list[0][0];sel.value=rec}
 fill(RC);fetch(API+'edition?format=audio&language=ar&type=versebyverse').then(r=>r.json()).then(j=>{const ids=j.data.map(e=>e.identifier),f=RC.filter(r=>ids.includes(r[0]));if(f.length)fill(f)}).catch(()=>{});
+const rng=()=>{const f=+g('ofrom').value||1,t=+g('oto').value||N;return[Math.min(f,t)-1,Math.max(f,t)-1]};
+const custom=()=>{const[l,h]=rng();return l>0||h<N-1};
+function markRange(){const[l,h]=rng(),on=custom();document.querySelectorAll('.ay').forEach((w,i)=>w.classList.toggle('rg',on&&i>=l&&i<=h));rlabel()}
+function rangeReset(n){N=n;['ofrom','oto'].forEach(id=>{g(id).max=n});g('ofrom').value=1;g('oto').value=n;markRange()}
+const sv=()=>ls('qopt',JSON.stringify(OP));
+function rlabel(){g('lrg').textContent=custom()?'· verses '+(+g('ofrom').value)+'–'+(+g('oto').value):'· whole surah'}
+function syncSliders(){g('rsp').value=OP.speed;g('rdl').value=OP.delay<0?11:Math.round(OP.delay/1000);g('rea').value=OP.each;g('rrp').value=OP.rep===0?11:OP.rep;
+g('lsp').textContent='· '+(+OP.speed).toFixed(2)+'×';g('ldl').textContent='· '+(OP.delay<0?'verse length':OP.delay===0?'none':OP.delay/1000+' s');g('lea').textContent='· '+OP.each+'×';g('lrp').textContent='· '+(OP.rep===0?'loop ∞':OP.rep+'×');rlabel()}
+g('rsp').oninput=()=>{OP.speed=+g('rsp').value;au.playbackRate=OP.speed;au.defaultPlaybackRate=OP.speed;sv();syncSliders()};
+g('rdl').oninput=()=>{const v=+g('rdl').value;OP.delay=v===11?-1:v*1000;sv();syncSliders()};
+g('rea').oninput=()=>{OP.each=+g('rea').value;sv();syncSliders()};
+g('rrp').oninput=()=>{const v=+g('rrp').value;OP.rep=v===11?0:v;sv();syncSliders()};
+g('ofrom').oninput=()=>{if(+g('ofrom').value>+g('oto').value)g('oto').value=g('ofrom').value;markRange()};
+g('oto').oninput=()=>{if(+g('oto').value<+g('ofrom').value)g('ofrom').value=g('oto').value;markRange()};
+syncSliders();
+g('quoptb').onclick=()=>{const p=g('quopt');p.hidden=!p.hidden;g('quoptb').setAttribute('aria-expanded',String(!p.hidden))};
+const tr=g('qutr');tr.checked=ls('qtr')!=='0';const apT=()=>g('qua').classList.toggle('nt',!tr.checked);apT();tr.onchange=()=>{ls('qtr',tr.checked?'1':'0');apT()};
 async function urlsFor(n){const k=n+rec;if(UC[k])return UC[k];const r=await fetch(API+'surah/'+n+'/'+rec);if(!r.ok)throw 0;const d=(await r.json()).data;return UC[k]=d.ayahs.map(a=>a.audio)}
 function hl(i){document.querySelectorAll('.ay.pl').forEach(x=>x.classList.remove('pl'));const t=g('ay'+(i+1));if(t){t.classList.add('pl');t.scrollIntoView({block:'center',behavior:'smooth'})}}
 function ui(){g('qupp').textContent=playing?'⏸':'▶';g('qupp').setAttribute('aria-label',playing?'Pause':'Play')}
+function clr(){clearTimeout(timer);timer=null;pend=null}
+function info(){const b=[];if(OP.each>1)b.push('verse '+(ec+1)+' of '+OP.each+' times');if(custom()||OP.rep!==1)b.push('round '+(rc+1)+(OP.rep?' of '+OP.rep:''));return b.join(' · ')}
 async function play(i){st('Loading recitation…');try{urls=await urlsFor(cs)}catch(e){st('Could not load the recitation. Check your internet.');playing=false;ui();return}
-if(i>=urls.length||i<0){stopAudio();return}cur=i;au.src=urls[i];hl(i);playing=true;ui();
-try{await au.play();st('')}catch(e){playing=false;ui();st('Tap play to start.')}
-if('mediaSession'in navigator){const s=S.find(x=>x.number===cs);navigator.mediaSession.metadata=new MediaMetadata({title:(s?s.englishName:'Surah '+cs)+' · verse '+(i+1),artist:(RC.find(r=>r[0]===rec)||[0,''])[1]});navigator.mediaSession.setActionHandler('nexttrack',()=>play(cur+1));navigator.mediaSession.setActionHandler('previoustrack',()=>play(cur-1));navigator.mediaSession.setActionHandler('play',()=>au.play());navigator.mediaSession.setActionHandler('pause',()=>au.pause())}}
-function stopAudio(){au.pause();playing=false;cur=-1;ui();st('');document.querySelectorAll('.ay.pl').forEach(x=>x.classList.remove('pl'))}
-au.onended=()=>play(cur+1);au.onpause=()=>{if(cur>=0&&!au.ended){playing=false;ui()}};au.onplay=()=>{playing=true;ui()};
-g('qupp').onclick=()=>{if(playing){au.pause();return}if(cur>=0&&au.src){au.play();return}const l=JSON.parse(ls('qlast')||'null');play(l&&l.n===cs?l.a-1:0)};
-g('quprev').onclick=()=>play(Math.max(0,cur-1));g('qunext').onclick=()=>play(cur+1);
-sel.onchange=()=>{rec=sel.value;ls('qrec',rec);const was=playing,i=Math.max(cur,0);if(cur>=0)play(i);else st('')};
+if(i<0||i>=urls.length){stopAudio();return}cur=i;au.src=urls[i];au.defaultPlaybackRate=OP.speed;au.playbackRate=OP.speed;hl(i);playing=true;ui();
+try{await au.play();st(info())}catch(e){playing=false;ui();st('Tap play to start.')}
+if('mediaSession'in navigator){try{const s=S.find(x=>x.number===cs);navigator.mediaSession.metadata=new MediaMetadata({title:(s?s.englishName:'Surah '+cs)+' · verse '+(i+1),artist:(RC.find(r=>r[0]===rec)||[0,''])[1]});navigator.mediaSession.setActionHandler('nexttrack',()=>go(cur+1));navigator.mediaSession.setActionHandler('previoustrack',()=>go(cur-1));navigator.mediaSession.setActionHandler('play',()=>resume());navigator.mediaSession.setActionHandler('pause',()=>pause())}catch(e){}}}
+function go(i){clr();ec=0;play(Math.max(0,i))}
+function begin(i){clr();ec=0;rc=0;play(i)}
+function stopAudio(){au.pause();clr();playing=false;cur=-1;ec=0;rc=0;ui();st('');document.querySelectorAll('.ay.pl').forEach(x=>x.classList.remove('pl'))}
+function pause(){if(pend){clearTimeout(timer);timer=null;playing=false;ui();st('Paused');return}au.pause()}
+function resume(){if(pend){playing=true;ui();const f=pend;f();return}if(cur>=0&&au.src){au.play();return}const l=JSON.parse(ls('qlast')||'null');begin(custom()?rng()[0]:(l&&l.n===cs?l.a-1:0))}
+au.onended=()=>{if(++vp>=3&&window.markQuran)markQuran();
+const wait=OP.delay<0?Math.round((au.duration||2)*1000/OP.speed):OP.delay;let next;
+if(ec+1<OP.each){ec++;next=cur}else{ec=0;const[l,hh]=rng();next=cur+1;if(next>hh){rc++;next=(OP.rep===0||rc<OP.rep)?l:-1}}
+if(next<0){stopAudio();return}
+const f=()=>{pend=null;timer=null;play(next)};if(wait>0){pend=f;st('Your turn…');timer=setTimeout(f,wait)}else f()};
+au.onpause=()=>{if(cur>=0&&!au.ended){playing=false;ui()}};au.onplay=()=>{playing=true;ui()};
+g('qupp').onclick=()=>playing?pause():resume();
+g('quprev').onclick=()=>go(cur-1);g('qunext').onclick=()=>go(cur+1);
+sel.onchange=()=>{rec=sel.value;ls('qrec',rec);if(cur>=0){const i=cur;clr();play(i)}else st('')};
+function showActions(w,a){document.querySelectorAll('.acts').forEach(x=>x.remove());const d=el('div','acts');
+const mk=(t,f)=>{const b=el('button','mini',t);b.onclick=e=>{e.stopPropagation();f()};d.append(b)};
+mk('▶ Play from here',()=>{g('ofrom').value=1;g('oto').value=N;markRange();begin(a-1)});
+mk('🔁 Loop this verse',()=>{g('ofrom').value=a;g('oto').value=a;OP.rep=0;sv();syncSliders();markRange();begin(a-1)});
+mk('⇥ Start section here',()=>{g('ofrom').value=a;if(+g('oto').value<a)g('oto').value=a;markRange();st('Section starts at verse '+a+'. Open Practice options to adjust.')});
+mk('⇤ End section here',()=>{g('oto').value=a;if(+g('ofrom').value>a)g('ofrom').value=a;markRange();st('Section ends at verse '+a+'.')});w.append(d)}
 g('qus').oninput=draw;window.quranOpen=(n,a)=>{document.querySelector('nav [data-p=quran]').click();open(n,a)};init()})();
 </script></section>
 <section id="tasbih" hidden>
@@ -353,7 +425,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script><dialog id="gd"><button id="gx" aria-label="Close">✕</button><div id="gp"><i></i></div><div id="gsv"></div><p id="gn"></p><h2 id="gt"></h2><p id="gar" lang="ar" dir="rtl"></p><p id="gb"></p><div id="gs"></div><div id="gbt"></div>
 <div class="gnav"><button id="gback" class="alt">Back</button><button id="gnext">Next</button></div><p><small>Details can differ between schools. Ask a knowledgeable person.</small></p></dialog>
 <script>
-(()=>{const C='#efe7d2',G='#c9a35b',W='#6fc3d9',g=i=>document.getElementById(i);
+(()=>{const C='currentColor',G='#c9a35b',W='#6fc3d9',g=i=>document.getElementById(i);
 const S=(b,x='')=>'<svg viewBox="0 0 120 120" role="img" aria-hidden="true"><g fill="none" stroke="'+C+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">'+b+'</g>'+x+'</svg>';
 const L=p=>'<polyline points="'+p+'"/>',hd=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="9" fill="'+C+'" stroke="none"/>';
 const gr='<path d="M8 110h104" stroke="'+G+'" stroke-width="2"/>';
@@ -369,6 +441,10 @@ const I={
  sujood:S(gr+L('22,108 42,106 56,72')+L('56,72 80,92')+L('80,92 86,108'),hd(94,100)),
  julus:S(gr+L('86,104 60,106 58,94')+L('58,94 58,52')+L('58,54 68,76 82,96'),hd(60,40)),
  salam:S(gr+L('86,104 60,106 58,94')+L('58,94 58,52')+L('58,54 68,76 82,96')+'<path d="M74 28q12-10 24 0M92 22l6 6-8 3" stroke="'+G+'"/>',hd(64,40)),
+ star:S('<path d="M36 36h48v48H36z"/><path d="M60 14l46 46-46 46L14 60z" stroke="'+G+'"/>'),
+ book:S('<path d="M60 34C48 26 32 24 16 26v62c16-2 32 0 44 8 12-8 28-10 44-8V26c-16-2-32 0-44 8zM60 34v62"/>',''),
+ kaaba:S('<path d="M60 24l38 15-38 15-38-15z"/><path d="M22 39v46l38 15V54M98 39v46l-38 15"/><path d="M22 62l38 15 38-15" stroke="'+G+'"/>'),
+ crescent:S('<path d="M80 26a38 38 0 100 68 30 30 0 010-68z" stroke="'+G+'"/>'),
  heart:S('<path d="M60 94C18 64 30 28 60 52 90 28 102 64 60 94z" stroke="'+G+'"/>'),
  hands:S('<path d="M28 62h22v28a11 11 0 01-22 0z"/><path d="M70 62h22v28a11 11 0 01-22 0z"/>',dr(39,24)+dr(81,24)+dr(60,40)),
  mouth:S(face+'<path d="M44 72q16 12 32 0" stroke="'+G+'"/>',dr(60,2)),
@@ -383,6 +459,82 @@ const I={
  right:frontS(gold('60,40 44,66')+gold('60,72 48,106')+gold('60,34 60,72')),
  left:frontS(gold('60,40 76,66')+gold('60,72 72,106')+gold('60,34 60,72'))};
 const A=(ar,tr,en)=>({ar,tr,en});
+const LS=[
+{id:'iman',n:'Six Articles of Faith',ar:'أركان الإيمان',icon:'star',steps:[
+{i:'star',t:'Belief in God',ar:'الإيمان بالله',b:'God is One: the Creator and Sustainer of everything, with no partner, child or equal. All of faith begins here.',say:[A('قُلْ هُوَ اللَّهُ أَحَدٌ','Qul huwa Allahu ahad','Say: He is God, the One (Quran 112:1)')]},
+{i:'star',t:'Belief in the angels',ar:'الإيمان بالملائكة',b:'Angels are created from light and always obey God. Jibril (Gabriel) brought revelation to the prophets. Other angels record our deeds.'},
+{i:'book',t:'Belief in the books',ar:'الإيمان بالكتب',b:'God sent guidance in revealed books, such as the Torah, the Psalms and the Gospel, and the scrolls of Ibrahim. The Quran is the final revelation, and Muslims believe it is preserved.'},
+{i:'crescent',t:'Belief in the messengers',ar:'الإيمان بالرسل',b:'God sent messengers to every community to call people to worship Him alone. Muslims honour them all, including Ibrahim, Musa and Isa. Muhammad ﷺ is the final messenger.'},
+{i:'kaaba',t:'Belief in the Last Day',ar:'الإيمان باليوم الآخر',b:'Everyone will be raised after death and answer for their deeds. God’s mercy is vast, and Paradise is the hope of every believer. This belief reminds us that our actions matter.'},
+{i:'heart',t:'Belief in divine decree',ar:'الإيمان بالقدر',b:'God knows everything and nothing happens outside His knowledge. We still choose and strive, and we trust God in ease and in hardship. In difficulty, the Prophet ﷺ taught us to say:',say:[A('قَدَّرَ اللَّهُ وَمَا شَاءَ فَعَلَ','Qaddara Allahu wa ma sha’a fa‘al','God decreed, and what He wills He does')]}]},
+{id:'names',n:'Beautiful Names of God',ar:'أسماء الله الحسنى',icon:'star',steps:[
+{i:'star',t:'Names of mercy',ar:'أسماء الرحمة',b:'A well-known hadith in Bukhari and Muslim mentions ninety-nine names of God. Here are some of them. First, His mercy and forgiveness:',say:[A('الرَّحْمَٰنُ','Ar-Rahman','The Most Merciful'),A('الرَّحِيمُ','Ar-Rahim','The Especially Merciful'),A('الْغَفَّارُ','Al-Ghaffar','The Ever-Forgiving'),A('الْعَفُوُّ','Al-Afuww','The Pardoner')]},
+{i:'star',t:'Names of power and wisdom',ar:'أسماء القدرة والحكمة',b:'God is the King, the Wise, the Knower of everything and the One with power over all things.',say:[A('الْمَلِكُ','Al-Malik','The King'),A('الْحَكِيمُ','Al-Hakim','The All-Wise'),A('الْعَلِيمُ','Al-Alim','The All-Knowing'),A('الْقَدِيرُ','Al-Qadir','The All-Powerful')]},
+{i:'heart',t:'Names of care',ar:'أسماء الرعاية',b:'God provides for His creation, is kind and loving, and is enough for those who trust Him.',say:[A('الرَّزَّاقُ','Ar-Razzaq','The Provider'),A('اللَّطِيفُ','Al-Latif','The Subtle, the Most Kind'),A('الْوَدُودُ','Al-Wadud','The Most Loving'),A('الْوَكِيلُ','Al-Wakil','The Trustee')]},
+{i:'tick',t:'Names of peace and awareness',ar:'أسماء السلام والعلم',b:'God hears every prayer, sees every deed and gives generously.',say:[A('السَّلَامُ','As-Salam','The Source of Peace'),A('السَّمِيعُ','As-Sami‘','The All-Hearing'),A('الْبَصِيرُ','Al-Basir','The All-Seeing'),A('الْكَرِيمُ','Al-Karim','The Most Generous')]}]},
+{id:'prophets',n:'Prophets in the Quran',ar:'الأنبياء',icon:'book',steps:[
+{i:'book',t:'The early prophets',ar:'الأنبياء الأوائل',b:'The Quran names 25 prophets, and there were many more. Muslims say “peace be upon him” after each name.\n\nAdam: the first human and prophet.\nIdris: described as truthful and patient.\nNuh (Noah): called his people for centuries and built the ark.\nHud: sent to the people of ‘Ad.\nSalih: sent to the people of Thamud.'},
+{i:'kaaba',t:'Ibrahim and his family',ar:'إبراهيم وذريته',b:'Ibrahim (Abraham): called “friend of God”; rebuilt the Kaaba with Ismail.\nLut (Lot): called his people to leave wrongdoing.\nIsmail (Ishmael): Ibrahim’s son.\nIshaq (Isaac): Ibrahim’s son.\nYaqub (Jacob): son of Ishaq.\nYusuf (Joseph): known for patience; Surah Yusuf tells his story.'},
+{i:'book',t:'Patience and guidance',ar:'الصبر والهداية',b:'Ayyub (Job): a model of patience in illness.\nShuayb: sent to Madyan.\nMusa (Moses): spoke with by God and sent to Pharaoh.\nHarun (Aaron): Musa’s brother and helper.\nDhul-Kifl: mentioned among the patient.'},
+{i:'crescent',t:'Kings and callers',ar:'الأنبياء والملوك',b:'Dawud (David): given the Zabur (Psalms).\nSulayman (Solomon): Dawud’s son, a prophet and king.\nIlyas (Elijah) and Al-Yasa (Elisha): prophets to their peoples.\nYunus (Jonah): the man of the whale, who turned back to God.'},
+{i:'star',t:'The last prophets',ar:'خاتم الأنبياء',b:'Zakariyya (Zechariah) and his son Yahya (John): devoted servants of God.\nIsa (Jesus): born to Maryam (Mary) by God’s command and honoured as a messenger.\nMuhammad ﷺ: the final prophet, sent to all of humanity.'}]},
+{id:'quran',n:'Getting to know the Quran',ar:'التعرف على القرآن',icon:'book',steps:[
+{i:'book',t:'God’s word',ar:'كلام الله',b:'The Quran is the word of God, revealed to Prophet Muhammad ﷺ through Jibril over about 23 years. Its first revealed verses begin with the command “Read”.'},
+{i:'book',t:'Surahs and juz’',ar:'السور والأجزاء',b:'It has 114 surahs (chapters) of different lengths. It is also divided into 30 equal parts called juz’, so it can be read in a month, for example in Ramadan.'},
+{i:'crescent',t:'Makki and Madani',ar:'مكي ومدني',b:'Surahs revealed before the Hijrah are called Makki and mostly focus on faith, God and the Last Day. Those revealed after are called Madani and include more guidance for community life.'},
+{i:'heart',t:'Before you recite',ar:'آداب التلاوة',b:'Seek refuge in God, then begin with His name:',say:[A('أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ','A‘udhu billahi minash-shaytanir-rajim','I seek refuge in God from the outcast Satan'),A('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ','Bismillahir-Rahmanir-Rahim','In the name of God, the Most Gracious, the Most Merciful')]},
+{i:'hands',t:'Respect and rhythm',ar:'ترتيل القرآن',b:'The Quran tells us to recite with measured rhythm (73:4). Many scholars say to be in wudu when touching the printed mushaf. Listening to a reciter, as in this app, is a good way to learn.'},
+{i:'tick',t:'Where to begin',ar:'من أين نبدأ',b:'A good start: learn Al-Fatiha, then short surahs such as Al-Ikhlas, Al-Falaq and An-Nas. Read a little every day. That is what the streak in this app celebrates.',btn:['Open Al-Fatiha',1]}]},
+{id:'tayammum',n:'Tayammum (dry ablution)',ar:'التيمم',icon:'hands',steps:[
+{i:'hands',t:'When to use it',ar:'متى يُشرع التيمم',b:'Tayammum replaces wudu or ghusl when water is not available, or when using water would harm you, such as in illness. It is based on Quran 5:6.'},
+{i:'heart',t:'Intention',ar:'النية',b:'Intend in your heart to purify yourself for prayer and begin with God’s name.',say:[A('بِسْمِ اللَّهِ','Bismillah','In the name of God')]},
+{i:'hands',t:'Touch the earth',ar:'ضرب الأرض',b:'Strike both palms once on clean earth, sand, dust or stone. Some schools use a second strike.'},
+{i:'face',t:'Wipe your face',ar:'مسح الوجه',b:'Wipe your whole face once with your palms.'},
+{i:'hands',t:'Wipe your hands',ar:'مسح اليدين',b:'Wipe the back of each hand with the palm of the other, up to the wrists. Some schools wipe up to the elbows.'},
+{i:'tick',t:'How long it lasts',ar:'مدة التيمم',b:'Your tayammum lasts until something breaks wudu, or until you are able to use water. Then make wudu.'}]},
+{id:'fasting',n:'Fasting and Ramadan',ar:'الصيام',icon:'crescent',steps:[
+{i:'crescent',t:'What is fasting?',ar:'الصيام',b:'Fasting (sawm) in Ramadan means no food, drink or marital relations from dawn (Fajr) to sunset (Maghrib), with the intention of pleasing God.'},
+{i:'heart',t:'Suhoor',ar:'السحور',b:'Eat a meal before dawn. The Prophet ﷺ said there is blessing in suhoor (Bukhari).'},
+{i:'heart',t:'The intention',ar:'النية',b:'Make the intention for each fasting day before Fajr. Some schools allow one intention for the whole month.'},
+{i:'tick',t:'What breaks the fast',ar:'مفسدات الصوم',b:'Eating, drinking or marital relations on purpose break the fast. Eating or drinking by forgetting does not. Anger and bad speech do not break it, but they spoil its reward.'},
+{i:'hands',t:'Who is excused',ar:'أهل الرخصة',b:'The ill, travellers, and women in menstruation or postnatal bleeding do not fast and make up the days later. Those who can never fast, such as the very elderly, feed a poor person for each day.'},
+{i:'crescent',t:'Breaking the fast',ar:'الإفطار',b:'Break your fast at sunset, ideally with dates and water. A dua for iftar:',say:[A('ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ','Dhahaba az-zama’u wabtallatil-‘uruqu wa thabatal-ajru in sha Allah','The thirst has gone, the veins are moist, and the reward is confirmed, God willing')]},
+{i:'star',t:'The Night of Power',ar:'ليلة القدر',b:'Seek Laylat al-Qadr in the last ten nights, a night better than a thousand months (Quran 97). The Prophet ﷺ taught this dua for it:',say:[A('اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي','Allahumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘anni','O God, You are the Pardoner and love to pardon, so pardon me')]},
+{i:'tick',t:'Eid al-Fitr',ar:'عيد الفطر',b:'Ramadan ends with Eid al-Fitr. Before the Eid prayer, pay Zakat al-Fitr, a small charity for those in need.'}]},
+{id:'hajj',n:'Hajj and Umrah',ar:'الحج والعمرة',icon:'kaaba',steps:[
+{i:'kaaba',t:'The pilgrimage',ar:'الحج',b:'Hajj is the pilgrimage to Makkah in Dhul Hijjah, required once in a lifetime for those who are able. Umrah is a shorter pilgrimage that can be done at any time.'},
+{i:'heart',t:'Ihram and talbiyah',ar:'الإحرام والتلبية',b:'Pilgrims enter ihram with the intention: simple white garments for men and modest clothing for women. They call out the talbiyah:',say:[A('لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ','Labbayk Allahumma labbayk, labbayka la sharika laka labbayk, innal-hamda wan-ni‘mata laka wal-mulk, la sharika lak','Here I am, O God, here I am. Here I am, You have no partner, here I am. All praise, blessings and sovereignty are Yours. You have no partner.')]},
+{i:'kaaba',t:'Tawaf',ar:'الطواف',b:'Walk seven times around the Kaaba, keeping it on your left, remembering God.'},
+{i:'hands',t:'Sa‘i',ar:'السعي',b:'Walk seven times between the hills of Safa and Marwa, remembering Hajar’s search for water for her son Ismail.'},
+{i:'star',t:'The Day of Arafah',ar:'يوم عرفة',b:'On 9 Dhul Hijjah, pilgrims stand at Arafah making dua until sunset. The Prophet ﷺ said, “Hajj is Arafah.”'},
+{i:'crescent',t:'Muzdalifah and Mina',ar:'مزدلفة ومنى',b:'Pilgrims spend the night at Muzdalifah, then go to Mina to throw pebbles at the pillars, offer a sacrifice, and shave or trim their hair.'},
+{i:'tick',t:'The farewell',ar:'طواف الوداع',b:'Before leaving Makkah, pilgrims make a farewell tawaf. The Prophet ﷺ said an accepted Hajj has no reward less than Paradise. Details differ by school and type of Hajj, so travel with a knowledgeable guide.'}]},
+{id:'seerah',n:'The Prophet ﷺ in brief',ar:'السيرة النبوية',icon:'crescent',steps:[
+{i:'crescent',t:'Birth and childhood',ar:'المولد والنشأة',b:'Muhammad ﷺ was born in Makkah around 570 CE, in the tribe of Quraysh. His father died before his birth and his mother when he was six. He was raised by his grandfather, then his uncle Abu Talib.',say:[A('صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ','Salla Allahu alayhi wa sallam','May God’s blessings and peace be upon him')]},
+{i:'heart',t:'The Trustworthy',ar:'الصادق الأمين',b:'He was known among his people as truthful and trustworthy (Al-Amin). At twenty-five he married Khadijah, may God be pleased with her, who supported him throughout her life.'},
+{i:'book',t:'The first revelation',ar:'بدء الوحي',b:'At about forty, while in the Cave of Hira, Jibril brought the first words of the Quran: “Read” (Quran 96:1). The message called people to worship God alone and to treat each other with justice and mercy.'},
+{i:'hands',t:'Years of hardship',ar:'الصبر والدعوة',b:'The early Muslims faced persecution in Makkah, and some migrated to Abyssinia for safety. The Prophet ﷺ answered with patience and continued to call people to God.'},
+{i:'kaaba',t:'The Hijrah',ar:'الهجرة',b:'In 622 CE the Prophet ﷺ and his companions migrated to Madinah. This marks year one of the Islamic calendar. There he built the first mosque, and the Muhajirun and the Ansar became brothers in faith.'},
+{i:'star',t:'The Madinah years',ar:'العهد المدني',b:'Key events include the Battle of Badr (2 AH) and the Treaty of Hudaybiyyah (6 AH). In 8 AH the Muslims entered Makkah, and the Prophet ﷺ forgave the people who had opposed him.'},
+{i:'tick',t:'The farewell',ar:'حجة الوداع',b:'In 10 AH he made his farewell Hajj and spoke about justice, the rights of all people and holding fast to the Quran. He passed away in Madinah in 11 AH (632 CE), aged 63.'}]},
+{id:'adab',n:'Islamic manners',ar:'الآداب الإسلامية',icon:'heart',steps:[
+{i:'heart',t:'Greeting',ar:'السلام',b:'Greet people with peace. The Quran says to reply with a better greeting or at least the same (4:86).',say:[A('السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ','As-salamu alaykum wa rahmatullahi wa barakatuh','Peace, God’s mercy and blessings be upon you'),A('وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ','Wa alaykumus-salam wa rahmatullahi wa barakatuh','And upon you be peace, God’s mercy and blessings (reply)')]},
+{i:'hands',t:'Eating and drinking',ar:'آداب الطعام',b:'Say Bismillah, eat with your right hand, eat from what is in front of you, take only what you need and never waste food. Afterwards say:',say:[A('الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ','Alhamdu lillahil-ladhi at‘amana wa saqana wa ja‘alana muslimin','Praise be to God who fed us, gave us drink and made us Muslims')]},
+{i:'heart',t:'Speech',ar:'آداب الكلام',b:'Speak truthfully and kindly. Avoid lying, mocking and backbiting, which the Quran compares to eating the flesh of your brother (49:12). Speak good or stay silent.'},
+{i:'heart',t:'Parents and family',ar:'بر الوالدين',b:'The Quran commands kindness to parents and humility towards them in old age (17:23–24). When asked who deserves the best company, the Prophet ﷺ named the mother three times, then the father (Bukhari).'},
+{i:'heart',t:'Neighbours and guests',ar:'الجار والضيف',b:'Honour your neighbour and your guest, and do not harm others. Kindness to people is part of faith.'},
+{i:'kaaba',t:'The mosque',ar:'آداب المسجد',b:'Enter calmly and clean, right foot first, and keep your voice low. When entering and leaving say:',say:[A('اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ','Allahummaftah li abwaba rahmatik','O God, open for me the doors of Your mercy (entering)'),A('اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ','Allahumma inni as’aluka min fadlik','O God, I ask You for Your bounty (leaving)')]},
+{i:'crescent',t:'Sleep',ar:'آداب النوم',b:'Make wudu, lie on your right side, recite Ayat al-Kursi and say:',say:[A('بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا','Bismika Allahumma amutu wa ahya','In Your name, O God, I die and I live')]}]},
+{id:'calendar',n:'Islamic months and special days',ar:'التقويم الهجري',icon:'crescent',steps:[
+{i:'crescent',t:'The Hijri calendar',ar:'التقويم الهجري',b:'The Islamic calendar is lunar: 12 months of 29 or 30 days, about 354 days a year. Year 1 is the year of the Hijrah (622 CE). A month begins with the sighting of the new moon, so dates can differ by a day between places.'},
+{i:'book',t:'The twelve months',ar:'الشهور',b:'Muharram, Safar, Rabi‘ al-Awwal, Rabi‘ al-Thani, Jumada al-Ula, Jumada al-Thani, Rajab, Sha‘ban, Ramadan, Shawwal, Dhul Qa‘dah and Dhul Hijjah.'},
+{i:'star',t:'The sacred months',ar:'الأشهر الحرم',b:'Four months are sacred, when wrongdoing is especially serious and good deeds are especially rewarded: Muharram, Rajab, Dhul Qa‘dah and Dhul Hijjah (Quran 9:36).'},
+{i:'crescent',t:'Ashura',ar:'عاشوراء',b:'Fasting on Ashura (10 Muharram) is recommended, ideally with the 9th or 11th. The Prophet ﷺ said it expiates the sins of the previous year (Muslim).'},
+{i:'tick',t:'Ramadan and Shawwal',ar:'رمضان وشوال',b:'Ramadan is the month of fasting. Eid al-Fitr is on 1 Shawwal. Fasting six days of Shawwal afterwards is rewarded like fasting a whole year (Muslim).'},
+{i:'kaaba',t:'Dhul Hijjah',ar:'ذو الحجة',b:'The first ten days are among the best days of the year. Those not on Hajj are encouraged to fast on the Day of Arafah (9th). Eid al-Adha is on the 10th.'},
+{i:'heart',t:'Regular voluntary fasts',ar:'صيام التطوع',b:'Fasting on Mondays and Thursdays, and on the “white days” (13th, 14th and 15th) of each lunar month, is also recommended.'}]}
+];
+
 const GU={
 wudu:{n:'Wudu',ar:'الوضوء',icon:'hands',steps:[
 {i:'heart',t:'Intention',ar:'النية',b:'Make the intention in your heart to purify yourself for prayer, then begin with God’s name.',say:[A('بِسْمِ اللَّهِ','Bismillah','In the name of God')]},
@@ -423,11 +575,30 @@ g('gn').textContent=cur.n+' · Step '+(k+1)+' of '+cur.steps.length;g('gt').text
 const B=g('gs');B.innerHTML='';(s.say||[]).forEach(x=>{const c=el('div','say');const a=el('p','sa2',x.ar);a.lang='ar';a.dir='rtl';c.append(a,el('p','tr',x.tr),el('p','en',x.en));B.append(c)});
 const T=g('gbt');T.innerHTML='';if(s.btn){const b=el('button','wide alt',s.btn[0]);b.onclick=()=>{g('gd').close();window.quranOpen&&window.quranOpen(1)};T.append(b)}
 g('gback').style.visibility=k?'visible':'hidden';g('gnext').textContent=k===cur.steps.length-1?'Done ✓':'Next';g('gd').scrollTo(0,0)}
-function go(d){if(d>0&&k===cur.steps.length-1){g('gd').close();return}k=Math.max(0,k+d);show()}
+function go(d){if(d>0&&k===cur.steps.length-1){if(cur.id){const D=done();if(!D.includes(cur.id)){D.push(cur.id);try{localStorage.setItem('ldone',JSON.stringify(D))}catch(e){}}renderLessons()}g('gd').close();return}k=Math.max(0,k+d);show()}
 document.querySelectorAll('.tile').forEach(b=>{const x=GU[b.dataset.g];b.innerHTML=I[x.icon]+'<b>'+x.n+'</b><span lang="ar">'+x.ar+'</span>';b.onclick=()=>{cur=x;k=0;g('gd').showModal();show()}});
+
+const done=()=>{try{return JSON.parse(localStorage.getItem('ldone'))||[]}catch(e){return[]}};
+function renderLessons(){const D=done(),box=g('lessons');box.innerHTML='';
+g('lprog').textContent=D.filter(x=>LS.some(l=>l.id===x)).length+' of '+LS.length+' lessons completed';
+const G=[['Beliefs',['iman','names','prophets','quran']],['Worship',['tayammum','fasting','hajj']],['Life and character',['seerah','adab','calendar']]];
+G.forEach(([name,ids])=>{box.append(el('h4','',name));ids.forEach(id=>{const l=LS.find(x=>x.id===id),b=el('button','sr');
+const ic=el('span','lic');ic.innerHTML=I[l.icon];const m=el('span');m.append(el('b',0,l.n),el('br'),el('small',0,l.steps.length+' steps'));
+const ar=el('span','sa',l.ar);ar.lang='ar';ar.dir='rtl';b.append(ic,m);if(D.includes(id))b.append(el('span','ck','✓'));b.append(ar);
+b.onclick=()=>{cur=l;k=0;g('gd').showModal();show()};box.append(b)})})}
+renderLessons();
 g('gnext').onclick=()=>go(1);g('gback').onclick=()=>go(-1);g('gx').onclick=()=>g('gd').close();
 let sx=0;g('gd').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
 g('gd').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>70)go(d<0?1:-1)});
 g('gd').addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)})})();
+</script>
+<script>
+(()=>{const b=document.getElementById('th'),r=document.documentElement;
+const SUN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>';
+const MOON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>';
+function ap(t,save){r.setAttribute('data-theme',t);if(save){try{localStorage.setItem('theme',t)}catch(e){}}
+b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
+const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#07140f':'#faf6ea'}
+ap(r.getAttribute('data-theme'),false);b.onclick=()=>ap(r.getAttribute('data-theme')==='dark'?'light':'dark',true)})();
 </script>
 </body></html>
