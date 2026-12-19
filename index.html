@@ -91,6 +91,12 @@ header h1,#next{color:#d9b45b}#next{border-color:#d9b45b}header [lang=ar]{color:
 #gb{white-space:pre-line}
 .lic{flex:none;display:grid;place-items:center}.lic svg{width:2.6rem;height:2.6rem}.ck{margin-left:auto;color:var(--g);font-weight:700}.sr .ck+.sa{margin-left:.4rem}
 #lessons h4{margin:1rem 0 .2rem;color:var(--g);font-family:Amiri,Georgia,serif;font-size:1.15rem}#lprog{color:var(--mut);margin:.2rem 0 .5rem}
+
+.seg{display:flex;border:1px solid var(--g);border-radius:99px;overflow:hidden}.seg button{background:none;color:var(--fg);border:0;border-radius:0;padding:.45rem .8rem;font-size:.85rem;font-weight:600}.seg button.on{background:var(--g);color:#1a1405}
+.qtools{flex-wrap:wrap}.hlrow{margin:.2rem 0 .4rem}#qurd{padding-bottom:6rem}
+#qacts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(4.6rem + env(safe-area-inset-bottom));width:min(33rem,94vw);z-index:7;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;padding:.6rem;background:var(--card);border:1px solid var(--g);border-radius:16px;box-shadow:0 6px 24px #0008}#qacts[hidden]{display:none}.al{font-weight:700;color:var(--g);margin-right:.3rem}
+.ay.pl{background:rgba(201,163,91,.30);border-left:4px solid var(--g)}
+#qua.flow{line-height:2.4;text-align:justify}.flow .ay{display:inline;padding:.1rem;border:0;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}.flow .at{display:inline;margin:0}.flow .ay.mk{background:var(--card);border:0}.flow .ay.pl{border:0;background:rgba(201,163,91,.38)}.flow .ay.rg{border:0;box-shadow:0 2px 0 #6fc3d9}
 </style>
 </head><body>
 <script>function nm(k){return k==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah':k}</script>
@@ -320,7 +326,8 @@ try{const s=parseFloat(localStorage.getItem('qb'));if(!isNaN(s)){bear=s;draw();t
 <details><summary>Everyday manners</summary><p>Greet with salam, say Bismillah before eating, eat with the right hand, and avoid backbiting.</p></details>
 </section><section id="quran" hidden>
 <div id="qul"><h2>Quran</h2><div id="qulast"></div><input id="qus" type="search" placeholder="Search a surah" aria-label="Search a surah" style="width:100%;margin:.6rem 0"><div id="qulist">Loading…</div></div>
-<div id="qurd" hidden><div class="qhead"><div class="qbar"><button id="quback">← Surahs</button><b id="qutitle"></b><span><button id="qum" aria-label="Smaller text">A−</button> <button id="qup" aria-label="Larger text">A+</button></span></div><div class="qplay"><select id="qurc" aria-label="Reciter"></select><button id="quprev" aria-label="Previous verse">⏮</button><button id="qupp" aria-label="Play">▶</button><button id="qunext" aria-label="Next verse">⏭</button></div><p id="qust" role="status"></p></div><div class="qtools"><label class="sw"><input type="checkbox" id="qutr"> <span>Translation</span></label><button id="quoptb" class="alt" aria-expanded="false">⚙ Practice options</button></div>
+<div id="qurd" hidden><div class="qhead"><div class="qbar"><button id="quback">← Surahs</button><b id="qutitle"></b><span><button id="qum" aria-label="Smaller text">A−</button> <button id="qup" aria-label="Larger text">A+</button></span></div><div class="qplay"><select id="qurc" aria-label="Reciter"></select><button id="quprev" aria-label="Previous verse">⏮</button><button id="qupp" aria-label="Play">▶</button><button id="qunext" aria-label="Next verse">⏭</button></div><p id="qust" role="status"></p></div><div class="qtools"><div class="seg" role="group" aria-label="Display"><button id="qmtr" aria-pressed="true">Arabic + English</button><button id="qmar" aria-pressed="false">Arabic only</button></div><button id="quoptb" class="alt" aria-expanded="false">⚙ Practice</button></div>
+<label class="sw hlrow"><input type="checkbox" id="qhl"> <span>Highlight the verse being read</span></label>
 <div id="quopt" hidden>
 <div class="og"><b>Speed <span id="lsp"></span></b><input type="range" id="rsp" min="0.5" max="2" step="0.05" aria-label="Playback speed"></div>
 <div class="og"><b>Pause between verses <span id="ldl"></span></b><input type="range" id="rdl" min="0" max="11" step="1" aria-label="Pause between verses"><small>Slide to the end for “verse length”: silence as long as the verse, so you can repeat after the reciter.</small></div>
@@ -328,7 +335,7 @@ try{const s=parseFloat(localStorage.getItem('qb'));if(!isNaN(s)){bear=s;draw();t
 <div class="og"><b>Practice a section <span id="lrg"></span></b><div class="rs"><label>From verse<input type="range" id="ofrom" min="1" max="1" step="1"></label><label>To verse<input type="range" id="oto" min="1" max="1" step="1"></label></div></div>
 <div class="og"><b>Repeat the section <span id="lrp"></span></b><input type="range" id="rrp" min="1" max="11" step="1" aria-label="Repeat the section"><small>Slide to the end to loop forever.</small></div>
 </div>
-<div id="qua"></div></div>
+<div id="qua"></div><div id="qacts" hidden></div></div>
 <p><small>Arabic: Uthmani text. English: Sahih International. Loaded from alquran.cloud. Recitations stream from the Islamic Network audio library. Tap a verse to mark where you stopped.</small></p>
 <script>
 (()=>{const g=i=>document.getElementById(i),API='https://api.alquran.cloud/v1/';let S=[],sz=+(localStorage.getItem('qsz'))||1.7;
@@ -349,7 +356,7 @@ a.forEach((x,i)=>{const w=el('div','ay');w.id='ay'+x.numberInSurah;const t=el('p
 if(l&&l.n===n&&l.a===x.numberInSurah)w.classList.add('mk');
 w.onclick=()=>{A.querySelectorAll('.mk').forEach(m=>m.classList.remove('mk'));w.classList.add('mk');ls('qlast',JSON.stringify({n,a:x.numberInSurah}));window.markQuran&&markQuran();showActions(w,x.numberInSurah)};A.append(w)});
 rangeReset(a.length);if(ay){const t=g('ay'+ay);if(t)t.scrollIntoView()}}catch(e){A.textContent='Connect to the internet to open this surah. Surahs you have opened before work offline.'}}
-g('quback').onclick=()=>{stopAudio();g('qurd').hidden=true;g('qul').hidden=false;last();scrollTo(0,0)};
+g('quback').onclick=()=>{g('qacts').hidden=true;stopAudio();g('qurd').hidden=true;g('qul').hidden=false;last();scrollTo(0,0)};
 const fs=()=>{document.documentElement.style.setProperty('--qsz',sz+'rem');ls('qsz',String(sz))};fs();
 g('qup').onclick=()=>{sz=Math.min(3,sz+.2);fs()};g('qum').onclick=()=>{sz=Math.max(1.2,sz-.2);fs()};
 
@@ -374,9 +381,13 @@ g('ofrom').oninput=()=>{if(+g('ofrom').value>+g('oto').value)g('oto').value=g('o
 g('oto').oninput=()=>{if(+g('oto').value<+g('ofrom').value)g('ofrom').value=g('oto').value;markRange()};
 syncSliders();
 g('quoptb').onclick=()=>{const p=g('quopt');p.hidden=!p.hidden;g('quoptb').setAttribute('aria-expanded',String(!p.hidden))};
-const tr=g('qutr');tr.checked=ls('qtr')!=='0';const apT=()=>g('qua').classList.toggle('nt',!tr.checked);apT();tr.onchange=()=>{ls('qtr',tr.checked?'1':'0');apT()};
+let showTr=ls('qtr')!=='0';
+function apT(){g('qua').classList.toggle('nt',!showTr);g('qua').classList.toggle('flow',!showTr);g('qmtr').classList.toggle('on',showTr);g('qmar').classList.toggle('on',!showTr);g('qmtr').setAttribute('aria-pressed',String(showTr));g('qmar').setAttribute('aria-pressed',String(!showTr))}
+g('qmtr').onclick=()=>{showTr=true;ls('qtr','1');apT()};g('qmar').onclick=()=>{showTr=false;ls('qtr','0');apT()};apT();
+let HL=ls('qhl')!=='0';const hlc=g('qhl');hlc.checked=HL;
+hlc.onchange=()=>{HL=hlc.checked;ls('qhl',HL?'1':'0');document.querySelectorAll('.ay.pl').forEach(x=>x.classList.remove('pl'));if(HL&&cur>=0){const t=g('ay'+(cur+1));if(t)t.classList.add('pl')}};
 async function urlsFor(n){const k=n+rec;if(UC[k])return UC[k];const r=await fetch(API+'surah/'+n+'/'+rec);if(!r.ok)throw 0;const d=(await r.json()).data;return UC[k]=d.ayahs.map(a=>a.audio)}
-function hl(i){document.querySelectorAll('.ay.pl').forEach(x=>x.classList.remove('pl'));const t=g('ay'+(i+1));if(t){t.classList.add('pl');t.scrollIntoView({block:'center',behavior:'smooth'})}}
+function hl(i){document.querySelectorAll('.ay.pl').forEach(x=>x.classList.remove('pl'));const t=g('ay'+(i+1));if(t){if(HL)t.classList.add('pl');t.scrollIntoView({block:'center',behavior:'smooth'})}}
 function ui(){g('qupp').textContent=playing?'⏸':'▶';g('qupp').setAttribute('aria-label',playing?'Pause':'Play')}
 function clr(){clearTimeout(timer);timer=null;pend=null}
 function info(){const b=[];if(OP.each>1)b.push('verse '+(ec+1)+' of '+OP.each+' times');if(custom()||OP.rep!==1)b.push('round '+(rc+1)+(OP.rep?' of '+OP.rep:''));return b.join(' · ')}
@@ -398,12 +409,13 @@ au.onpause=()=>{if(cur>=0&&!au.ended){playing=false;ui()}};au.onplay=()=>{playin
 g('qupp').onclick=()=>playing?pause():resume();
 g('quprev').onclick=()=>go(cur-1);g('qunext').onclick=()=>go(cur+1);
 sel.onchange=()=>{rec=sel.value;ls('qrec',rec);if(cur>=0){const i=cur;clr();play(i)}else st('')};
-function showActions(w,a){document.querySelectorAll('.acts').forEach(x=>x.remove());const d=el('div','acts');
+function showActions(w,a){const d=g('qacts');d.innerHTML='';d.append(el('span','al','Verse '+a));
 const mk=(t,f)=>{const b=el('button','mini',t);b.onclick=e=>{e.stopPropagation();f()};d.append(b)};
 mk('▶ Play from here',()=>{g('ofrom').value=1;g('oto').value=N;markRange();begin(a-1)});
-mk('🔁 Loop this verse',()=>{g('ofrom').value=a;g('oto').value=a;OP.rep=0;sv();syncSliders();markRange();begin(a-1)});
-mk('⇥ Start section here',()=>{g('ofrom').value=a;if(+g('oto').value<a)g('oto').value=a;markRange();st('Section starts at verse '+a+'. Open Practice options to adjust.')});
-mk('⇤ End section here',()=>{g('oto').value=a;if(+g('ofrom').value>a)g('ofrom').value=a;markRange();st('Section ends at verse '+a+'.')});w.append(d)}
+mk('🔁 Loop verse',()=>{g('ofrom').value=a;g('oto').value=a;OP.rep=0;sv();syncSliders();markRange();begin(a-1)});
+mk('⇥ Start here',()=>{g('ofrom').value=a;if(+g('oto').value<a)g('oto').value=a;markRange();st('Section starts at verse '+a+'.')});
+mk('⇤ End here',()=>{g('oto').value=a;if(+g('ofrom').value>a)g('ofrom').value=a;markRange();st('Section ends at verse '+a+'.')});
+mk('✕',()=>{d.hidden=true});d.hidden=false}
 g('qus').oninput=draw;window.quranOpen=(n,a)=>{document.querySelector('nav [data-p=quran]').click();open(n,a)};init()})();
 </script></section>
 <section id="tasbih" hidden>
