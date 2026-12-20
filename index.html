@@ -102,6 +102,13 @@ header h1,#next{color:#d9b45b}#next{border-color:#d9b45b}header [lang=ar]{color:
 .w{border-radius:6px;transition:background .08s}.w.on{background:rgba(201,163,91,.55);box-shadow:0 0 0 2px rgba(201,163,91,.55)}.vn{color:var(--g)}
 .nrow{margin:.5rem 0;font-weight:600}#nqw{margin:.2rem 0 .4rem 2.2rem}#nqt{width:auto}
 #toast{position:fixed;left:50%;bottom:calc(5.2rem + env(safe-area-inset-bottom));transform:translate(-50%,1rem);background:var(--g);color:#1a1405;font-weight:700;padding:.6rem 1.1rem;border-radius:99px;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 6px 20px #0006}#toast.show{opacity:1;transform:translate(-50%,0)}
+#next{display:none!important}
+.hint{color:var(--mut);font-size:.8rem;margin:.1rem 0 .4rem}
+.curcard{background:var(--card);border:1px solid var(--g);border-radius:22px;padding:1.1rem 1rem;text-align:center;margin:.9rem 0}.curcard small{letter-spacing:.18em;color:var(--mut);font-weight:700}
+.cn{font:700 2.2rem/1.3 Amiri,Georgia,serif;color:var(--g)}.cr{font-size:1.15rem;font-weight:600}.bar{height:6px;background:var(--line);border-radius:9px;margin:.8rem 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--g);border-radius:9px}.cl{font-weight:700;font-size:1.1rem}.cx{color:var(--mut);font-size:.9rem;margin-top:.3rem}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:.6rem 0}.vca{font:400 1.7rem/2.1 Amiri,"Traditional Arabic",serif;margin:0 0 .4rem;text-align:right}.vce{margin:.2rem 0}.vcm{color:var(--g);font-size:.85rem;font-weight:700;margin:.3rem 0}
+.vc details{border:0;padding:0;margin:.2rem 0;background:none}.vc summary{font:600 .85rem system-ui;color:var(--mut);font-family:system-ui}.vc details p{margin:.4rem 0 0;color:var(--fg)}
+.ud{display:flex;justify-content:space-between;align-items:center;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.7rem 1rem;margin:.4rem 0}.ud b{display:block}.ud small{color:var(--mut)}.ud .r{text-align:right;flex:none}
 </style>
 </head><body>
 <script>function nm(k){return k==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah':k}</script>
@@ -130,7 +137,8 @@ g('ib').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;
 g('ix').onclick=()=>{ls('instx',String(Date.now()));box.hidden=true};
 addEventListener('appinstalled',()=>box.hidden=true)})();
 </script>
-<h2>Quran streak</h2><p id="streak"></p><button id="qdone" class="wide"></button><p style="color:var(--mut);font-size:.8rem;margin:.1rem 0 0">Your streak is saved on this device.</p><div id="checks" hidden></div>
+<div id="cur" class="curcard"></div>
+<p id="streak"></p><p class="hint">Counts automatically when you read or listen to the Quran. Saved on this device.</p><div id="checks" hidden></div>
 <script>try{const d=new Date();document.getElementById("dt").textContent=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)+" · "+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})}catch(e){}</script>
 <script>
 (()=>{let L={};try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){}
@@ -142,21 +150,83 @@ window.markQuran=()=>{if(!(L[key(new Date())]||[]).includes('Quran')){setQ(true)
 function draw(){const k=key(new Date()),done=L[k]||[];
 let d=new Date(),n=0;const full=()=>(L[key(d)]||[]).includes('Quran');
 if(!full())d.setDate(d.getDate()-1);while(full()){n++;d.setDate(d.getDate()-1)}
-document.getElementById('streak').textContent='📖 '+n+(n===1?' day':' days')+' of Quran in a row';const q=done.includes('Quran'),qb=document.getElementById('qdone');qb.textContent=q?'Quran read today ✓':'I read Quran today';qb.className='wide'+(q?' alt':'');qb.onclick=()=>setQ(!q);
+document.getElementById('streak').textContent='📖 '+n+(n===1?' day':' days')+' of Quran in a row'+(done.includes('Quran')?' · today ✓':'');
 box.innerHTML='';P.forEach(p=>{const l=document.createElement('label'),c=document.createElement('input');l.style.cssText='display:block;padding:.5rem';c.type='checkbox';c.checked=done.includes(p);
 c.onchange=()=>{const a=(L[key(new Date())]||[]).filter(x=>x!==p);if(c.checked)a.push(p);L[key(new Date())]=a;try{localStorage.setItem('log',JSON.stringify(L))}catch(e){}draw();dispatchEvent(new Event('logchange'))};
 l.append(c,' '+(p==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah (or Dhuhr)':p));box.append(l)})}
 draw();document.addEventListener('visibilitychange',draw);addEventListener('logload',()=>{try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){L={}}draw()})})();
 </script>
-<h2>Verse of the day</h2><div id="v"></div><h2>Today’s hadiths</h2><div id="h"></div>
+<h2>Verse of the day</h2><div id="v"></div>
+<h2>Hadiths of the day</h2><div id="h"></div>
+<h2>Upcoming special days</h2><div id="ud"></div><p class="hint">Dates follow the Umm al-Qura calendar and can differ by a day with moon sighting.</p>
 <script>
-const V=[["Remember Me and I will remember you.","2:152"],["Seek help through patience and prayer. God is with the patient.","2:153"],["God does not burden a soul beyond what it can bear.","2:286"],["Do not lose heart or grieve.","3:139"],["Hearts find rest in the remembrance of God.","13:28"],["If you are grateful, I will give you more.","14:7"],["Do not despair of God’s mercy.","39:53"],["Whoever relies on God, He is enough for them.","65:3"],["With hardship comes ease.","94:5–6"],["I am near. I answer the caller who calls on Me.","2:186"],["The most honoured of you before God are the most mindful of Him.","49:13"],["Be good to your parents.","17:23"],["Say: My Lord, increase me in knowledge.","20:114"],["Prayer keeps you away from shameful and wrong deeds.","29:45"],["God commands justice, kindness and giving to relatives.","16:90"],["Remember God often.","33:41"],["When you have decided, put your trust in God.","3:159"],["God: there is no god but Him, the Ever-Living, the Sustainer of all.","2:255"],["Be kind to parents, relatives, orphans, the needy and neighbours.","4:36"]];
-const H=[["Actions are judged by intentions.","Bukhari 1"],["None of you truly believes until he loves for his brother what he loves for himself.","Bukhari 13"],["Whoever believes in God and the Last Day should speak good or stay silent.","Bukhari 6018"],["The strong one is the one who controls himself when angry.","Bukhari 6114"],["The most beloved deeds to God are the consistent ones, even if small.","Bukhari 6464"],["The best of you are those who learn the Quran and teach it.","Bukhari 5027"],["God makes the way to Paradise easy for whoever seeks knowledge.","Muslim 2699"],["God looks at your hearts and deeds, not your appearance or wealth.","Muslim 2564"],["Purity is half of faith.","Muslim 223"],["Charity does not decrease wealth.","Muslim 2588"],["A Muslim is one from whose tongue and hand other Muslims are safe.","Bukhari 10"],["Your smile to your brother is a charity.","Tirmidhi 1956"],["Make things easy and do not make them hard.","Bukhari 69"],["Whoever shows no mercy will be shown no mercy.","Bukhari 5997"],["None of you truly believes until I am dearer to him than his parents and children.","Bukhari 15"],["Each of you is a shepherd and is responsible for those under his care.","Bukhari 893"],["Beware of suspicion, for suspicion is the worst of speech.","Bukhari 6066"],["Modesty is part of faith.","Bukhari 24"],["Whoever does not thank people has not thanked God.","Tirmidhi 1954"],["God is pure and accepts only what is pure.","Muslim 1015"]];
+(()=>{const API='https://api.alquran.cloud/v1/',g=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
-const card=x=>'<blockquote>'+x[0]+'<br><small>'+x[1]+'</small></blockquote>';
-document.getElementById('v').innerHTML=card(V[day%V.length]);
-document.getElementById('h').innerHTML=[0,1,2].map(i=>card(H[(day*3+i)%H.length])).join('');
-</script><h2>Share Noor Daily</h2><button id="sh" class="wide">Share with friends</button><button id="qrb" class="wide alt">Show QR code</button><div id="qr" style="display:flex;justify-content:center;padding:1rem"></div><p id="sht" role="status"></p>
+const V=[
+{r:'2:152',s:'Al-Baqarah',en:'Remember Me and I will remember you.',note:'God promises to remember those who remember Him, through prayer, gratitude and dhikr.'},
+{r:'2:153',s:'Al-Baqarah',en:'Seek help through patience and prayer. God is with the patient.',note:'Patience and prayer are two sources of strength in hard times.'},
+{r:'2:286',s:'Al-Baqarah',en:'God does not burden a soul beyond what it can bear.',note:'A verse of comfort. It ends with a dua for forgiveness and mercy, often recited at night.'},
+{r:'3:139',s:'Aal ‘Imran',en:'Do not lose heart or grieve.',note:'Revealed to comfort the believers after the setback at Uhud: true strength comes from faith.'},
+{r:'13:28',s:'Ar-Ra‘d',en:'Hearts find rest in the remembrance of God.',note:'Remembering God brings calm to an anxious heart.'},
+{r:'14:7',s:'Ibrahim',en:'If you are grateful, I will give you more.',note:'A promise that gratitude brings more blessings.'},
+{r:'39:53',s:'Az-Zumar',en:'Do not despair of God’s mercy.',note:'A message of hope for those who have wronged themselves: sincere repentance is always open.'},
+{r:'65:3',s:'At-Talaq',en:'Whoever relies on God, He is enough for them.',note:'Tawakkul means doing your part and then trusting God with the result.'},
+{r:'94:5-6',s:'Ash-Sharh',en:'With hardship comes ease.',note:'The promise is repeated twice for emphasis: relief comes with difficulty.'},
+{r:'2:186',s:'Al-Baqarah',en:'I am near. I answer the caller who calls on Me.',note:'God is close and hears every dua. Call on Him at any time.'},
+{r:'49:13',s:'Al-Hujurat',en:'The most honoured of you before God are the most mindful of Him.',note:'People are made into nations and tribes to know one another. Honour lies in taqwa, not in lineage.'},
+{r:'17:23',s:'Al-Isra',en:'Be good to your parents.',note:'Kindness to parents is mentioned right after worshipping God. Even a word of impatience is discouraged.'},
+{r:'20:114',s:'Ta-Ha',en:'Say: My Lord, increase me in knowledge.',note:'A short dua to make before studying or reading.'},
+{r:'29:45',s:'Al-‘Ankabut',en:'Prayer keeps you away from shameful and wrong deeds.',note:'Prayer shapes behaviour. The verse adds that remembering God is the greatest thing.'},
+{r:'16:90',s:'An-Nahl',en:'God commands justice, kindness and giving to relatives.',note:'A summary of core values: justice, excellence, generosity, and avoiding wrongdoing. Often recited at the end of the Friday sermon.'},
+{r:'33:41',s:'Al-Ahzab',en:'Remember God often.',note:'A call to remember God in every situation, not only in formal worship.'},
+{r:'3:159',s:'Aal ‘Imran',en:'When you have decided, put your trust in God.',note:'Consult others, make your decision, then rely on God.'},
+{r:'2:255',s:'Al-Baqarah',en:'God: there is no god but Him, the Ever-Living, the Sustainer of all.',note:'Ayat al-Kursi, described as the greatest verse of the Quran. It speaks of God’s life, knowledge and sovereignty, and is often recited before sleep.'},
+{r:'4:36',s:'An-Nisa',en:'Be kind to parents, relatives, orphans, the needy and neighbours.',note:'Worship God alone and treat everyone in your life with kindness, including neighbours near and far.'}];
+const H=[
+{r:'Bukhari 1',ar:'إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى',en:'Actions are judged by intentions, and everyone gets what they intended.',note:'The first hadith in Sahih al-Bukhari. Even everyday acts become worship when done with a sincere intention.'},
+{r:'Bukhari 13',ar:'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ',en:'None of you truly believes until he loves for his brother what he loves for himself.',note:'Faith includes wanting for others the good you want for yourself, such as safety, happiness and success.'},
+{r:'Bukhari 6018',ar:'مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ',en:'Whoever believes in God and the Last Day should speak good or stay silent.',note:'A guide for speech: if your words will not help, silence is better.'},
+{r:'Bukhari 6114',ar:'لَيْسَ الشَّدِيدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيدُ الَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ',en:'The strong one is not the one who wrestles others, but the one who controls himself when angry.',note:'Real strength is self-control, not physical power.'},
+{r:'Bukhari 6464',ar:'أَحَبُّ الْأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ',en:'The most beloved deeds to God are the most consistent, even if small.',note:'A small deed done regularly is better than a big one done rarely, which is the idea behind a daily habit.'},
+{r:'Bukhari 5027',ar:'خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ',en:'The best of you are those who learn the Quran and teach it.',note:'Learning the Quran, and sharing even a few verses with someone else, is among the best of deeds.'},
+{r:'Muslim 2699',ar:'وَمَنْ سَلَكَ طَرِيقًا يَلْتَمِسُ فِيهِ عِلْمًا سَهَّلَ اللَّهُ لَهُ بِهِ طَرِيقًا إِلَى الْجَنَّةِ',en:'Whoever takes a path in search of knowledge, God makes easy for him a path to Paradise.',note:'Seeking beneficial knowledge is itself an act of worship.'},
+{r:'Muslim 2564',ar:'إِنَّ اللَّهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ وَأَعْمَالِكُمْ',en:'God does not look at your appearance or wealth, but at your hearts and deeds.',note:'People are valued by sincerity and actions, not by looks or possessions.'},
+{r:'Muslim 223',ar:'الطُّهُورُ شَطْرُ الْإِيمَانِ',en:'Purity is half of faith.',note:'Cleanliness, including wudu, is a large part of faith and a sign of respect for worship.'},
+{r:'Muslim 2588',ar:'مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ',en:'Charity does not decrease wealth.',note:'Giving in charity does not make a person poorer in God’s sight; it brings blessing.'},
+{r:'Bukhari 10',ar:'الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ',en:'A Muslim is one from whose tongue and hand other Muslims are safe.',note:'A true Muslim does not harm others by word or action.'},
+{r:'Tirmidhi 1956',ar:'تَبَسُّمُكَ فِي وَجْهِ أَخِيكَ لَكَ صَدَقَةٌ',en:'Your smile in the face of your brother is a charity.',note:'No kindness is too small. Even a smile counts as charity.'},
+{r:'Bukhari 69',ar:'يَسِّرُوا وَلَا تُعَسِّرُوا',en:'Make things easy and do not make them difficult.',note:'The Prophet ﷺ encouraged ease and good news over hardship and harshness.'},
+{r:'Bukhari 5997',ar:'مَنْ لَا يَرْحَمْ لَا يُرْحَمْ',en:'Whoever shows no mercy will be shown no mercy.',note:'Showing mercy to people and creatures is a condition for receiving God’s mercy.'},
+{r:'Bukhari 15',ar:'لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى أَكُونَ أَحَبَّ إِلَيْهِ مِنْ وَالِدِهِ وَوَلَدِهِ وَالنَّاسِ أَجْمَعِينَ',en:'None of you truly believes until I am dearer to him than his parents, his children and all people.',note:'Love for the Prophet ﷺ is part of complete faith, shown by following his guidance.'},
+{r:'Bukhari 893',ar:'كُلُّكُمْ رَاعٍ وَكُلُّكُمْ مَسْئُولٌ عَنْ رَعِيَّتِهِ',en:'Each of you is a shepherd, and each is responsible for those under his care.',note:'Everyone has responsibilities, as a parent, leader or worker, and will be asked about them.'},
+{r:'Bukhari 6066',ar:'إِيَّاكُمْ وَالظَّنَّ فَإِنَّ الظَّنَّ أَكْذَبُ الْحَدِيثِ',en:'Beware of suspicion, for suspicion is the worst of speech.',note:'Avoid assuming the worst about people without proof.'},
+{r:'Bukhari 24',ar:'الْحَيَاءُ مِنَ الْإِيمَانِ',en:'Modesty is part of faith.',note:'Haya, a sense of modesty and shame before wrongdoing, guards a person from sin.'},
+{r:'Tirmidhi 1954',ar:'مَنْ لَا يَشْكُرِ النَّاسَ لَا يَشْكُرِ اللَّهَ',en:'Whoever does not thank people has not thanked God.',note:'Thanking people for their kindness is part of being grateful to God.'},
+{r:'Muslim 1015',ar:'إِنَّ اللَّهَ طَيِّبٌ لَا يَقْبَلُ إِلَّا طَيِّبًا',en:'God is pure and accepts only what is pure.',note:'God accepts pure, lawful earnings and good deeds.'}];
+const SRC=r=>r.replace(/^Bukhari/,'Sahih al-Bukhari').replace(/^Muslim/,'Sahih Muslim').replace(/^Tirmidhi/,'Jami‘ at-Tirmidhi');
+const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+async function verseText(r){const c=ls('vt:'+r);if(c)return JSON.parse(c);const[s,a]=r.split(':'),[a1,a2]=a.split('-').map(Number),n=[];for(let i=a1;i<=(a2||a1);i++)n.push(i);
+const o=await Promise.all(n.map(async i=>{const j=await(await fetch(API+'ayah/'+s+':'+i+'/editions/quran-uthmani,en.sahih')).json();return[j.data[0].text,j.data[1].text]}));
+const res={ar:o.map(x=>x[0]).join(' '),en:o.map(x=>x[1]).join(' ')};ls('vt:'+r,JSON.stringify(res));return res}
+function card(ar,en,meta,note,btn){const d=el('div','vc'),a=el('p','vca',ar||'');a.lang='ar';a.dir='rtl';a.translate=false;if(!ar)a.hidden=true;
+const e=el('p','vce',en),m=el('p','vcm',meta),x=el('details');x.append(el('summary',0,'More about this'),el('p',0,note));d.append(a,e,m,x);if(btn)d.append(btn);return d}
+const v=V[day%V.length],vb=el('button','mini','Read in context'),[vs,va]=v.r.split(':');
+vb.onclick=()=>window.quranOpen&&quranOpen(+vs,+va.split('-')[0]);
+const vc=card('',v.en,'Quran '+v.r.replace('-','–')+' · Surah '+v.s,v.note,vb);g('v').append(vc);
+verseText(v.r).then(t=>{const a=vc.querySelector('.vca');a.textContent=t.ar;a.hidden=false;vc.querySelector('.vce').textContent=t.en}).catch(()=>{});
+[0,1,2].forEach(i=>{const x=H[(day*3+i)%H.length];g('h').append(card(x.ar,x.en,SRC(x.r),x.note))});
+// upcoming special days (Umm al-Qura calendar)
+const EV=[{n:'Islamic New Year',m:1,d:1,t:'The first day of Muharram'},{n:'Day of Ashura',m:1,d:10,t:'Fasting recommended, ideally with the 9th or 11th'},{n:'Ramadan begins',m:9,d:1,t:'The month of fasting starts'},{n:'Laylat al-Qadr (likely)',m:9,d:27,t:'Sought in the last ten nights of Ramadan'},{n:'Eid al-Fitr',m:10,d:1,t:'Celebration at the end of Ramadan'},{n:'Day of Arafah',m:12,d:9,t:'Fasting recommended for those not on Hajj'},{n:'Eid al-Adha',m:12,d:10,t:'The festival of sacrifice'}];
+const MN=['Muharram','Safar','Rabi‘ al-Awwal','Rabi‘ al-Thani','Jumada al-Ula','Jumada al-Thani','Rajab','Sha‘ban','Ramadan','Shawwal','Dhul Qa‘dah','Dhul Hijjah'];
+try{const f=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'}),t0=new Date();t0.setHours(12,0,0,0);const found=[];
+for(let i=0;i<420&&found.length<EV.length;i++){const d=new Date(t0.getTime()+i*864e5),p=f.formatToParts(d),m=+p.find(x=>x.type==='month').value,dd=+p.find(x=>x.type==='day').value,yy=p.find(x=>x.type==='year').value;
+EV.forEach(e=>{if(e.m===m&&e.d===dd&&!e.done){e.done=1;e.date=d;e.hy=yy;found.push(e)}})}
+found.sort((a,b)=>a.date-b.date).slice(0,4).forEach(e=>{const n=Math.round((e.date-t0)/864e5),when=n===0?'Today':n===1?'Tomorrow':n<100?'in '+n+' days':'in '+Math.round(n/30)+' months';
+const r=el('div','ud'),l=el('div'),rt=el('div','r');l.append(el('b',0,e.n),el('small',0,e.d+' '+MN[e.m-1]+' '+e.hy+' AH · '+e.t));rt.append(el('b',0,e.date.toLocaleDateString(undefined,{day:'numeric',month:'short'})),el('small',0,when));r.append(l,rt);g('ud').append(r)})}catch(e){g('ud').textContent='Calendar dates are not available on this device.'}
+})();
+</script>
+<h2>Share Noor Daily</h2><button id="sh" class="wide">Share with friends</button><button id="qrb" class="wide alt">Show QR code</button><div id="qr" style="display:flex;justify-content:center;padding:1rem"></div><p id="sht" role="status"></p>
 <script>
 (()=>{const g=i=>document.getElementById(i),url=location.origin+location.pathname;
 g('sh').onclick=async()=>{const d={title:'Noor Daily',text:'Prayer times, Qibla, daily verses and hadiths. Try Noor Daily:',url};
@@ -167,24 +237,31 @@ s.onerror=()=>g('sht').textContent='QR needs internet. Connect and try again.';d
 </script>
 </section>
 <section id="times" hidden>
-<h2>Prayer times today</h2>
+<h2>Prayer</h2>
+<div id="cur2" class="curcard"></div>
+<details><summary>All prayer times today</summary><div id="t"></div></details>
+<details><summary>Prayer time settings</summary>
 <p><label>Method <select id="m"><option value="3">Muslim World League</option><option value="2">ISNA (North America)</option><option value="4">Umm al-Qura (Makkah)</option><option value="5">Egypt</option><option value="1">Karachi</option></select></label>
 <label>Asr <select id="s"><option value="0">Standard</option><option value="1">Hanafi</option></select></label></p>
-<button id="go" style="padding:.5rem 1.2rem">Show times for my location</button>
-<div id="t" aria-live="polite"></div>
+<button id="go" class="alt">Update my location</button></details>
+<p id="tmsg" role="status"></p>
 <script>
-const $=i=>document.getElementById(i),T=$('t');
+const $=i=>document.getElementById(i),T=$('t'),M=$('tmsg');
 function draw(d){const E={Fajr:'Sunrise',Dhuhr:'Asr',Asr:'Sunset',Maghrib:'Isha',Isha:'Midnight'},f=s=>(s||'').slice(0,5);
 T.innerHTML='<p>For '+d.day+'</p>'+['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(k=>'<p><b>'+nm(k)+'</b><span>'+f(d.t[k])+(d.t[E[k]]?' – ends '+f(d.t[E[k]]):'')+'</span></p>').join('')}
 try{$('m').value=localStorage.getItem('m')||'3';$('s').value=localStorage.getItem('s')||'0';const d=JSON.parse(localStorage.getItem('times'));if(d)draw(d)}catch(e){}
-$('go').onclick=()=>{T.textContent='Finding times…';
-navigator.geolocation.getCurrentPosition(async p=>{const R=Math.PI/180,la=p.coords.latitude*R,dl=(39.8262-p.coords.longitude)*R,k=21.4225*R;
-try{
+function loadTimes(silent){if(!navigator.geolocation)return Promise.resolve();if(!silent)M.textContent='Finding times…';
+return new Promise(res=>navigator.geolocation.getCurrentPosition(async p=>{try{
 const r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=${$('m').value}&school=${$('s').value}`);
 const j=await r.json(),d={t:j.data.timings,day:j.data.date.readable,ts:Date.now()};draw(d);
 try{localStorage.setItem('times',JSON.stringify(d));localStorage.setItem('m',$('m').value);localStorage.setItem('s',$('s').value)}catch(e){}
-}catch(e){T.textContent='Could not load times. Check your internet and try again.'}},
-()=>T.textContent='Allow location access to see prayer times.')};
+M.textContent='';dispatchEvent(new Event('timesloaded'))}catch(e){if(!silent)M.textContent='Could not load times. Check your internet and try again.'}res()},
+()=>{if(!silent)M.textContent='Allow location access to see prayer times.';res()}))}
+window.loadTimes=loadTimes;$('go').onclick=()=>loadTimes(false);
+['m','s'].forEach(i=>$(i).addEventListener('change',()=>loadTimes(false)));
+function auto(){try{const d=JSON.parse(localStorage.getItem('times')),stale=!d||!d.ts||new Date(d.ts).toDateString()!==new Date().toDateString();
+if(stale&&navigator.permissions)navigator.permissions.query({name:'geolocation'}).then(r=>{if(r.state==='granted')loadTimes(true)}).catch(()=>{})}catch(e){}}
+auto();document.addEventListener('visibilitychange',()=>{if(!document.hidden)auto()});
 </script>
 <h2>Notifications</h2>
 <label class="sw nrow"><input type="checkbox" id="npP"> <span>Prayer time alerts</span></label>
@@ -628,6 +705,25 @@ function ap(t,save){r.setAttribute('data-theme',t);if(save){try{localStorage.set
 b.innerHTML=t==='dark'?SUN:MOON;b.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');
 const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t==='dark'?'#07140f':'#faf6ea'}
 ap(r.getAttribute('data-theme'),false);b.onclick=()=>ap(r.getAttribute('data-theme')==='dark'?'light':'dark',true)})();
+</script>
+<script>
+(()=>{const m=s=>{const[a,b]=(s||'').split(':');return +a*60+parseInt(b)};
+const fmt=x=>{x=Math.max(0,Math.round(x));const hh=Math.floor(x/60),mm=x%60;return hh?hh+'h '+String(mm).padStart(2,'0')+'m':mm+'m'};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const P=[['Fajr','Sunrise'],['Dhuhr','Asr'],['Asr','Sunset'],['Maghrib','Isha'],['Isha','Midnight']];
+function render(){const boxes=document.querySelectorAll('.curcard');let d;try{d=JSON.parse(localStorage.getItem('times'))}catch(e){}
+boxes.forEach(b=>b.innerHTML='');
+if(!d||!d.t){boxes.forEach(b=>{b.append(el('p','cx','Show the prayer times for where you are.'));const bt=el('button','',' Show prayer times');bt.onclick=()=>window.loadTimes&&loadTimes(false);b.append(bt)});return}
+const n=new Date(),now=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;let cur=null,nxt=null;
+P.forEach(([k,e])=>{const s=m(d.t[k]);let en=m(d.t[e]);if(en<s)en+=1440;if(now>=s&&now<en)cur={k,s,en}});
+for(const [k] of P){const s=m(d.t[k]);if(s>now){nxt={k,s};break}}
+if(!nxt)nxt={k:'Fajr',s:m(d.t.Fajr)+1440};
+const hm=x=>{x=x%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};
+boxes.forEach(b=>{if(cur){b.append(el('small','',nm(cur.k)==='Jumu’ah'?'NOW · FRIDAY':'NOW'),el('div','cn',nm(cur.k)),el('div','cr',hm(cur.s)+' – '+hm(cur.en)));
+const bar=el('div','bar'),i=el('i');i.style.width=Math.min(100,Math.max(0,(now-cur.s)/(cur.en-cur.s)*100))+'%';bar.append(i);b.append(bar,el('div','cl',fmt(cur.en-now)+' left'))}
+else{b.append(el('small','','BETWEEN PRAYERS'),el('div','cn','Next: '+nm(nxt.k)))}
+b.append(el('div','cx',(cur?'Next: '+nm(nxt.k)+' at ':'Starts at ')+hm(nxt.s)+(cur?'':' · in '+fmt(nxt.s-now))))})}
+addEventListener('DOMContentLoaded',render);addEventListener('timesloaded',render);setInterval(render,20000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})})();
 </script>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>window.toast=t=>{const e=document.getElementById("toast");e.textContent=t;e.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>e.classList.remove("show"),2600)}</script>
