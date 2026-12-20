@@ -254,7 +254,8 @@ s.onerror=()=>g('sht').textContent='QR needs internet. Connect and try again.';d
 <p id="tmsg" role="status"></p>
 <script>
 const $=i=>document.getElementById(i),T=$('t'),M=$('tmsg');
-function draw(d){const E={Fajr:'Sunrise',Dhuhr:'Asr',Asr:'Sunset',Maghrib:'Isha',Isha:'Midnight'},f=s=>(s||'').slice(0,5);
+function ishaEnd(t){const m=s=>{const[a,b]=(s||'').split(':');return +a*60+parseInt(b)},mg=m(t.Maghrib);let fj=m(t.Fajr)+1440;if(fj<mg)fj+=1440;const x=Math.round((mg+fj)/2)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+function draw(d){d={...d,t:{...d.t,Midnight:ishaEnd(d.t)}};const E={Fajr:'Sunrise',Dhuhr:'Asr',Asr:'Sunset',Maghrib:'Isha',Isha:'Midnight'},f=s=>(s||'').slice(0,5);
 T.innerHTML='<p>For '+d.day+'</p>'+['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(k=>'<p><b>'+nm(k)+'</b><span>'+f(d.t[k])+(d.t[E[k]]?' – ends '+f(d.t[E[k]]):'')+'</span></p>').join('')}
 try{$('m').value=localStorage.getItem('m')||'3';$('s').value=localStorage.getItem('s')||'0';const d=JSON.parse(localStorage.getItem('times'));if(d)draw(d)}catch(e){}
 function loadTimes(silent){if(!navigator.geolocation)return Promise.resolve();if(!silent)M.textContent='Finding times…';
@@ -706,7 +707,7 @@ const P=[['Fajr','Sunrise'],['Dhuhr','Asr'],['Asr','Sunset'],['Maghrib','Isha'],
 function render(){const boxes=document.querySelectorAll('.curcard');let d;try{d=JSON.parse(localStorage.getItem('times'))}catch(e){}
 boxes.forEach(b=>b.innerHTML='');
 if(!d||!d.t){boxes.forEach(b=>{b.append(el('p','cx','Show the prayer times for where you are.'));const bt=el('button','',' Show prayer times');bt.onclick=()=>window.loadTimes&&loadTimes(false);b.append(bt)});return}
-const n=new Date(),now=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;let cur=null,nxt=null;
+d={...d,t:{...d.t,Midnight:ishaEnd(d.t)}};const n=new Date(),now=n.getHours()*60+n.getMinutes()+n.getSeconds()/60;let cur=null,nxt=null;
 P.forEach(([k,e])=>{const s=m(d.t[k]);let en=m(d.t[e]);if(en<s)en+=1440;if(now>=s&&now<en)cur={k,s,en}});
 for(const [k] of P){const s=m(d.t[k]);if(s>now){nxt={k,s};break}}
 if(!nxt)nxt={k:'Fajr',s:m(d.t.Fajr)+1440};
