@@ -116,6 +116,7 @@ header h1,#next{color:#d9b45b}#next{border-color:#d9b45b}header [lang=ar]{color:
 .dca{font:400 1.7rem/2.1 Amiri,"Traditional Arabic",serif;text-align:right;margin:.3rem 0}.dctr{font-style:italic;color:var(--g);margin:.2rem 0}.dcm{margin:.3rem 0}.dcn{margin:.3rem 0;color:var(--mut);font-size:.9rem}
 .dcf{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;color:var(--mut);font-size:.8rem;margin-top:.6rem}.dcf .rep{border:1px solid var(--g);color:var(--g);border-radius:99px;padding:.05rem .55rem}.dcf .mini{margin-left:auto}.dcf .mini:only-child{margin-left:0}
 .adr{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0}.adr button{padding:.5rem .9rem}
+.adj{display:block;margin:.5rem 0;font-size:.9rem}.adj span{display:block;font-weight:600}
 </style>
 </head><body>
 <script>function nm(k){return k==='Dhuhr'&&new Date().getDay()===5?'Jumu\u2019ah':k}</script>
@@ -248,8 +249,10 @@ s.onerror=()=>g('sht').textContent='QR needs internet. Connect and try again.';d
 <div id="cur2" class="curcard"></div>
 <details><summary>All prayer times today</summary><div id="t"></div></details>
 <details><summary>Prayer time settings</summary>
-<p><label>Method <select id="m"><option value="3">Muslim World League</option><option value="2">ISNA (North America)</option><option value="4">Umm al-Qura (Makkah)</option><option value="5">Egypt</option><option value="1">Karachi</option></select></label>
+<p><label>Method <select id="m"><option value="3">Muslim World League</option><option value="2">ISNA (North America)</option><option value="4">Umm al-Qura (Makkah)</option><option value="5">Egyptian</option><option value="1">Karachi</option><option value="7">Tehran</option><option value="9">Kuwait</option><option value="10">Qatar</option><option value="11">Singapore</option><option value="13">Turkey (Diyanet)</option><option value="15">Moonsighting Committee</option><option value="16">Dubai</option></select></label>
 <label>Asr <select id="s"><option value="0">Standard</option><option value="1">Hanafi</option></select></label></p>
+<p class="hint">To match IslamicFinder or your mosque, choose the same method they show, then fine-tune the minutes below.</p>
+<div id="adjs"></div><button id="adr" class="link">Reset adjustments</button>
 <button id="go" class="alt">Update my location</button><p class="hint">Source: Aladhan prayer times API.</p></details>
 <p id="tmsg" role="status"></p>
 <script>
@@ -258,13 +261,22 @@ function ishaEnd(t){const m=s=>{const[a,b]=(s||'').split(':');return +a*60+parse
 function draw(d){d={...d,t:{...d.t,Midnight:ishaEnd(d.t)}};const E={Fajr:'Sunrise',Dhuhr:'Asr',Asr:'Sunset',Maghrib:'Isha',Isha:'Midnight'},f=s=>(s||'').slice(0,5);
 T.innerHTML='<p>For '+d.day+'</p>'+['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(k=>'<p><b>'+nm(k)+'</b><span>'+f(d.t[k])+(d.t[E[k]]?' – ends '+f(d.t[E[k]]):'')+'</span></p>').join('')}
 try{$('m').value=localStorage.getItem('m')||'3';$('s').value=localStorage.getItem('s')||'0';const d=JSON.parse(localStorage.getItem('times'));if(d)draw(d)}catch(e){}
-function loadTimes(silent){if(!navigator.geolocation)return Promise.resolve();if(!silent)M.textContent='Finding times…';
-return new Promise(res=>navigator.geolocation.getCurrentPosition(async p=>{try{
-const r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=${$('m').value}&school=${$('s').value}`);
+const ADJK=['fajr','sunrise','dhuhr','asr','maghrib','isha'],ADJN=['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'];
+let ADJ={fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0},lastPos=null,tm=null;try{Object.assign(ADJ,JSON.parse(localStorage.getItem('adj')||'{}'))}catch(e){}
+window.adjList=()=>ADJK.map(k=>+ADJ[k]||0);
+const tune=()=>{const a=adjList();return [0,a[0],a[1],a[2],a[3],a[4],a[4],a[5],0].join(',')};
+function loadTimes(silent,reuse){if(!navigator.geolocation)return Promise.resolve();if(!silent)M.textContent='Finding times…';
+return new Promise(res=>{const run=async p=>{lastPos=p;try{
+const r=await fetch(`https://api.aladhan.com/v1/timings?latitude=${p.coords.latitude}&longitude=${p.coords.longitude}&method=${$('m').value}&school=${$('s').value}&tune=${tune()}`);
 const j=await r.json(),d={t:j.data.timings,day:j.data.date.readable,ts:Date.now()};draw(d);
 try{localStorage.setItem('times',JSON.stringify(d));localStorage.setItem('m',$('m').value);localStorage.setItem('s',$('s').value)}catch(e){}
-M.textContent='';dispatchEvent(new Event('timesloaded'))}catch(e){if(!silent)M.textContent='Could not load times. Check your internet and try again.'}res()},
-()=>{if(!silent)M.textContent='Allow location access to see prayer times.';res()}))}
+M.textContent='';dispatchEvent(new Event('timesloaded'))}catch(e){if(!silent)M.textContent='Could not load times. Check your internet and try again.'}res()};
+if(reuse&&lastPos)run(lastPos);else navigator.geolocation.getCurrentPosition(run,()=>{if(!silent)M.textContent='Allow location access to see prayer times.';res()})})}
+const AB=$('adjs');
+function buildAdj(){AB.innerHTML='';ADJK.forEach((k,i)=>{const w=document.createElement('label'),t=document.createElement('span'),r=document.createElement('input');w.className='adj';r.type='range';r.min=-15;r.max=15;r.step=1;r.value=ADJ[k];r.setAttribute('aria-label',ADJN[i]+' adjustment in minutes');
+const lab=()=>t.textContent=ADJN[i]+'  '+(r.value>0?'+':'')+r.value+' min';lab();
+r.oninput=()=>{ADJ[k]=+r.value;lab();try{localStorage.setItem('adj',JSON.stringify(ADJ))}catch(e){}clearTimeout(tm);tm=setTimeout(()=>{loadTimes(false,true);window.resyncPush&&resyncPush()},500)};w.append(t,r);AB.append(w)})}
+buildAdj();$('adr').onclick=()=>{ADJK.forEach(k=>ADJ[k]=0);try{localStorage.setItem('adj',JSON.stringify(ADJ))}catch(e){}buildAdj();loadTimes(false,true);window.resyncPush&&resyncPush()};
 window.loadTimes=loadTimes;$('go').onclick=()=>loadTimes(false);
 ['m','s'].forEach(i=>$(i).addEventListener('change',()=>loadTimes(false)));
 function auto(){try{const d=JSON.parse(localStorage.getItem('times')),stale=!d||!d.ts||new Date(d.ts).toDateString()!==new Date().toDateString();
@@ -284,6 +296,7 @@ const u8=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'
 const post=o=>fetch(U,{method:'POST',headers:{'Content-Type':'application/json',apikey:K},body:JSON.stringify(o)});
 const pos=()=>new Promise((a,r)=>navigator.geolocation.getCurrentPosition(a,r,{timeout:15000}));
 const ld=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+window.resyncPush=()=>{if(P)push().catch(()=>{})};
 window.reportRead=async()=>{if(!Q||!ok)return;try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s)post({action:'read',endpoint:s.endpoint,date:ld()})}catch(e){}};
 let P=ls('np')==='1',Q=ls('nq')==='1',T=ls('nqt')||'20:00';
 function paint(){g('npP').checked=P;g('npQ').checked=Q;g('nqt').value=T;g('nqw').hidden=!Q;
@@ -292,7 +305,7 @@ const save=()=>{ls('np',P?'1':null);ls('nq',Q?'1':null);ls('nqt',T)};
 async function push(){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
 if(!P&&!Q){if(s){await post({action:'unsubscribe',endpoint:s.endpoint});await s.unsubscribe()}return reg}
 if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(V)});
-const j=s.toJSON(),o={action:'subscribe',endpoint:j.endpoint,keys:j.keys,prayers:P,quran_time:Q?T:null,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,method:+g('m').value,school:+g('s').value};
+const j=s.toJSON(),o={action:'subscribe',endpoint:j.endpoint,keys:j.keys,prayers:P,quran_time:Q?T:null,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,method:+g('m').value,school:+g('s').value,adj:window.adjList?adjList():[0,0,0,0,0,0]};
 if(P){const p=await pos();o.lat=p.coords.latitude;o.lon=p.coords.longitude}
 try{const d=new Date(),k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(),L=JSON.parse(ls('log')||'{}');if((L[k]||[]).includes('Quran'))o.read_date=ld()}catch(e){}
 const r=await post(o);if(!r.ok)throw 0;return reg}
