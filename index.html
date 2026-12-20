@@ -130,7 +130,7 @@ g('ib').onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice;ev=null;
 g('ix').onclick=()=>{ls('instx',String(Date.now()));box.hidden=true};
 addEventListener('appinstalled',()=>box.hidden=true)})();
 </script>
-<h2>Quran streak</h2><p id="streak"></p><button id="qdone" class="wide"></button><p style="color:var(--mut);font-size:.8rem;margin:.1rem 0 0">Your streak is saved on this device.</p><h2>My prayers today</h2><div id="checks"></div>
+<h2>Quran streak</h2><p id="streak"></p><button id="qdone" class="wide"></button><p style="color:var(--mut);font-size:.8rem;margin:.1rem 0 0">Your streak is saved on this device.</p><div id="checks" hidden></div>
 <script>try{const d=new Date();document.getElementById("dt").textContent=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(d)+" · "+d.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"short"})}catch(e){}</script>
 <script>
 (()=>{let L={};try{L=JSON.parse(localStorage.getItem('log'))||{}}catch(e){}
@@ -174,7 +174,8 @@ s.onerror=()=>g('sht').textContent='QR needs internet. Connect and try again.';d
 <div id="t" aria-live="polite"></div>
 <script>
 const $=i=>document.getElementById(i),T=$('t');
-function draw(d){T.innerHTML='<p>For '+d.day+'</p>'+['Fajr','Sunrise','Dhuhr','Asr','Maghrib','Isha'].map(k=>'<p><b>'+nm(k)+'</b>: '+d.t[k]+'</p>').join('')}
+function draw(d){const E={Fajr:'Sunrise',Dhuhr:'Asr',Asr:'Sunset',Maghrib:'Isha',Isha:'Midnight'},f=s=>(s||'').slice(0,5);
+T.innerHTML='<p>For '+d.day+'</p>'+['Fajr','Dhuhr','Asr','Maghrib','Isha'].map(k=>'<p><b>'+nm(k)+'</b><span>'+f(d.t[k])+(d.t[E[k]]?' – ends '+f(d.t[E[k]]):'')+'</span></p>').join('')}
 try{$('m').value=localStorage.getItem('m')||'3';$('s').value=localStorage.getItem('s')||'0';const d=JSON.parse(localStorage.getItem('times'));if(d)draw(d)}catch(e){}
 $('go').onclick=()=>{T.textContent='Finding times…';
 navigator.geolocation.getCurrentPosition(async p=>{const R=Math.PI/180,la=p.coords.latitude*R,dl=(39.8262-p.coords.longitude)*R,k=21.4225*R;
@@ -187,7 +188,7 @@ try{localStorage.setItem('times',JSON.stringify(d));localStorage.setItem('m',$('
 </script>
 <h2>Notifications</h2>
 <label class="sw nrow"><input type="checkbox" id="npP"> <span>Prayer time alerts</span></label>
-<label class="sw nrow"><input type="checkbox" id="npQ"> <span>Quran reminder (only if I have not read yet)</span></label>
+<label class="sw nrow"><input type="checkbox" id="npQ"> <span>Daily Quran reminder</span></label>
 <div id="nqw" hidden><label class="sw">Remind me at <input type="time" id="nqt" value="20:00"></label></div>
 <p id="pa-t" role="status"></p>
 <script>
@@ -201,7 +202,7 @@ const ld=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+
 window.reportRead=async()=>{if(!Q||!ok)return;try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s)post({action:'read',endpoint:s.endpoint,date:ld()})}catch(e){}};
 let P=ls('np')==='1',Q=ls('nq')==='1',T=ls('nqt')||'20:00';
 function paint(){g('npP').checked=P;g('npQ').checked=Q;g('nqt').value=T;g('nqw').hidden=!Q;
-t.textContent=!P&&!Q?'Choose what you would like to be reminded about.':[P?'Prayer alerts are on.':'',Q?'Quran reminder at '+T+', skipped if you have already read.':''].filter(Boolean).join(' ')}
+t.textContent=!P&&!Q?'Choose what you would like to be reminded about.':[P?'Prayer alerts are on.':'',Q?'Quran reminder at '+T+'.':''].filter(Boolean).join(' ')}
 const save=()=>{ls('np',P?'1':null);ls('nq',Q?'1':null);ls('nqt',T)};
 async function push(){const reg=await navigator.serviceWorker.ready;let s=await reg.pushManager.getSubscription();
 if(!P&&!Q){if(s){await post({action:'unsubscribe',endpoint:s.endpoint});await s.unsubscribe()}return reg}
@@ -351,8 +352,8 @@ async function open(n,ay){stopAudio();cs=n;g('qul').hidden=true;g('qurd').hidden
 try{const d=await load('surah/'+n+'/editions/quran-uthmani,en.sahih','q:'+n),a=d[0].ayahs,e=d[1].ayahs,l=JSON.parse(ls('qlast')||'null');A.innerHTML='';
 a.forEach((x,i)=>{const w=el('div','ay');w.id='ay'+x.numberInSurah;const t=el('p','at');t.lang='ar';t.dir='rtl';x.text.trim().split(/\s+/).forEach(wd=>{t.append(el('span','w',wd),document.createTextNode(' '))});t.append(el('span','vn','﴿'+ar(x.numberInSurah)+'﴾'));w.append(t,el('p','ae',e[i].text));
 if(l&&l.n===n&&l.a===x.numberInSurah)w.classList.add('mk');
-w.onclick=()=>{A.querySelectorAll('.mk').forEach(m=>m.classList.remove('mk'));w.classList.add('mk');ls('qlast',JSON.stringify({n,a:x.numberInSurah}));window.markQuran&&markQuran();showActions(w,x.numberInSurah)};A.append(w)});
-rangeReset(a.length);if(ay){const t=g('ay'+ay);if(t)t.scrollIntoView()}}catch(e){A.textContent='Connect to the internet to open this surah. Surahs you have opened before work offline.'}}
+w.onclick=()=>{A.querySelectorAll('.mk').forEach(m=>m.classList.remove('mk'));w.classList.add('mk');ls('qlast',JSON.stringify({n,a:x.numberInSurah}));showActions(w,x.numberInSurah)};A.append(w)});
+rangeReset(a.length);watch(A);if(ay){const t=g('ay'+ay);if(t)t.scrollIntoView()}}catch(e){A.textContent='Connect to the internet to open this surah. Surahs you have opened before work offline.'}}
 g('quback').onclick=()=>{g('qacts').hidden=true;stopAudio();g('qurd').hidden=true;g('qul').hidden=false;last();scrollTo(0,0)};
 const fs=()=>{document.documentElement.style.setProperty('--qsz',sz+'rem');ls('qsz',String(sz))};fs();
 g('qup').onclick=()=>{sz=Math.min(3,sz+.2);fs()};g('qum').onclick=()=>{sz=Math.max(1.2,sz-.2);fs()};
@@ -409,7 +410,7 @@ function begin(i){clr();ec=0;rc=0;play(i)}
 function stopAudio(){clearWords();au.pause();clr();playing=false;cur=-1;ec=0;rc=0;ui();st('');document.querySelectorAll('.ay.pl').forEach(x=>x.classList.remove('pl'))}
 function pause(){if(pend){clearTimeout(timer);timer=null;playing=false;ui();st('Paused');return}au.pause()}
 function resume(){if(pend){playing=true;ui();const f=pend;f();return}if(cur>=0&&au.src){au.play();return}const l=JSON.parse(ls('qlast')||'null');begin(custom()?rng()[0]:(l&&l.n===cs?l.a-1:0))}
-au.onended=()=>{document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));wi=-1;if(++vp>=3&&window.markQuran)markQuran();
+au.onended=()=>{document.querySelectorAll('.w.on').forEach(x=>x.classList.remove('on'));wi=-1;addRead(cs,cur+1);
 const wait=OP.delay<0?Math.round((au.duration||2)*1000/OP.speed):OP.delay;let next;
 if(ec+1<OP.each){ec++;next=cur}else{ec=0;const[l,hh]=rng();next=cur+1;if(next>hh){rc++;next=(OP.rep===0||rc<OP.rep)?l:-1}}
 if(next<0){stopAudio();return}
@@ -425,7 +426,12 @@ mk('🔁 Loop verse',()=>{g('ofrom').value=a;g('oto').value=a;OP.rep=0;sv();sync
 mk('⇥ Start here',()=>{g('ofrom').value=a;if(+g('oto').value<a)g('oto').value=a;markRange();st('Section starts at verse '+a+'.')});
 mk('⇤ End here',()=>{g('oto').value=a;if(+g('ofrom').value>a)g('ofrom').value=a;markRange();st('Section ends at verse '+a+'.')});
 mk('✕',()=>{d.hidden=true});d.hidden=false}
-let rt=0;setInterval(()=>{if(!g('qurd').hidden&&!g('quran').hidden&&!document.hidden){if(++rt>=45){rt=0;window.markQuran&&markQuran()}}},1000);
+let rt=0,seen=new Set(),seenDay='',io=null;
+setInterval(()=>{const reading=!g('qurd').hidden&&!g('quran').hidden&&!document.hidden;if(reading||!au.paused){if(++rt>=120){rt=0;window.markQuran&&markQuran()}}},1000);
+function addRead(n,v){const d=new Date().toDateString();if(d!==seenDay){seen=new Set();seenDay=d}seen.add(n+':'+v);if(seen.size>=4&&window.markQuran)markQuran()}
+function watch(A){if(io)io.disconnect();const tm=new Map();io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;
+if(e.isIntersecting){if(!tm.has(id))tm.set(id,setTimeout(()=>{tm.delete(id);if(!document.hidden)addRead(cs,+id.slice(2))},4000))}else{clearTimeout(tm.get(id));tm.delete(id)}}),{threshold:.6});
+A.querySelectorAll('.ay').forEach(x=>io.observe(x))}
 g('qus').oninput=draw;window.quranOpen=(n,a)=>{document.querySelector('nav [data-p=quran]').click();open(n,a)};init()})();
 </script></section>
 <section id="tasbih" hidden>
